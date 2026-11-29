@@ -1,0 +1,6 @@
+# 정적 배포 파일
+*.zip
+
+# OS·편집기 임시 파일
+.DS_Store
+Thumbs.db
