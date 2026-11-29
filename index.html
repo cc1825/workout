@@ -696,7 +696,7 @@ const CUES = {"gluteKickback": ["무릎이 발끝을 넘지 않게!", "올라갈
         const p = n * (1 - Math.abs(2 * Math.min(1, Math.max(0, ph)) - 1));
         const i = Math.floor(p), f = p - i;
         if (i >= n) { api.paint(n); return; }
-        const e = f <= 0.28 ? 0 : f >= 0.72 ? 1 : (f - 0.28) / 0.44;
+        const e = f <= 0.38 ? 0 : f >= 0.62 ? 1 : (f - 0.38) / 0.24;
         api.paint(i + e * e * (3 - 2 * e));
       }
     };
