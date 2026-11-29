@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07080C">
-<title>PT STUDIO — 실시간 2D PT 코치</title>
+<title>PT STUDIO — 3D 해부학 모션 코치</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF4D6D'/%3E%3Cpath d='M22 44V20h11a8 8 0 0 1 0 16h-6' stroke='white' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>/* =========================================================
    PT STUDIO — realtime 2D personal training
@@ -159,28 +159,40 @@ h1,h2,h3,p{margin:0}
 .stage{
   position:relative; flex:1; min-height:330px; margin:4px 6px 0;
 }
-.stage > svg{display:block; width:100%; height:100%; min-height:330px}
-.stage .glow{
-  position:absolute; left:50%; bottom:8%; width:70%; aspect-ratio:1.6; transform:translate(-50%,0);
-  background:radial-gradient(ellipse at 50% 50%, rgba(255,77,109,.22), transparent 70%);
-  filter:blur(18px); pointer-events:none;
+/* --- 3D anatomy motion plate --- */
+.figplate{
+  position:absolute; inset:8px 8px 4px; border-radius:22px; overflow:hidden;
+  background:#FFFFFF;
+  box-shadow:0 26px 60px rgba(0,0,0,.42), inset 0 0 0 1px rgba(28,34,48,.08);
 }
+.figplate .f3{position:absolute; inset:0}
+.figplate img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+  opacity:0; will-change:opacity; transform:translateZ(0);
+}
+.figplate .figtag{
+  position:absolute; left:14px; bottom:11px; z-index:2; pointer-events:none;
+  font-size:8.5px; font-weight:850; letter-spacing:.2em; color:#B7BECB;
+}
+.figplate.pf{inset:0; border-radius:26px}
+.figplate.pf .figtag{display:none}
 .stage .ex-tag{
-  position:absolute; left:16px; top:2px; display:flex; flex-direction:column; gap:2px; pointer-events:none;
+  position:absolute; left:24px; top:18px; display:flex; flex-direction:column; gap:2px; pointer-events:none; z-index:3;
 }
-.stage .ex-tag b{font-size:15px; font-weight:800; letter-spacing:-.02em}
-.stage .ex-tag span{font-size:11px; color:var(--dim)}
+.stage .ex-tag b{font-size:15px; font-weight:850; letter-spacing:-.02em; color:#141821}
+.stage .ex-tag span{font-size:11px; color:#6F788A; font-weight:600}
 
 .musmap{
-  position:absolute; right:8px; top:4px; width:92px; padding:7px 6px 5px; border-radius:14px;
-  background:rgba(12,15,22,.72); border:1px solid var(--line); backdrop-filter:blur(8px);
+  position:absolute; right:14px; top:14px; width:88px; padding:6px 6px 4px; border-radius:14px;
+  background:#F7F8FB; border:1px solid #E1E5EE;
+  box-shadow:0 12px 28px rgba(16,20,32,.16); z-index:3;
 }
-.musmap .mm-title{font-size:8.5px; letter-spacing:.12em; color:var(--dim2); text-align:center; margin-bottom:3px}
+.musmap .mm-title{font-size:8px; letter-spacing:.14em; color:#848EA1; text-align:center; margin-bottom:3px}
 .musmap svg{width:100%; height:auto; display:block; min-height:0; max-height:120px}
-.mm-body{fill:#232937; stroke:#2F3648; stroke-width:.6}
-.mm-region{fill:#3C4557; opacity:.55; transition:fill .2s, opacity .2s}
-.mm-region.hot{fill:var(--coral); opacity:1; filter:drop-shadow(0 0 3px rgba(255,77,109,.9))}
-.mm-region.warm{fill:#FF8A5C; opacity:.85}
+.mm-body{fill:#E1E5EE; stroke:#C9D0DD; stroke-width:.6}
+.mm-region{fill:#AFB8C9; opacity:.85; transition:fill .2s, opacity .2s}
+.mm-region.hot{fill:#FF3D60; opacity:1; filter:drop-shadow(0 0 4px rgba(255,61,96,.55))}
+.mm-region.warm{fill:#FF8A5C; opacity:.9}
 
 .stage-foot{
   display:flex; align-items:center; justify-content:space-between; gap:10px;
@@ -294,27 +306,23 @@ h1,h2,h3,p{margin:0}
 .p-name .r b{font-size:clamp(20px,2.6vw,26px); font-weight:850; letter-spacing:-.03em}
 .p-name .r b em{font-style:normal; color:var(--coral)}
 .p-name .r span{display:block; font-size:11px; color:var(--dim); margin-top:2px; letter-spacing:.04em}
+.p-stage .figplate{box-shadow:0 22px 54px rgba(0,0,0,.5), inset 0 0 0 1px rgba(28,34,48,.08)}
 .p-stage{position:relative; width:100%; max-width:480px; margin:0 auto;
   height:clamp(320px, 58dvh, 470px); min-height:0; align-self:center}
-.p-stage > svg{width:100%; height:100%; display:block}
 
-.p-musmap{position:absolute; right:4px; top:2px; width:84px; z-index:3}
-.p-stage .halo{
-  position:absolute; left:50%; bottom:14%; width:66%; aspect-ratio:1.7; transform:translateX(-50%);
-  background:radial-gradient(ellipse, rgba(255,77,109,.24), transparent 68%); filter:blur(22px); pointer-events:none;
-}
+.p-musmap{position:absolute; right:8px; top:8px; width:78px; z-index:3}
 .p-count{
   position:absolute; left:50%; bottom:6px; transform:translateX(-50%); text-align:center; pointer-events:none;
   display:flex; align-items:baseline; gap:7px; z-index:2;
 }
-.p-count::before{content:""; position:absolute; inset:-26px -54px -14px -54px; z-index:-1;
-  background:radial-gradient(ellipse at 50% 58%, rgba(7,8,12,.9) 0%, rgba(7,8,12,.55) 45%, rgba(7,8,12,0) 72%)}
+.p-count::before{content:""; position:absolute; inset:-30px -60px -16px -60px; z-index:-1;
+  background:radial-gradient(ellipse at 50% 58%, rgba(255,255,255,.97) 0%, rgba(255,255,255,.72) 48%, rgba(255,255,255,0) 74%)}
 .p-count b{font-size:clamp(56px,10vw,88px); font-weight:900; letter-spacing:-.06em; line-height:.9;
-  background:linear-gradient(180deg,#fff,#FFC2CD); -webkit-background-clip:text; background-clip:text; color:transparent;
-  text-shadow:0 14px 40px rgba(255,77,109,.28);
+  background:linear-gradient(180deg,#FF5C79,#D8224A); -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow:0 14px 34px rgba(255,77,109,.22);
 }
-.p-count span{font-size:15px; color:#FF9FB0; font-weight:800}
-.p-count.rest b{background:linear-gradient(180deg,#fff,#C9F53F); -webkit-background-clip:text; background-clip:text}
+.p-count span{font-size:15px; color:#C2374F; font-weight:800}
+.p-count.rest b{background:linear-gradient(180deg,#8FD827,#5FA114); -webkit-background-clip:text; background-clip:text}
 .p-count.hide{opacity:0}
 .p-cue{
   display:flex; align-items:center; gap:9px; justify-content:center; padding:10px 0 4px; min-height:38px;
@@ -387,11 +395,10 @@ h1,h2,h3,p{margin:0}
 @media (max-width:860px){
   .layout{grid-template-columns:1fr; padding-bottom:96px}
   .stage{min-height:300px; flex:1}
-  .stage > svg{min-height:300px}
   .stage-head h1{font-size:22px}
-  .musmap{width:64px; top:2px; right:4px; padding:4px}
+  .musmap{width:62px; top:10px; right:10px; padding:4px}
   .musmap .mm-title{font-size:7.5px}
-  .stage .ex-tag{left:14px; top:0}
+  .stage .ex-tag{left:18px; top:14px}
   .stage .ex-tag b{font-size:14px}
   .stage{min-height:320px}
   .bonus-body .row .go{display:none}
@@ -404,7 +411,6 @@ h1,h2,h3,p{margin:0}
   .chips{padding:6px 14px 10px; gap:6px}
   .chip{padding:8px 12px; font-size:12.5px}
   .stage{min-height:270px}
-  .stage svg{min-height:270px}
   .stage-head{padding:14px 16px 0}
   .stage-foot{padding:8px 16px 14px}
   .mini-stat b{font-size:14px}
@@ -417,7 +423,6 @@ h1,h2,h3,p{margin:0}
 }
 @media (min-width:861px) and (max-height:820px){
   .stage{min-height:300px; flex:1}
-  .stage > svg{min-height:300px}
   .p-name h2{font-size:26px}
   .p-count b{font-size:64px}
 }
@@ -472,7 +477,7 @@ h1,h2,h3,p{margin:0}
   <header class="topbar">
     <div class="brand">
       <span class="logo">PT</span>
-      <div><b>PT STUDIO</b><span>실시간 2D 퍼스널 트레이닝</span></div>
+      <div><b>PT STUDIO</b><span>3D 해부학 모션 코칭</span></div>
     </div>
     <div class="tstats">
       <div class="streak" title="연속 운동일"><i>🔥</i><b id="streakNum">0</b><span>일 연속</span></div>
@@ -496,8 +501,10 @@ h1,h2,h3,p{margin:0}
         <div class="stage-badges" id="stageTags"></div>
       </div>
       <div class="stage" id="stage">
-        <div class="glow"></div>
-        <svg id="figure" viewBox="0 0 360 360" aria-label="운동 동작 시연"></svg>
+        <div class="figplate" id="figHome">
+          <div class="f3"><img alt=""><img alt=""><img alt=""><img alt=""></div>
+          <div class="figtag">3D ANATOMY</div>
+        </div>
         <div class="ex-tag"><b id="previewName">글루트 킥백</b><span id="previewMeta">3세트 × 15회 · 둔근</span></div>
         <div class="musmap" id="musmap"><div class="mm-title">TARGET</div></div>
       </div>
@@ -567,8 +574,9 @@ h1,h2,h3,p{margin:0}
       </div>
       <div class="p-rail" id="pRail"></div>
       <div class="p-stage" id="pStage">
-        <div class="halo"></div>
-        <svg id="pFigure" viewBox="0 0 360 360" aria-label="운동 동작"></svg>
+        <div class="figplate pf" id="pFig">
+          <div class="f3"><img alt=""><img alt=""><img alt=""><img alt=""></div>
+        </div>
         <div class="musmap p-musmap" id="pmusmap"><div class="mm-title">TARGET</div></div>
         <div class="p-count" id="pCount"><b id="pCountNum">15</b><span id="pCountUnit">회</span></div>
         <div class="rest" id="restPanel">
@@ -619,1274 +627,83 @@ h1,h2,h3,p{margin:0}
 
   <div class="toast" id="toast"></div>
 </div>
-<script>/* rig.js */
-/* ============================================================
-   rig.js — 2D vector human figure (parametric SVG rig)
-   side / front view, shaded limbs, muscle highlight layer, FK
-   ============================================================ */
+<script>/* figs.js — 3D 해부학 모션 뷰어 */
+const FIGS = {
+  bandSquat: ['img/bandSquat-1.webp', 'img/bandSquat-2.webp', 'img/bandSquat-3.webp', 'img/bandSquat-4.webp'],
+  bandWalk: ['img/bandWalk-1.webp', 'img/bandWalk-2.webp', 'img/bandWalk-3.webp', 'img/bandWalk-4.webp'],
+  birdDog: ['img/birdDog-1.webp', 'img/birdDog-2.webp', 'img/birdDog-3.webp', 'img/birdDog-4.webp'],
+  bridge: ['img/bridge-1.webp', 'img/bridge-2.webp', 'img/bridge-3.webp', 'img/bridge-4.webp'],
+  burpee: ['img/burpee-1.webp', 'img/burpee-2.webp', 'img/burpee-3.webp', 'img/burpee-4.webp'],
+  catCow: ['img/catCow-1.webp', 'img/catCow-2.webp', 'img/catCow-3.webp', 'img/catCow-4.webp'],
+  crunch: ['img/crunch-1.webp', 'img/crunch-2.webp', 'img/crunch-3.webp', 'img/crunch-4.webp'],
+  downDog: ['img/downDog-1.webp', 'img/downDog-2.webp', 'img/downDog-3.webp', 'img/downDog-4.webp'],
+  gluteKickback: ['img/gluteKickback-1.webp', 'img/gluteKickback-2.webp', 'img/gluteKickback-3.webp', 'img/gluteKickback-4.webp'],
+  hipThrust: ['img/hipThrust-1.webp', 'img/hipThrust-2.webp', 'img/hipThrust-3.webp', 'img/hipThrust-4.webp'],
+  jumpRope: ['img/jumpRope-1.webp', 'img/jumpRope-2.webp', 'img/jumpRope-3.webp', 'img/jumpRope-4.webp'],
+  jumpSquat: ['img/jumpSquat-1.webp', 'img/jumpSquat-2.webp', 'img/jumpSquat-3.webp'],
+  lateralRaise: ['img/lateralRaise-1.webp', 'img/lateralRaise-2.webp', 'img/lateralRaise-3.webp', 'img/lateralRaise-4.webp'],
+  legRaise: ['img/legRaise-1.webp', 'img/legRaise-2.webp', 'img/legRaise-3.webp', 'img/legRaise-4.webp'],
+  mountainClimber: ['img/mountainClimber-1.webp', 'img/mountainClimber-2.webp', 'img/mountainClimber-3.webp', 'img/mountainClimber-4.webp'],
+  plank: ['img/plank-1.webp', 'img/plank-2.webp', 'img/plank-3.webp', 'img/plank-4.webp'],
+  plankKnee: ['img/plankKnee-1.webp', 'img/plankKnee-2.webp', 'img/plankKnee-3.webp', 'img/plankKnee-4.webp'],
+  pushup: ['img/pushup-1.webp', 'img/pushup-2.webp', 'img/pushup-3.webp', 'img/pushup-4.webp'],
+  rdl: ['img/rdl-1.webp', 'img/rdl-2.webp', 'img/rdl-3.webp', 'img/rdl-4.webp'],
+  reverseCrunch: ['img/reverseCrunch-1.webp', 'img/reverseCrunch-2.webp', 'img/reverseCrunch-3.webp', 'img/reverseCrunch-4.webp'],
+  shoulderPress: ['img/shoulderPress-1.webp', 'img/shoulderPress-2.webp', 'img/shoulderPress-3.webp', 'img/shoulderPress-4.webp'],
+  sideLunge: ['img/sideLunge-1.webp', 'img/sideLunge-2.webp', 'img/sideLunge-3.webp', 'img/sideLunge-4.webp'],
+  splitSquat: ['img/splitSquat-1.webp', 'img/splitSquat-2.webp', 'img/splitSquat-3.webp', 'img/splitSquat-4.webp'],
+  squat: ['img/squat-1.webp', 'img/squat-2.webp', 'img/squat-3.webp', 'img/squat-4.webp'],
+  stepUp: ['img/stepUp-1.webp', 'img/stepUp-2.webp', 'img/stepUp-3.webp', 'img/stepUp-4.webp'],
+  stretch: ['img/stretch-1.webp', 'img/stretch-2.webp', 'img/stretch-3.webp', 'img/stretch-4.webp'],
+  superman: ['img/superman-1.webp', 'img/superman-2.webp', 'img/superman-3.webp', 'img/superman-4.webp'],
+  tricepKick: ['img/tricepKick-1.webp', 'img/tricepKick-2.webp', 'img/tricepKick-3.webp', 'img/tricepKick-4.webp'],
+  wallSit: ['img/wallSit-1.webp', 'img/wallSit-2.webp', 'img/wallSit-3.webp', 'img/wallSit-4.webp'],
+};
+const CUES = {"gluteKickback": ["무릎이 발끝을 넘지 않게!", "올라갈 때 엉덩이 꽉!", "허리가 꺾이지 않게 일자로"], "hipThrust": ["올라갈 때 엉덩이 꽉 쥐어주세요", "무릎은 발끝 방향으로", "허리 대신 엉덩이로 들어올리기"], "rdl": ["가슴을 편 채 엉덩이를 뒤로", "햄스트링이 당기는 곳까지", "무릎은 살짝만 굽혀주세요"], "sideLunge": ["엉덩이를 뒤로 빼며 앉기", "무릎이 안쪽으로 무너지지 않게", "반대쪽 다리는 쭉 펴주세요"], "bandSquat": ["밴드를 옆으로 밀며 앉기", "무릎은 발끝 방향", "일어날 때 엉덩이 꽉"], "bandWalk": ["한 걸음씩 옆으로", "밴드 장력을 유지하세요", "상체는 흔들리지 않게"], "plank": ["머리부터 발끝까지 일직선", "배에 힘, 허리는 꺾지 않기", "호흡 멈추지 마세요"], "crunch": ["배꼽을 끌어내리며 올라오기", "목은 힘 빼세요", "천천히 내려가기"], "superman": ["팔과 다리를 동시에 들어올리기", "시선은 정면 아래로", "허리보다 엉덩이·등에 힘"], "pushup": ["몸통 일직선 유지", "팔꿈치는 사선 뒤로", "가슴이 바닥에 닿을 만큼"], "shoulderPress": ["귀 옆으로 밀어 올리기", "갈비뼈 들지 않게", "천천히 내리기"], "legRaise": ["허리가 들리지 않게", "하복부로 다리 끌어올리기", "내릴 때 천천히"], "reverseCrunch": ["골반을 말아 올리기", "무릎을 가슴 쪽으로", "내려갈 때 허리 붙이기"], "plankKnee": ["무릎을 팔꿈치로", "엉덩이는 높이 유지", "복부에 힘 유지"], "tricepKick": ["팔꿈치를 옆구리에 고정", "팔 뒤쪽으로 쭉 펴기", "상체는 45도 숙여 유지"], "lateralRaise": ["팔꿈치 살짝 굽힌 채", "어깨 높이까지만", "반동 없이 천천히"], "jumpRope": ["발목으로 가볍게", "팔꿈치는 몸 옆에", "호흡은 편하게"], "burpee": ["손을 바닥에 짚고", "한 번에 점프!", "착지할 때 무릎 부드럽게"], "mountainClimber": ["무릎을 가슴으로 빠르게", "골반 높이 유지", "손목에 체중 싣기"], "jumpSquat": ["앉았다가 폭발적으로 점프", "착지 충격 흡수", "무릎이 안쪽으로 모이지 않게"], "squat": ["엉덩이를 뒤로 먼저", "무릎이 발끝을 넘지 않게", "가슴은 계속 들어 올리기"], "stepUp": ["발 전체로 박스에 올리기", "앞발 뒤꿈치로 밀어 올리기", "무릎이 안으로 무너지지 않게"], "splitSquat": ["앞무릎이 발끝 방향", "몸통은 세워서", "내려갈 때 천천히"], "wallSit": ["등을 벽에 붙이기", "허벅지가 바닥과 평행", "무릎은 90도 유지"], "catCow": ["숨 들이쉬며 등 펴기", "내쉬며 등을 둥글게", "목은 길게 유지"], "downDog": ["엉덩이를 하늘로 높이", "어깨를 귀에서 멀리", "발뒤꿈치를 바닥으로"], "bridge": ["갈비뼈 내리고 엉덩이 들기", "무릎은 골반 너비", "어깨는 바닥에 붙이기"], "birdDog": ["반대 팔·다리 일직선", "골반 흔들리지 않게", "배에 힘 유지"], "stretch": ["숨을 내쉬며 깊게", "반동 없이 늘려주기", "통증 직전까지만"]};
+
 (function () {
-  const NS = 'http://www.w3.org/2000/svg';
-  const RAD = Math.PI / 180;
-
-  function E(tag, attrs, parent) {
-    const n = document.createElementNS(NS, tag);
-    if (attrs) for (const k in attrs) {
-      const v = attrs[k];
-      if (v !== undefined && v !== null) n.setAttribute(k, v);
-    }
-    if (parent) parent.appendChild(n);
-    return n;
+  'use strict';
+  const cache = Object.create(null);
+  function preload(id) {
+    const u = FIGS[id];
+    if (!u) return;
+    u.forEach(src => { if (!cache[src]) { const im = new Image(); im.src = src; cache[src] = im; } });
   }
-
-  function smoothPath(pts, closed, tension) {
-    const t = tension === undefined ? 1 : tension;
-    const n = pts.length;
-    let d = '';
-    for (let i = 0; i < n; i++) {
-      const p1 = pts[i];
-      const p0 = pts[(i - 1 + n) % n];
-      const p2 = pts[(i + 1) % n];
-      const p3 = pts[(i + 2) % n];
-      if (!closed && i === n - 1) break;
-      if (i === 0) d += 'M ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2);
-      const c1 = [p1[0] + (p2[0] - p0[0]) / 6 * t, p1[1] + (p2[1] - p0[1]) / 6 * t];
-      const c2 = [p2[0] - (p3[0] - p1[0]) / 6 * t, p2[1] - (p3[1] - p1[1]) / 6 * t];
-      d += ' C ' + c1[0].toFixed(2) + ' ' + c1[1].toFixed(2) + ' ' +
-        c2[0].toFixed(2) + ' ' + c2[1].toFixed(2) + ' ' +
-        p2[0].toFixed(2) + ' ' + p2[1].toFixed(2);
-    }
-    if (closed) d += ' Z';
-    return d;
-  }
-
-  function limbD(len, w0, w1, bulge, at, steps) {
-    const n = steps || 10;
-    const L = [], R = [];
-    for (let i = 0; i <= n; i++) {
-      const s = i / n;
-      let w = (w0 + (w1 - w0) * s) / 2;
-      w *= 1 + (bulge || 0) * Math.exp(-Math.pow(s - (at === undefined ? 0.4 : at), 2) / (2 * 0.19 * 0.19));
-      L.push([-w, s * len]);
-      R.push([w, s * len]);
-    }
-    const pts = L.concat(R.reverse());
-    return smoothPath(pts, true, 0.85);
-  }
-
-  function sheenD(len, w0, w1, bulge, at) {
-    const n = 8, L = [], R = [];
-    for (let i = 0; i <= n; i++) {
-      const u = i / n, s2 = 0.14 + u * 0.68;
-      let w = (w0 + (w1 - w0) * s2) / 2;
-      w *= 1 + (bulge || 0) * Math.exp(-Math.pow(s2 - (at === undefined ? 0.4 : at), 2) / (2 * 0.19 * 0.19));
-      const thin = 0.9 - 0.5 * Math.max(0, (u - 0.5) / 0.5);
-      L.push([-w * 0.42 * thin, s2 * len]);
-      R.push([w * 0.22 * thin, s2 * len]);
-    }
-    return smoothPath(L.concat(R.reverse()), true, 0.9);
-  }
-
-  const PAL = {
-    skin: '#E8B492', skinHi: '#F8D9C0', skinLo: '#C4865F',
-    suit: '#2E3444', suitHi: '#454E62', suitLo: '#171A22',
-    hair: '#241B1A', hairHi: '#4A332C',
-    coral: '#FF4D6D', lime: '#C9F53F', shoe: '#1D2230', sole: '#E9EDF5',
-    line: 'rgba(18,10,8,0.32)'
-  };
-
-  const LEN = { thigh: 46, shin: 44, foot: 16, upper: 31, fore: 27, torso: 52 };
-
-  let FIGN = 0;
-
-  function defs(svg, ns) {
-    const d = E('defs', {}, svg);
-    const lg = (id, a, b, x1, y1, x2, y2) => {
-      const g = E('linearGradient', { id: id, x1: x1, y1: y1, x2: x2, y2: y2 }, d);
-      E('stop', { offset: '0%', 'stop-color': a }, g);
-      E('stop', { offset: '100%', 'stop-color': b }, g);
-    };
-    lg(ns + 'skin', PAL.skinHi, PAL.skinLo, 0.1, 0, 0.9, 1);
-    lg(ns + 'suit', PAL.suitHi, PAL.suitLo, 0.15, 0, 0.85, 1);
-    lg(ns + 'hair', PAL.hairHi, PAL.hair, 0.3, 0, 1, 1);
-    lg(ns + 'coral', '#FF7E90', '#D92248', 0.15, 0, 0.85, 1);
-    lg(ns + 'mat', '#2C3344', '#10131A', 0, 0, 0, 1);
-    lg(ns + 'metal', '#F2F5FA', '#9AA3B4', 0, 0, 1, 0);
-
-    const rg = E('radialGradient', { id: ns + 'mus', cx: '50%', cy: '50%', r: '55%' }, d);
-    E('stop', { offset: '0%', 'stop-color': '#FFF0C8', 'stop-opacity': '0.95' }, rg);
-    E('stop', { offset: '30%', 'stop-color': PAL.coral, 'stop-opacity': '0.9' }, rg);
-    E('stop', { offset: '72%', 'stop-color': '#FF2D64', 'stop-opacity': '0.42' }, rg);
-    E('stop', { offset: '100%', 'stop-color': '#FF2D64', 'stop-opacity': '0' }, rg);
-
-    const f = E('filter', { id: ns + 'glow', x: '-70%', y: '-70%', width: '240%', height: '240%' }, d);
-    E('feGaussianBlur', { stdDeviation: '3.6', result: 'b' }, f);
-    const m = E('feMerge', {}, f);
-    E('feMergeNode', { in: 'b' }, m);
-    E('feMergeNode', { in: 'SourceGraphic' }, m);
-
-    const sf = E('filter', { id: ns + 'soft', x: '-40%', y: '-40%', width: '180%', height: '180%' }, d);
-    E('feDropShadow', { dx: '-1.6', dy: '1.4', stdDeviation: '1.5', 'flood-color': '#000', 'flood-opacity': '0.45' }, sf);
-
-    const sh = E('radialGradient', { id: ns + 'shadow' }, d);
-    E('stop', { offset: '0%', 'stop-color': '#000', 'stop-opacity': '0.6' }, sh);
-    E('stop', { offset: '70%', 'stop-color': '#000', 'stop-opacity': '0.25' }, sh);
-    E('stop', { offset: '100%', 'stop-color': '#000', 'stop-opacity': '0' }, sh);
-    return ns;
-  }
-
-  function mus(parent, key, shape, ns) {
-    const g = E('g', { class: 'mus', 'data-muscle': key, opacity: '0' }, parent);
-    const common = { fill: 'url(#' + ns + 'mus)' };
-    if (shape.type === 'ellipse') {
-      E('ellipse', Object.assign({ cx: shape.cx, cy: shape.cy, rx: shape.rx, ry: shape.ry, transform: shape.rot ? 'rotate(' + shape.rot + ' ' + shape.cx + ' ' + shape.cy + ')' : null }, common), g);
-    } else {
-      E('path', Object.assign({ d: shape.d }, common), g);
-    }
-    return g;
-  }
-
-  function makeLimb(parent, o, ns) {
-    const g = E('g', {}, parent);
-    const fill = o.fill || 'url(#' + ns + 'skin)';
-    E('circle', { cx: 0, cy: 0, r: o.w0 / 2, fill: fill }, g);
-    E('circle', { cx: 0, cy: o.len, r: o.w1 / 2, fill: fill }, g);
-    E('path', { d: limbD(o.len, o.w0, o.w1, o.bulge, o.at), fill: fill }, g);
-    E('path', {
-      d: sheenD(o.len, o.w0, o.w1, o.bulge, o.at),
-      fill: 'rgba(255,255,255,0.1)', transform: 'translate(' + (o.w0 * 0.2) + ' 0)'
-    }, g);
-    return g;
-  }
-
-  /* ================= SIDE VIEW ================= */
-  function buildSide(host, ns) {
-    const root = E('g', { class: 'fig' }, host);
-    const cam = E('g', { class: 'cam' }, root);
-    E('ellipse', { cx: 0, cy: 0, rx: 60, ry: 9, fill: 'url(#' + ns + 'shadow)', opacity: 0.7, class: 'fshadow' }, cam);
-    const props = E('g', { class: 'props' }, cam);
-    const body = E('g', { class: 'body' }, cam);
-    const rootG = E('g', {}, body);
-
-    /* --- far leg --- */
-    const farWrap = E('g', { transform: 'translate(-3.2 0)' }, rootG);
-    const farThigh = E('g', {}, farWrap);
-    const fth = makeLimb(farThigh, { len: LEN.thigh, w0: 18, w1: 12, bulge: 0.13, at: 0.34, fill: 'url(#' + ns + 'suit)' }, ns);
-    fth.setAttribute('opacity', '0.72');
-    mus(farThigh, 'quad', { type: 'ellipse', cx: 3.6, cy: 17, rx: 4.4, ry: 10.5, rot: -6 }, ns);
-    mus(farThigh, 'ham', { type: 'ellipse', cx: -5, cy: 19, rx: 4, ry: 9.5, rot: 4 }, ns);
-    const farKnee = E('g', { transform: 'translate(0 ' + LEN.thigh + ')' }, farThigh);
-    makeLimb(farKnee, { len: LEN.shin, w0: 12, w1: 6.2, bulge: 0.17, at: 0.27, fill: 'url(#' + ns + 'suit)' }, ns).setAttribute('opacity', '0.72');
-    mus(farKnee, 'calf', { type: 'ellipse', cx: -3.6, cy: 12, rx: 4, ry: 9 }, ns);
-    const farAnkle = E('g', { transform: 'translate(0 ' + LEN.shin + ')' }, farKnee);
-    sideFoot(farAnkle, ns).setAttribute('opacity', '0.8');
-
-    /* --- torso --- */
-    const torsoG = E('g', {}, rootG);
-    const TORSO = [
-      [8.6, 6], [11.6, -3], [11.4, -13], [12.4, -23], [14.6, -31],
-      [12, -40], [9.4, -46], [5.4, -51], [-3.6, -51.5],
-      [-9, -45],
-      [-10.4, -34], [-8.6, -24], [-10.2, -14], [-10.6, -2], [-9.4, 7], [-2, 9.6]
-    ];
-    E('path', { d: smoothPath(TORSO, true, 1.02), fill: 'url(#' + ns + 'skin)', stroke: PAL.line, 'stroke-width': 0.9 }, torsoG);
-    E('path', { d: 'M -9 -44 C -6 -34 -6 -20 -8.6 -9 C -9.4 -3 -9 4 -8 8', fill: 'none', stroke: 'rgba(120,60,40,0.16)', 'stroke-width': 4.5, 'stroke-linecap': 'round' }, torsoG);
-    E('path', { d: 'M 4 -24 C 6 -22 6.6 -19 6 -16', fill: 'none', stroke: 'rgba(120,60,40,0.14)', 'stroke-width': 3, 'stroke-linecap': 'round' }, torsoG);
-    const BRA = [
-      [13.2, -38.5], [15.4, -33], [14, -27.6], [9.6, -26.2], [-8.4, -26.2],
-      [-10.2, -30], [-10, -37.4], [-5.6, -40.6], [2, -39.6], [7.6, -41.4]
-    ];
-    E('path', { d: smoothPath(BRA, true, 1), fill: 'url(#' + ns + 'coral)' }, torsoG);
-    E('path', { d: 'M 7 -41.4 C 8 -44.4 8.6 -46.6 8.2 -48.6 L 4.6 -49.4 C 5.4 -46.2 4.2 -43.4 2.6 -41 Z', fill: '#F63A5E' }, torsoG);
-    E('path', { d: 'M -7 -37.4 C -2 -34 4 -34 11.4 -36.4', fill: 'none', stroke: 'rgba(255,255,255,0.22)', 'stroke-width': 1.2 }, torsoG);
-    const WAIST = [
-      [11, -8.6], [11, -3], [9.4, 4], [7.6, 8], [-8, 8], [-9.6, 4], [-10.2, -3], [-9.8, -9], [-9, -14.4], [10, -13.6]
-    ];
-    E('path', { d: smoothPath(WAIST, true, 1), fill: 'url(#' + ns + 'suit)' }, torsoG);
-    E('path', { d: 'M -9.8 -8.4 C -1 -5 5 -5.6 11 -9', fill: 'none', stroke: PAL.coral, 'stroke-width': 1.7, opacity: 0.9 }, torsoG);
-    // subtle skin definition
-    E('path', { d: 'M 8 -22 C 10 -19 10 -16 9 -13', fill: 'none', stroke: 'rgba(150,90,60,0.28)', 'stroke-width': 0.8 }, torsoG);
-
-    mus(torsoG, 'abs', { type: 'ellipse', cx: 8.8, cy: -19.5, rx: 3.8, ry: 7.6 }, ns);
-    mus(torsoG, 'oblique', { type: 'ellipse', cx: 6.4, cy: -10.5, rx: 3.6, ry: 4.2 }, ns);
-    mus(torsoG, 'erector', { type: 'ellipse', cx: -8, cy: -25, rx: 2.2, ry: 9.5 }, ns);
-    mus(torsoG, 'lat', { type: 'ellipse', cx: -5.6, cy: -32, rx: 4.6, ry: 6.6 }, ns);
-    mus(torsoG, 'pec', { type: 'ellipse', cx: 9.6, cy: -35, rx: 5, ry: 4 }, ns);
-    mus(rootG, 'glute', { type: 'ellipse', cx: -6.4, cy: 0.5, rx: 8, ry: 9, rot: -12 }, ns);
-
-    /* --- head --- */
-    const neck = E('g', { transform: 'translate(0 -51)' }, torsoG);
-    E('path', { d: 'M -2.4 -1 L -1.6 -8.4 L 3.6 -8.4 L 4.4 -1 Z', fill: 'url(#' + ns + 'skin)' }, neck);
-    E('path', { d: 'M -1.6 -8 L 4.2 -8', stroke: 'rgba(120,60,40,0.3)', 'stroke-width': 0.8 }, neck);
-    const headG = E('g', { transform: 'translate(0 -8)' }, neck);
-    sideHead(headG, ns);
-
-    /* --- far arm --- */
-    const farSh = E('g', { transform: 'translate(-4.6 -46)' }, torsoG);
-    const fsh = makeLimb(farSh, { len: LEN.upper, w0: 10.4, w1: 7.4, bulge: 0.13, at: 0.34 }, ns);
-    fsh.setAttribute('opacity', '0.74');
-    mus(farSh, 'delt', { type: 'ellipse', cx: 1, cy: 2.6, rx: 4.6, ry: 3.8 }, ns);
-    mus(farSh, 'tri', { type: 'ellipse', cx: -2.4, cy: 15, rx: 3, ry: 7.4 }, ns);
-    const farEl = E('g', { transform: 'translate(0 ' + LEN.upper + ')' }, farSh);
-    makeLimb(farEl, { len: LEN.fore, w0: 7.4, w1: 4.6, bulge: 0.11, at: 0.28 }, ns).setAttribute('opacity', '0.74');
-    const farHand = E('g', { transform: 'translate(0 ' + LEN.fore + ')' }, farEl);
-    sideHand(farHand, ns).setAttribute('opacity', '0.8');
-    sideDumbbell(farHand, ns, 'far');
-
-    /* --- near leg --- */
-    const nearWrap = E('g', { transform: 'translate(2.6 0)' }, rootG);
-    const nearThigh = E('g', {}, nearWrap);
-    makeLimb(nearThigh, { len: LEN.thigh, w0: 18.4, w1: 12, bulge: 0.14, at: 0.34, fill: 'url(#' + ns + 'suit)' }, ns);
-    E('path', { d: 'M 7.6 3 C 9.4 15 8.6 30 6.4 42', fill: 'none', stroke: PAL.coral, 'stroke-width': 2.1, 'stroke-linecap': 'round', opacity: 0.75 }, nearThigh);
-    mus(nearThigh, 'quad', { type: 'ellipse', cx: 3.8, cy: 17, rx: 4.6, ry: 11, rot: -6 }, ns);
-    mus(nearThigh, 'ham', { type: 'ellipse', cx: -5.2, cy: 19, rx: 4.2, ry: 10, rot: 4 }, ns);
-    mus(nearThigh, 'adductor', { type: 'ellipse', cx: -1, cy: 8, rx: 3, ry: 5 }, ns);
-    const nearKnee = E('g', { transform: 'translate(0 ' + LEN.thigh + ')' }, nearThigh);
-    makeLimb(nearKnee, { len: LEN.shin, w0: 12, w1: 6.2, bulge: 0.18, at: 0.27, fill: 'url(#' + ns + 'suit)' }, ns);
-    E('path', { d: 'M 4.6 3 C 5.6 14 4.2 26 3 36', fill: 'none', stroke: PAL.coral, 'stroke-width': 1.7, 'stroke-linecap': 'round', opacity: 0.55 }, nearKnee);
-    mus(nearKnee, 'calf', { type: 'ellipse', cx: -3.8, cy: 12, rx: 4.2, ry: 9 }, ns);
-    const nearAnkle = E('g', { transform: 'translate(0 ' + LEN.shin + ')' }, nearKnee);
-    sideFoot(nearAnkle, ns);
-
-    /* --- near arm --- */
-    const nearSh = E('g', { transform: 'translate(3.4 -46)', filter: 'url(#' + ns + 'soft)' }, torsoG);
-    makeLimb(nearSh, { len: LEN.upper, w0: 10.8, w1: 7.4, bulge: 0.15, at: 0.34 }, ns);
-    mus(nearSh, 'delt', { type: 'ellipse', cx: 1.4, cy: 2.4, rx: 4.8, ry: 4 }, ns);
-    mus(nearSh, 'tri', { type: 'ellipse', cx: -2.6, cy: 15, rx: 3.1, ry: 7.6 }, ns);
-    mus(nearSh, 'bicep', { type: 'ellipse', cx: 2.4, cy: 14, rx: 2.6, ry: 6.6 }, ns);
-    const nearEl = E('g', { transform: 'translate(0 ' + LEN.upper + ')' }, nearSh);
-    makeLimb(nearEl, { len: LEN.fore, w0: 7.4, w1: 4.6, bulge: 0.13, at: 0.28 }, ns);
-    const nearHand = E('g', { transform: 'translate(0 ' + LEN.fore + ')' }, nearEl);
-    sideHand(nearHand, ns);
-    sideDumbbell(nearHand, ns, 'near');
-
-    const P = buildProps(props, ns);
-
-    return {
-      root, cam, props: P, body,
-      joints: {
-        nearLeg: nearThigh, nearKnee, nearAnkle, farLeg: farThigh, farKnee, farAnkle,
-        torso: torsoG, head: headG,
-        nearShoulder: nearSh, nearElbow: nearEl, farShoulder: farSh, farElbow: farEl,
-        nearHand, farHand
-      },
-      rootG, view: 'side'
-    };
-  }
-
-  function sideHead(g, ns) {
-    E('path', { d: 'M -6 -9 C -13 -6 -15 3 -13.4 13 C -12.4 18 -8.2 17 -8 11 C -8.6 4 -6.4 -2 -3 -5 Z', fill: 'url(#' + ns + 'hair)' }, g);
-    E('path', { d: 'M 7.4 -18 C 9.4 -14 9.3 -7 7 -3.2 C 5.4 -0.4 2.6 1.2 -0.4 1.2 C -3.6 1.2 -6.2 -0.6 -7.4 -3.6 C -8.8 -7.4 -8.6 -14 -7.2 -18 C -4 -21.4 4 -21.6 7.4 -18 Z', fill: 'url(#' + ns + 'skin)', stroke: PAL.line, 'stroke-width': 0.8 }, g);
-    E('path', { d: 'M 5.6 -3.4 C 6.4 -1.4 5 0.2 2.6 1', fill: 'none', stroke: 'rgba(140,70,45,0.25)', 'stroke-width': 0.8 }, g);
-    E('path', { d: 'M 9.2 -13.4 L 11.2 -11.4 L 9.4 -9.8', fill: 'none', stroke: 'rgba(140,75,50,0.5)', 'stroke-width': 1, 'stroke-linejoin': 'round' }, g);
-    E('ellipse', { cx: -2.8, cy: -11, rx: 1.7, ry: 2.4, fill: PAL.skinLo, opacity: 0.9 }, g);
-    E('path', { d: 'M 8.2 -16 C 7.6 -23 1.6 -25.4 -3.2 -23.6 C -8 -22 -9.2 -16 -8.4 -8.6 C -9.4 -3 -11.6 3 -12.6 8 C -9.6 10 -6.6 7 -5.6 1 C -4 -6 -3 -9.6 0 -11.6 C 4 -13.6 6.6 -13.4 8.2 -16 Z', fill: 'url(#' + ns + 'hair)' }, g);
-    E('path', { d: 'M 5.2 -21 C 1.6 -23 -3 -22.6 -6 -20', fill: 'none', stroke: 'rgba(255,255,255,0.16)', 'stroke-width': 1.3 }, g);
-    E('circle', { cx: -8.4, cy: -14.6, r: 4.2, fill: 'url(#' + ns + 'hair)' }, g);
-    E('circle', { cx: -9.4, cy: -16, r: 1.5, fill: 'rgba(255,255,255,0.13)' }, g);
-    E('ellipse', { cx: 5.4, cy: -13.6, rx: 1, ry: 1.2, fill: '#2A1A16' }, g);
-    E('path', { d: 'M 3.4 -16.4 L 6.8 -16', stroke: '#3A241D', 'stroke-width': 0.9, 'stroke-linecap': 'round', fill: 'none' }, g);
-    E('path', { d: 'M 8.4 -6.6 C 9 -6.2 9.6 -6.4 9.9 -6.9', fill: 'none', stroke: 'rgba(170,70,70,0.55)', 'stroke-width': 0.9 }, g);
-  }
-
-  function sideFoot(g, ns) {
-    return E('g', {}, g).appendChild(
-      E('path', { d: 'M -3.4 0 C -4.6 2.6 -4.4 6.4 -1 6.8 L 13.6 7.2 C 16.4 7.3 16.8 4.2 14 3.2 L 0.4 0.2 Z', fill: PAL.shoe, stroke: 'rgba(0,0,0,0.3)', 'stroke-width': 0.6 }, g)
-    );
-  }
-  function sideHand(g, ns) {
-    return E('g', {}, g).appendChild(
-      E('path', { d: 'M -3 0 C -4 3.4 -2.8 7 0 7.4 C 2.8 7.6 3.7 5.2 3.3 2 L 3 -1 Z', fill: PAL.skin, stroke: 'rgba(120,60,40,0.25)', 'stroke-width': 0.6 }, g)
-    );
-  }
-  function sideDumbbell(g, ns) {
-    const d = E('g', { class: 'db' }, g);
-    E('rect', { x: -1.1, y: 3, width: 2.2, height: 8, rx: 1, fill: '#8E97A8' }, d);
-    E('rect', { x: -3.4, y: 9.4, width: 6.8, height: 3.2, rx: 1.6, fill: '#E4E9F3' }, d);
-    E('rect', { x: -3.4, y: 1.6, width: 6.8, height: 3.2, rx: 1.6, fill: '#E4E9F3' }, d);
-    E('rect', { x: -4.2, y: 9.2, width: 8.4, height: 1, rx: 0.5, fill: PAL.lime, opacity: 0.85 }, d);
-    E('rect', { x: -4.2, y: 1.4, width: 8.4, height: 1, rx: 0.5, fill: PAL.lime, opacity: 0.85 }, d);
-  }
-
-  function buildProps(g, ns) {
-    const mat = E('g', {}, g);
-    E('rect', { x: 44, y: 294, width: 272, height: 24, rx: 10, fill: 'url(#' + ns + 'mat)' }, mat);
-    E('rect', { x: 44, y: 294, width: 272, height: 2.6, rx: 1.3, fill: 'rgba(255,255,255,0.16)' }, mat);
-    E('rect', { x: 44, y: 294, width: 272, height: 2.6, rx: 1.3, fill: PAL.coral, opacity: 0.28 }, mat);
-    E('rect', { x: 46, y: 316, width: 268, height: 3, rx: 1.5, fill: '#0A0C11', opacity: 0.6 }, mat);
-
-    const bench = E('g', { opacity: 0 }, g);
-    E('rect', { x: -36, y: -11, width: 72, height: 11, rx: 4.5, fill: '#39415502' }, bench);
-    E('rect', { x: -36, y: -11, width: 72, height: 11, rx: 4.5, fill: '#3A4254' }, bench);
-    E('rect', { x: -36, y: -11, width: 72, height: 2.6, rx: 1.3, fill: 'rgba(255,255,255,0.18)' }, bench);
-    E('rect', { x: -28, y: 0, width: 5, height: 26, fill: '#252B38' }, bench);
-    E('rect', { x: 22, y: 0, width: 5, height: 26, fill: '#252B38' }, bench);
-    E('rect', { x: -28, y: 22, width: 55, height: 4, rx: 2, fill: PAL.coral, opacity: 0.35 }, bench);
-
-    const step = E('g', { opacity: 0 }, g);
-    E('rect', { x: -40, y: -32, width: 80, height: 32, rx: 3, fill: '#2F3746' }, step);
-    E('rect', { x: -40, y: -32, width: 80, height: 3.4, rx: 1.7, fill: 'rgba(255,255,255,0.2)' }, step);
-    E('rect', { x: -40, y: -32, width: 3.4, height: 32, fill: PAL.coral, opacity: 0.45 }, step);
-    E('rect', { x: -36, y: -28, width: 72, height: 1.4, fill: 'rgba(255,255,255,0.08)' }, step);
-
-    const wall = E('g', { opacity: 0 }, g);
-    E('rect', { x: -10, y: -170, width: 20, height: 170, rx: 2, fill: '#2A3140' }, wall);
-    E('rect', { x: 7, y: -170, width: 3, height: 170, fill: PAL.coral, opacity: 0.3 }, wall);
-    E('rect', { x: -24, y: -4, width: 40, height: 4, rx: 2, fill: '#202634' }, wall);
-
-    const band = E('path', { d: '', fill: 'none', stroke: PAL.lime, 'stroke-width': 3.2, 'stroke-linecap': 'round', opacity: 0, filter: 'url(#' + ns + 'glow)' }, g);
-    const rope = E('g', { opacity: 0, fill: 'none', stroke: 'rgba(201,245,63,0.9)', 'stroke-width': 1.9, 'stroke-linecap': 'round' }, g);
-    const ropeArc = E('path', { d: '' }, rope);
-
-    return { mat, bench, step, wall, band, rope, ropeArc };
-  }
-
-  /* ================= FRONT VIEW ================= */
-  function buildFront(host, ns) {
-    const root = E('g', { class: 'fig' }, host);
-    const cam = E('g', { class: 'cam' }, root);
-    E('ellipse', { cx: 0, cy: 0, rx: 50, ry: 8.5, fill: 'url(#' + ns + 'shadow)', opacity: 0.7, class: 'fshadow' }, cam);
-    const props = E('g', { class: 'props' }, cam);
-    const body = E('g', { class: 'body' }, cam);
-    const rootG = E('g', {}, body);
-
-    const legFar = frontLeg(rootG, -1, ns, 0.72);
-    const legNear = frontLeg(rootG, 1, ns, 1);
-    const torsoG = E('g', {}, rootG);
-
-    const pts = [
-      [0, -55], [11, -53], [19, -48], [22, -40], [19, -30], [14.5, -19],
-      [15.5, -7], [15, 8], [3, 10],
-      [-3, 10], [-15, 8], [-15.5, -7], [-14.5, -19], [-19, -30], [-22, -40], [-19, -48], [-11, -53]
-    ];
-    E('path', { d: smoothPath(pts, true, 0.95), fill: 'url(#' + ns + 'skin)', stroke: PAL.line, 'stroke-width': 0.9 }, torsoG);
-    const TOP = [
-      [-16.6, -45.4], [-9, -47.2], [0, -46.2], [9, -47.2], [16.6, -45.4], [20, -39.6],
-      [16, -34], [8, -35.6], [0, -33.8], [-8, -35.6], [-16, -34], [-20, -39.6]
-    ];
-    E('path', { d: smoothPath(TOP, true, 0.9), fill: 'url(#' + ns + 'coral)' }, torsoG);
-    E('path', { d: 'M -8.8 -46.6 C -7 -39 7 -39 8.8 -46.6', fill: 'none', stroke: 'rgba(255,255,255,0.22)', 'stroke-width': 1.2 }, torsoG);
-    E('path', { d: 'M -9.6 -44.6 C -9.8 -48 -9.4 -50.4 -8.6 -51.6 L -5.8 -51 C -6.6 -49 -6.8 -46.6 -6.8 -44.2 Z', fill: '#F63A5E' }, torsoG);
-    E('path', { d: 'M 9.6 -44.6 C 9.8 -48 9.4 -50.4 8.6 -51.6 L 5.8 -51 C 6.6 -49 6.8 -46.6 6.8 -44.2 Z', fill: '#F63A5E' }, torsoG);
-    E('path', { d: 'M -15 -37 C -6 -34.4 6 -34.4 15 -37', fill: 'none', stroke: 'rgba(255,255,255,0.2)', 'stroke-width': 1.1 }, torsoG);
-
-    const WAIST = [[13, 8], [12.4, -1], [10.6, -8], [-10.6, -8], [-12.4, -1], [-13, 8], [-3, 9.6], [3, 9.6]];
-    E('path', { d: smoothPath(WAIST, true, 0.9), fill: 'url(#' + ns + 'suit)' }, torsoG);
-    E('path', { d: 'M -11 -6 C -4 -3 4 -3 11 -6', fill: 'none', stroke: PAL.coral, 'stroke-width': 1.5, opacity: 0.85 }, torsoG);
-    E('path', { d: 'M 0 -8 L 0 6', stroke: 'rgba(150,90,60,0.18)', 'stroke-width': 0.7 }, torsoG);
-
-    mus(torsoG, 'abs', { type: 'ellipse', cx: 0, cy: -20, rx: 6.2, ry: 8.6 }, ns);
-    mus(torsoG, 'oblique', { type: 'ellipse', cx: -11.4, cy: -13, rx: 3.4, ry: 5.6 }, ns);
-    mus(torsoG, 'oblique', { type: 'ellipse', cx: 11.4, cy: -13, rx: 3.4, ry: 5.6 }, ns);
-    mus(torsoG, 'pec', { type: 'ellipse', cx: 7, cy: -38, rx: 5.4, ry: 3.8 }, ns);
-    mus(torsoG, 'pec', { type: 'ellipse', cx: -7, cy: -38, rx: 5.4, ry: 3.8 }, ns);
-    mus(torsoG, 'delt', { type: 'ellipse', cx: 17.6, cy: -43, rx: 4.4, ry: 3.8 }, ns);
-    mus(torsoG, 'delt', { type: 'ellipse', cx: -17.6, cy: -43, rx: 4.4, ry: 3.8 }, ns);
-    mus(torsoG, 'glute', { type: 'ellipse', cx: 9.5, cy: 5, rx: 4.6, ry: 3.6 }, ns);
-    mus(torsoG, 'glute', { type: 'ellipse', cx: -9.5, cy: 5, rx: 4.6, ry: 3.6 }, ns);
-
-    const neck = E('g', { transform: 'translate(0 -55)' }, torsoG);
-    E('rect', { x: -3.6, y: -7, width: 7.2, height: 9, fill: 'url(#' + ns + 'skin)' }, neck);
-    const headG = E('g', { transform: 'translate(0 -11)' }, neck);
-    frontHead(headG, ns);
-
-    const armFar = frontArm(torsoG, -1, ns, 0.75);
-    const armNear = frontArm(torsoG, 1, ns, 1);
-
-    const P = buildProps(props, ns);
-    P.step.setAttribute('transform', 'translate(0 296)');
-    P.bench.setAttribute('transform', 'translate(0 300)');
-    P.wall.setAttribute('transform', 'translate(0 300)');
-
-    return {
-      root, cam, props: P, body, rootG,
-      joints: {
-        nearLeg: legNear.thigh, nearKnee: legNear.knee, nearAnkle: legNear.ankle,
-        farLeg: legFar.thigh, farKnee: legFar.knee, farAnkle: legFar.ankle,
-        torso: torsoG, head: headG,
-        nearShoulder: armNear.shoulder, nearElbow: armNear.elbow,
-        farShoulder: armFar.shoulder, farElbow: armFar.elbow,
-        nearHand: armNear.hand, farHand: armFar.hand
-      },
-      view: 'front'
-    };
-  }
-
-  function frontLeg(parent, side, ns, op) {
-    const wrap = E('g', { transform: 'translate(' + (10.4 * side) + ' 0) scale(' + side + ' 1)' }, parent);
-    const thigh = E('g', {}, wrap);
-    makeLimb(thigh, { len: LEN.thigh, w0: 19, w1: 12, bulge: 0.16, at: 0.3, fill: 'url(#' + ns + 'suit)' }, ns).setAttribute('opacity', op);
-    E('path', { d: 'M 7.4 2 C 8.4 14 7.4 30 5.6 42', fill: 'none', stroke: PAL.coral, 'stroke-width': 1.9, 'stroke-linecap': 'round', opacity: 0.55 }, thigh);
-    mus(thigh, 'quad', { type: 'ellipse', cx: 2.6, cy: 16, rx: 5.6, ry: 12.5 }, ns);
-    mus(thigh, 'adductor', { type: 'ellipse', cx: -4.6, cy: 10, rx: 3, ry: 6 }, ns);
-    const knee = E('g', { transform: 'translate(0 ' + LEN.thigh + ')' }, thigh);
-    makeLimb(knee, { len: LEN.shin, w0: 12, w1: 6.6, bulge: 0.18, at: 0.26, fill: 'url(#' + ns + 'suit)' }, ns).setAttribute('opacity', op);
-    mus(knee, 'calf', { type: 'ellipse', cx: 0.6, cy: 12, rx: 4.4, ry: 9.4 }, ns);
-    const ankle = E('g', { transform: 'translate(0 ' + LEN.shin + ')' }, knee);
-    E('path', { d: 'M -5.6 -1 C -6.6 4 -5.6 8 0 8.4 C 5.6 8.8 6.6 4 5.6 -1 Z', fill: PAL.shoe, opacity: op }, ankle);
-    E('rect', { x: -5.6, y: 6.2, width: 11.2, height: 2, rx: 1, fill: PAL.lime, opacity: 0.5 * op }, ankle);
-    return { wrap, thigh, knee, ankle };
-  }
-
-  function frontArm(parent, side, ns, op) {
-    const wrap = E('g', { transform: 'translate(' + (20.5 * side) + ' -43) scale(' + side + ' 1)' }, parent);
-    const shoulder = E('g', {}, wrap);
-    makeLimb(shoulder, { len: LEN.upper, w0: 10.8, w1: 7.4, bulge: 0.15, at: 0.36 }, ns).setAttribute('opacity', op);
-    mus(shoulder, 'delt', { type: 'ellipse', cx: 2.6, cy: 2.6, rx: 4.4, ry: 4 }, ns);
-    mus(shoulder, 'bicep', { type: 'ellipse', cx: 0, cy: 15, rx: 3.2, ry: 7.6 }, ns);
-    const elbow = E('g', { transform: 'translate(0 ' + LEN.upper + ')' }, shoulder);
-    makeLimb(elbow, { len: LEN.fore, w0: 7.4, w1: 4.6, bulge: 0.12, at: 0.28 }, ns).setAttribute('opacity', op);
-    const hand = E('g', { transform: 'translate(0 ' + LEN.fore + ')' }, elbow);
-    E('path', { d: 'M -3 0 C -4 3.4 -2.8 7 0 7.4 C 2.8 7.6 3.7 5.2 3.3 2 L 3 -1 Z', fill: PAL.skin, opacity: op }, hand);
-    const db = E('g', { class: 'db', transform: 'rotate(90)' }, hand);
-    E('rect', { x: -1.1, y: 4, width: 2.2, height: 8, rx: 1, fill: '#8E97A8' }, db);
-    E('rect', { x: -3.4, y: 10, width: 6.8, height: 3.2, rx: 1.6, fill: '#E4E9F3' }, db);
-    E('rect', { x: -3.4, y: 2, width: 6.8, height: 3.2, rx: 1.6, fill: '#E4E9F3' }, db);
-    return { shoulder, elbow, hand, wrap };
-  }
-
-  function frontHead(g, ns) {
-    E('ellipse', { cx: 0, cy: 0, rx: 8.8, ry: 10.4, fill: 'url(#' + ns + 'skin)', stroke: PAL.line, 'stroke-width': 0.8 }, g);
-    E('path', { d: 'M -8.8 -2 C -9.4 -12 -4 -16.6 0 -16.6 C 4 -16.6 9.4 -12 8.8 -2 C 5.6 -6.4 3 -8.4 0 -8.4 C -3 -8.4 -5.6 -6.4 -8.8 -2 Z', fill: 'url(#' + ns + 'hair)' }, g);
-    E('circle', { cx: 0, cy: -17.4, r: 4.6, fill: 'url(#' + ns + 'hair)' }, g);
-    E('circle', { cx: -1.4, cy: -18.8, r: 1.4, fill: 'rgba(255,255,255,0.13)' }, g);
-    E('ellipse', { cx: 3.3, cy: -2.4, rx: 1.05, ry: 1.3, fill: '#2A1A16' }, g);
-    E('ellipse', { cx: -3.3, cy: -2.4, rx: 1.05, ry: 1.3, fill: '#2A1A16' }, g);
-    E('path', { d: 'M 1.8 -5.6 L 4.6 -5.9 M -1.8 -5.6 L -4.6 -5.9', stroke: '#3A241D', 'stroke-width': 0.9, 'stroke-linecap': 'round', fill: 'none' }, g);
-    E('path', { d: 'M -1.8 4.6 C -0.7 5.8 0.7 5.8 1.8 4.6', fill: 'none', stroke: 'rgba(170,70,70,0.6)', 'stroke-width': 1 }, g);
-  }
-
-  /* ================= FK ================= */
-  function rotv(v, a) {
-    const c = Math.cos(a * RAD), s = Math.sin(a * RAD);
-    return [v[0] * c - v[1] * s, v[0] * s + v[1] * c];
-  }
-  function add(a, b) { return [a[0] + b[0], a[1] + b[1]]; }
-
-  function fkSide(p) {
-    const r = p.root || [180, 199, 0], rr = r[2] || 0;
-    const W = (pt) => add([r[0], r[1]], rotv(pt, rr));
-    const out = { root: [r[0], r[1]] };
-    ['near', 'far'].forEach((side) => {
-      const off = side === 'near' ? 2.6 : -3.2;
-      const leg = p[side + 'Leg'] || [0, 0], foot = p[side + 'Foot'] || 0;
-      const hip = [off, 0];
-      const knee = add(hip, rotv([0, LEN.thigh], leg[0]));
-      const ankle = add(knee, rotv([0, LEN.shin], leg[0] + leg[1]));
-      const toe = add(ankle, rotv([LEN.foot, 5], leg[0] + leg[1] + foot));
-      const heel = add(ankle, rotv([-4, 7], leg[0] + leg[1] + foot));
-      const t = p.torso || 0;
-      const sh = rotv([side === 'near' ? 3.4 : -4.6, -46], t);
-      const arm = p[side + 'Arm'] || [0, 0];
-      const elbow = add(sh, rotv([0, LEN.upper], t + arm[0]));
-      const hand = add(elbow, rotv([0, LEN.fore], t + arm[0] + arm[1]));
-      out[side] = {
-        hip: W(hip), knee: W(knee), ankle: W(ankle), toe: W(toe), heel: W(heel),
-        shoulder: W(sh), elbow: W(elbow), hand: W(hand)
-      };
-    });
-    out.head = W(rotv([1, -70], p.torso || 0));
-    out.shoulderMid = W(rotv([-1, -46], p.torso || 0));
-    out.hipMid = W([0, 0]);
-    return out;
-  }
-
-  function fkFront(p) {
-    const r = p.root || [180, 199, 0], rr = r[2] || 0;
-    const W = (pt) => add([r[0], r[1]], rotv(pt, rr));
-    const out = { root: [r[0], r[1]] };
-    [['near', 1], ['far', -1]].forEach(([side, sg]) => {
-      const leg = p[side + 'Leg'] || [0, 0], foot = p[side + 'Foot'] || 0;
-      const hip = [10.4 * sg, 0];
-      const knee = add(hip, rotv([0, LEN.thigh], leg[0] * sg));
-      const ankle = add(knee, rotv([0, LEN.shin], (leg[0] + leg[1]) * sg));
-      const toe = add(ankle, rotv([0, 8], 0));
-      const t = p.torso || 0;
-      const sh = rotv([20.5 * sg, -43], t);
-      const arm = p[side + 'Arm'] || [0, 0];
-      const elbow = add(sh, rotv([0, LEN.upper], (t + arm[0]) * sg));
-      const hand = add(elbow, rotv([0, LEN.fore], (t + arm[0] + arm[1]) * sg));
-      out[side] = { hip: W(hip), knee: W(knee), ankle: W(ankle), toe: W(toe), shoulder: W(sh), elbow: W(elbow), hand: W(hand) };
-    });
-    out.head = W([0, -78]);
-    out.hipMid = W([0, 0]);
-    return out;
-  }
-
-  /* ================= factory ================= */
-  const DEF = {
-    root: [180, 199, 0], cam: [1.5, 180, 208], torso: 0, head: 0,
-    nearArm: [4, -8], farArm: [-2, -5], nearLeg: [-1, 2], farLeg: [1, 2],
-    nearFoot: 0, farFoot: 0, prop: {}
-  };
-
-  function makeFigure(svg, view) {
-    const ns = 'f' + (++FIGN) + '-';
-    defs(svg, ns);
-    const host = E('g', {}, svg);
-    const fig = view === 'front' ? buildFront(host, ns) : buildSide(host, ns);
-    const j = fig.joints;
-    const q = (n) => Math.round(n * 100) / 100;
-
+  function mount(box) {
+    if (!box) return null;
+    if (box.__figs) return box.__figs;
+    const imgs = Array.from(box.querySelectorAll('.f3 img'));
     const api = {
-      el: fig.root,
-      view,
-      setPose(p) {
-        p = Object.assign({}, DEF, p || {});
-        const cam = p.cam || DEF.cam;
-        fig.cam.setAttribute('transform', 'translate(180 180) scale(' + q(cam[0]) + ') translate(' + q(-cam[1]) + ' ' + q(-cam[2]) + ')');
-        const r = p.root;
-        fig.rootG.setAttribute('transform', 'translate(' + q(r[0]) + ' ' + q(r[1]) + ') rotate(' + q(r[2] || 0) + ')');
-        j.torso.setAttribute('transform', 'rotate(' + q(p.torso) + ')');
-        j.head.setAttribute('transform', 'translate(0 ' + (view === 'front' ? -11 : -8) + ') rotate(' + q(p.head) + ')');
-        j.nearLeg.setAttribute('transform', 'rotate(' + q(p.nearLeg[0]) + ')');
-        j.nearKnee.setAttribute('transform', 'translate(0 ' + LEN.thigh + ') rotate(' + q(p.nearLeg[1]) + ')');
-        j.farLeg.setAttribute('transform', 'rotate(' + q(p.farLeg[0]) + ')');
-        j.farKnee.setAttribute('transform', 'translate(0 ' + LEN.thigh + ') rotate(' + q(p.farLeg[1]) + ')');
-        j.nearAnkle.setAttribute('transform', 'translate(0 ' + LEN.shin + ') rotate(' + q(p.nearFoot) + ')');
-        j.farAnkle.setAttribute('transform', 'translate(0 ' + LEN.shin + ') rotate(' + q(p.farFoot) + ')');
-        j.nearShoulder.setAttribute('transform', (view === 'front' ? 'rotate(' + q(p.nearArm[0]) + ')' : 'translate(3.4 -46) rotate(' + q(p.nearArm[0]) + ')'));
-        j.nearElbow.setAttribute('transform', 'translate(0 ' + LEN.upper + ') rotate(' + q(p.nearArm[1]) + ')');
-        j.farShoulder.setAttribute('transform', (view === 'front' ? 'rotate(' + q(p.farArm[0]) + ')' : 'translate(-4.6 -46) rotate(' + q(p.farArm[0]) + ')'));
-        j.farElbow.setAttribute('transform', 'translate(0 ' + LEN.upper + ') rotate(' + q(p.farArm[1]) + ')');
-
-        const pr = p.prop || {};
-        const P = fig.props;
-        P.bench.setAttribute('opacity', pr.bench ? 1 : 0);
-        if (pr.bench) P.bench.setAttribute('transform', 'translate(' + q(pr.bench[0]) + ' ' + q(pr.bench[1]) + ') rotate(' + q(pr.bench[2] || 0) + ')');
-        P.step.setAttribute('opacity', pr.step ? 1 : 0);
-        if (pr.step) P.step.setAttribute('transform', 'translate(' + q(pr.step[0]) + ' ' + q(pr.step[1]) + ')');
-        P.wall.setAttribute('opacity', pr.wall ? 1 : 0);
-        if (pr.wall) P.wall.setAttribute('transform', 'translate(' + q(pr.wall[0]) + ' ' + q(pr.wall[1]) + ')');
-        fig.root.classList.toggle('has-db', !!pr.db);
-        if (pr.band) {
-          const b = pr.band;
-          P.band.setAttribute('opacity', 1);
-          P.band.setAttribute('d', 'M ' + q(b.a[0]) + ' ' + q(b.a[1]) + ' Q ' + q((b.a[0] + b.b[0]) / 2) + ' ' + q((b.a[1] + b.b[1]) / 2 + (b.sag === undefined ? 8 : b.sag)) + ' ' + q(b.b[0]) + ' ' + q(b.b[1]));
-        } else P.band.setAttribute('opacity', 0);
-        if (pr.rope !== undefined && pr.rope !== 0) {
-          const hands = pr.ropeHands || [[156, 210], [204, 210]];
-          const ph = pr.rope;
-          P.rope.setAttribute('opacity', 1);
-          const bx = pr.ropeBox || [180, (hands[0][1] + hands[1][1]) / 2 + 44, 62, 90];
-          const cx = bx[0], cy = bx[1], rx = bx[2], ry = bx[3];
-          P.ropeArc.setAttribute('d', 'M ' + q(cx - rx) + ' ' + q(cy) + ' A ' + rx + ' ' + ry + ' 0 1 1 ' + q(cx + rx) + ' ' + q(cy) + ' A ' + rx + ' ' + ry + ' 0 1 1 ' + q(cx - rx) + ' ' + q(cy));
-          P.ropeArc.setAttribute('stroke-dasharray', '26 15');
-          P.ropeArc.setAttribute('stroke-dashoffset', q(140 * ph));
-          P.ropeArc.setAttribute('opacity', '0.75');
-        } else P.rope.setAttribute('opacity', 0);
-        const sh = p.shadow;
-        const s = fig.root.querySelector('.fshadow');
-        if (s) {
-          const d = sh || [r[0] + 3, 296, 52, 8, 0.55];
-          s.setAttribute('cx', q(d[0])); s.setAttribute('cy', q(d[1]));
-          s.setAttribute('rx', q(d[2])); s.setAttribute('ry', q(d[3]));
-          s.setAttribute('opacity', d[4]);
+      imgs, cur: null, n: imgs.length,
+      set(id) {
+        if (api.cur === id) return api;
+        const u = FIGS[id];
+        if (!u) return api;
+        api.cur = id;
+        imgs.forEach((im, i) => { im.src = u[i] || u[u.length - 1]; });
+        api.paint(0);
+        return api;
+      },
+      paint(p) {
+        for (let i = 0; i < imgs.length; i++) {
+          let o = 1 - Math.abs(p - i);
+          o = o < 0 ? 0 : o > 1 ? 1 : o;
+          imgs[i].style.opacity = o < 0.03 ? '0' : o > 0.97 ? '1' : o.toFixed(3);
         }
       },
-      setMuscles(map, pulse) {
-        const els = this._musEls || (this._musEls = Array.from(fig.root.querySelectorAll('.mus')));
-        for (const el of els) {
-          const v = map[el.getAttribute('data-muscle')] || 0;
-          if (v < 0.05) { if (el.getAttribute('opacity') !== '0') el.setAttribute('opacity', '0'); continue; }
-          el.setAttribute('opacity', ((0.3 + 0.7 * Math.min(1, v)) * (0.7 + 0.3 * pulse)).toFixed(2));
-        }
-      },
-      fk(p) { return (view === 'front' ? fkFront : fkSide)(Object.assign({}, DEF, p || {})); }
+      morph(ph) {
+        const n = api.n - 1;
+        const p = n * (1 - Math.abs(2 * Math.min(1, Math.max(0, ph)) - 1));
+        const i = Math.floor(p), f = p - i;
+        if (i >= n) { api.paint(n); return; }
+        const e = f <= 0.28 ? 0 : f >= 0.72 ? 1 : (f - 0.28) / 0.44;
+        api.paint(i + e * e * (3 - 2 * e));
+      }
     };
-    api.setPose({});
+    box.__figs = api;
     return api;
   }
-
-  window.buildFigure = makeFigure;
-  window.__rig = { smoothPath, limbD, PAL, E, fkSide, fkFront, LEN };
-})();
-</script>
-<script>/* anims.js */
-/* ============================================================
-   anims.js — exercise choreography.  ph: 0..1 cycle
-   conventions: thigh 0 = straight down, + swings back, - forward
-                knee + = flex (shin folds back)
-                torso + = lean forward
-                arm 0 = down along torso, - swings forward,
-                front view: mirrored groups, - = outward/up
-   ============================================================ */
-(function () {
-  const R = window.__rig;
-  const FL = 296;          // floor
-  const ANK = 8;           // ankle height above sole
-  const D = Math.PI / 180;
-  const sin = Math.sin, cos = Math.cos, PI = Math.PI, abs = Math.abs;
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const clamp = (t) => t < 0 ? 0 : t > 1 ? 1 : t;
-  const clamp2 = (v) => v < -1 ? -1 : v > 1 ? 1 : v;
-  const ez = (t) => 0.5 - 0.5 * cos(PI * clamp(t));
-  const wave = (t, a, c) => {
-    a = a === undefined ? 0.44 : a; c = c === undefined ? 0.44 : c;
-    const hold = 1 - a - c;
-    if (t < a) return ez(t / a);
-    if (t < a + hold) return 1;
-    return 1 - ez((t - a - hold) / c);
-  };
-
-  function rotv(v, a) {
-    const c = cos(a * D), s = sin(a * D);
-    return [v[0] * c - v[1] * s, v[0] * s + v[1] * c];
-  }
-  const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
-
-  /* --- two-link leg IK (hip, ankle world) -> [thigh, knee] --- */
-  function legIK(hip, ankle, kneeBack) {
-    const L1 = 46, L2 = 44;
-    const dx = ankle[0] - hip[0], dy = ankle[1] - hip[1];
-    let d = Math.hypot(dx, dy);
-    d = Math.min(d, L1 + L2 - 0.8);
-    d = Math.max(d, abs(L1 - L2) + 1);
-    const t0 = Math.atan2(-dx, dy) / D;
-    const A = Math.acos(clamp2((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))) / D;
-    const g = Math.acos(clamp2((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2))) / D;
-    const K = 180 - g;
-    const sg = kneeBack ? 1 : -1;
-    return [t0 + sg * A, -sg * K];
-  }
-  function ikSide(p, side, ank) {
-    const off = side === 'near' ? 2.6 : -3.2;
-    return legIK([p.root[0] + off, p.root[1]], ank, false);
-  }
-  function ikFront(p, side, ank) {
-    const hipX = p.root[0] + 10.4 * side, hipY = p.root[1];
-    return legIK([0, 0], [(ank[0] - hipX) * side, ank[1] - hipY], false);
-  }
-
-  function base(o) {
-    return Object.assign({
-      root: [180, 199, 0], torso: 0, head: 0,
-      nearArm: [4, -8], farArm: [-2, -5],
-      nearLeg: [-1, 2], farLeg: [1, 2], nearFoot: 0, farFoot: 0,
-      cam: [1.5, 180, 206], prop: {}, m: {}
-    }, o);
-  }
-  function flatFeet(p) {
-    p.nearFoot = -(p.nearLeg[0] + p.nearLeg[1]);
-    p.farFoot = -(p.farLeg[0] + p.farLeg[1]);
-    return p;
-  }
-  function plant(p, floor, which) {
-    const f = R.fkSide(Object.assign({}, p, { root: [180, 0, 0] }));
-    let sole;
-    if (which === 'near') sole = f.near.ankle[1];
-    else if (which === 'far') sole = f.far.ankle[1];
-    else sole = Math.max(f.near.ankle[1], f.far.ankle[1]);
-    p.root[1] = (floor || FL) - sole - 7.2;
-    return p;
-  }
-  function footShadow(p, w) {
-    const f = R.fkSide(p);
-    const cx = (f.near.ankle[0] + f.far.ankle[0]) / 2;
-    p.shadow = [cx + 4, FL - 1, w || 46, 8, 0.5];
-    return p;
-  }
-
-  const A = {};
-
-  /* ================= MONDAY : hip & lower ================= */
-  A.gluteKickback = {
-    name: '글루트 킥백', view: 'side', cam: [1.4, 176, 218],
-    cue: ['무릎이 발끝을 넘지 않게!', '올라갈 때 엉덩이 꽉!', '허리가 꺾이지 않게 일자로'],
-    frame(ph) {
-      const k = wave(ph, 0.42, 0.4);
-      const p = base({
-        root: [176, 246, 0], torso: 74 - 5 * k, head: -54 + 8 * k,
-        nearLeg: [lerp(0, 102, k), lerp(92, 10, k)],
-        farLeg: [0, 92], nearFoot: lerp(-16, 6, k), farFoot: -16,
-        nearArm: [-72, 0], farArm: [-74, 0]
-      });
-      p.cam = [1.28, 164, 218];
-      // kneeling leg carries the base height
-      plant(p, FL, 'far');
-      p.m = { glute: 0.5 + 0.5 * k, ham: 0.45 + 0.25 * k, erector: 0.3, abs: 0.25 };
-      p.shadow = [178, FL - 2, 70, 8, 0.4];
-      return p;
-    }
-  };
-
-  A.hipThrust = {
-    name: '힙 쓰러스트', view: 'side', cam: [1.34, 168, 236],
-    cue: ['올라갈 때 엉덩이 꽉 쥐어주세요', '무릎은 발끝 방향으로', '허리 대신 엉덩이로 들어올리기'],
-    frame(ph) {
-      const k = wave(ph, 0.44, 0.44);
-      const t = lerp(-100, -122, k);
-      const sh = [138, 262];
-      const rv = rotv([3.4, -46], t);
-      const root = [sh[0] - rv[0], sh[1] - rv[1]];
-      const p = base({
-        root: [root[0], root[1], 0], torso: t, head: 62 - 8 * k,
-        nearArm: [52, 20], farArm: [56, 16]
-      });
-      p.nearLeg = ikSide(p, 'near', [root[0] + 52, FL - ANK]);
-      p.farLeg = ikSide(p, 'far', [root[0] + 44, FL - ANK]);
-      flatFeet(p);
-      p.prop.bench = [sh[0] - 6, sh[1] + 11];
-      p.cam = [1.34, 162, 238];
-      p.m = { glute: 0.55 + 0.45 * k, ham: 0.5 + 0.3 * k, abs: 0.3, erector: 0.25 };
-      p.shadow = [root[0] + 14, FL - 2, 80, 8, 0.4];
-      return p;
-    }
-  };
-
-  A.rdl = {
-    name: '루마니안 데드리프트', view: 'side', cam: [1.44, 176, 210],
-    cue: ['가슴을 편 채 엉덩이를 뒤로', '햄스트링이 당기는 곳까지', '무릎은 살짝만 굽혀주세요'],
-    frame(ph) {
-      const k = wave(ph, 0.46, 0.46);
-      const t = lerp(4, 62, k);
-      const p = base({
-        root: [180 - 14 * k, 199, 0], torso: t, head: -t * 0.5,
-        nearLeg: [-6 - 6 * k, 10 + 10 * k], farLeg: [-4 - 6 * k, 10 + 10 * k],
-        nearArm: [-t + 6, -4], farArm: [-t + 4, -4], prop: { db: 1 }
-      });
-      flatFeet(p);
-      plant(p, FL, 'max');
-      p.cam = [1.44, 174, 212];
-      p.m = { ham: 0.55 + 0.45 * k, glute: 0.4 + 0.4 * k, erector: 0.5 + 0.3 * k, trap: 0.3, abs: 0.2 };
-      footShadow(p, 44);
-      return p;
-    }
-  };
-
-  A.sideLunge = {
-    name: '사이드 런지', view: 'front', cam: [1.32, 182, 212],
-    cue: ['엉덩이를 뒤로 빼며 앉기', '무릎이 안쪽으로 무너지지 않게', '반대쪽 다리는 쭉 펴주세요'],
-    frame(ph) {
-      const dir = 1;
-      const k = wave(ph, 0.44, 0.44);
-      const p = base({ torso: 6 + 6 * k, head: -4, nearArm: [6, -10], farArm: [-6, -8] });
-      p.root = [180 + 24 * k * dir, 199 + 16 * k, 0];
-      const ankN = [p.root[0] + 30 * dir + 30, FL - ANK];
-      const ankF = [p.root[0] - 10 - 66 * dir * k, FL - ANK];
-      p.nearLeg = ikFront(p, 1 * dir, ankN);
-      p.farLeg = ikFront(p, -1 * dir, ankF);
-      p.cam = [1.24, 180 + 16 * k * dir, 214];
-      p.m = { glute: 0.5 + 0.4 * k, quad: 0.5 + 0.3 * k, adductor: 0.35 + 0.3 * k, ham: 0.3 };
-      p.shadow = [p.root[0] + 8 * dir, FL - 1, 84, 8, 0.45];
-      return p;
-    }
-  };
-
-  A.bandSquat = {
-    name: '밴드 스쿼트', view: 'front', cam: [1.4, 180, 208],
-    cue: ['밴드를 옆으로 밀며 앉기', '무릎은 발끝 방향', '일어날 때 엉덩이 꽉'],
-    frame(ph) {
-      const k = wave(ph, 0.45, 0.45);
-      const p = base({ torso: 6 + 4 * k, head: -4, nearArm: [-7, -14], farArm: [-7, -14] });
-      p.root = [180, 199 + 34 * k, 0];
-      p.nearLeg = ikFront(p, 1, [180 + 26, FL - ANK]);
-      p.farLeg = ikFront(p, -1, [180 - 26, FL - ANK]);
-      const f = R.fkFront(p);
-      p.prop.band = { a: [180 + 13, p.root[1] + 16], b: [180 - 13, p.root[1] + 16], sag: 5 };
-      p.cam = [1.32, 180, 212];
-      p.m = { glute: 0.55 + 0.45 * k, quad: 0.6 + 0.3 * k, adductor: 0.5, abs: 0.25 };
-      p.shadow = [180, FL - 1, 74, 8, 0.42];
-      return p;
-    }
-  };
-
-  A.bandWalk = {
-    name: '밴드 사이드워킹', view: 'front', cam: [1.34, 180, 210],
-    cue: ['한 걸음씩 옆으로', '밴드 장력을 유지하세요', '상체는 흔들리지 않게'],
-    frame(ph) {
-      const step = sin(ph * 2 * PI);
-      const p = base({ torso: 6, head: -2, nearArm: [-14, -20], farArm: [-14, -20] });
-      p.root = [180 + 6 * step, 199 + 5 * abs(step), 0];
-      const lift = 10;
-      const ankN = [p.root[0] + 16 + Math.max(0, step) * 24, FL - ANK - Math.max(0, step) * lift];
-      const ankF = [p.root[0] - 16 - Math.max(0, -step) * 24, FL - ANK - Math.max(0, -step) * lift];
-      p.nearLeg = ikFront(p, 1, ankN);
-      p.farLeg = ikFront(p, -1, ankF);
-      const f = R.fkFront(p);
-      p.prop.band = { a: [f.near.ankle[0], f.near.ankle[1] - 1], b: [f.far.ankle[0], f.far.ankle[1] - 1], sag: 3 };
-      p.cam = [1.3, 180, 212];
-      p.m = { glute: 0.85, adductor: 0.7, quad: 0.45, abs: 0.25 };
-      p.shadow = [180, FL - 2, 66, 7, 0.4];
-      return p;
-    }
-  };
-
-  /* ================= TUESDAY : core & upper ================= */
-  A.plank = {
-    name: '플랭크', view: 'side', cam: [1.28, 168, 236],
-    cue: ['머리부터 발끝까지 일직선', '배에 힘, 허리는 꺾지 않기', '호흡 멈추지 마세요'],
-    frame(ph) {
-      const breath = sin(ph * 2 * PI);
-      const p = base({ torso: 81 + breath * 1.4, head: -42, nearArm: [-81, -89], farArm: [-81, -89] });
-      p.root = [190, 264 - breath * 1.4, 0];
-      p.nearLeg = ikSide(p, 'near', [112, FL - ANK - 2]);
-      p.farLeg = ikSide(p, 'far', [118, FL - ANK - 2]);
-      p.nearFoot = 60; p.farFoot = 58;
-      p.cam = [1.26, 166, 238];
-      p.m = { abs: 0.9, oblique: 0.6, glute: 0.4, erector: 0.45, delt: 0.3 };
-      p.shadow = [174, FL - 2, 96, 8, 0.36];
-      return p;
-    }
-  };
-
-  A.crunch = {
-    name: '크런치', view: 'side', cam: [1.34, 184, 240],
-    cue: ['배꼽을 끌어내리며 올라오기', '목은 힘 빼세요', '천천히 내려가기'],
-    frame(ph) {
-      const k = wave(ph, 0.4, 0.45);
-      const p = base({
-        root: [198, 284, 0], torso: lerp(-94, -62, k), head: lerp(6, 22, k),
-        nearArm: [lerp(4, -12, k), -30], farArm: [lerp(6, -10, k), -26]
-      });
-      p.nearLeg = ikSide(p, 'near', [250, FL - ANK]);
-      p.farLeg = ikSide(p, 'far', [242, FL - ANK]);
-      flatFeet(p);
-      p.cam = [1.3, 190, 242];
-      p.m = { abs: 0.55 + 0.45 * k, oblique: 0.4 + 0.3 * k, quad: 0.2 };
-      p.shadow = [206, FL - 2, 78, 8, 0.4];
-      return p;
-    }
-  };
-
-  A.superman = {
-    name: '슈퍼맨', view: 'side', cam: [1.3, 176, 238],
-    cue: ['팔과 다리를 동시에 들어올리기', '시선은 정면 아래로', '허리보다 엉덩이·등에 힘'],
-    frame(ph) {
-      const k = wave(ph, 0.42, 0.42);
-      const p = base({
-        root: [176, 286, 0], torso: 92 - 5 * k, head: -62 - 8 * k,
-        nearArm: [lerp(178, 191, k), 6], farArm: [lerp(180, 193, k), 6]
-      });
-      const lift = 22 * k;
-      p.nearLeg = ikSide(p, 'near', [96, FL - 6 - lift]);
-      p.farLeg = ikSide(p, 'far', [102, FL - 6 - lift]);
-      p.nearFoot = 40; p.farFoot = 40;
-      p.cam = [1.28, 166, 242];
-      p.m = { erector: 0.6 + 0.4 * k, glute: 0.5 + 0.4 * k, ham: 0.4 + 0.35 * k, lat: 0.35, trap: 0.3 };
-      p.shadow = [176, FL - 2, 100, 8, 0.34];
-      return p;
-    }
-  };
-
-  A.pushup = {
-    name: '푸쉬업', view: 'side', cam: [1.28, 172, 238],
-    cue: ['몸통 일직선 유지', '팔꿈치는 사선 뒤로', '가슴이 바닥에 닿을 만큼'],
-    frame(ph) {
-      const k = wave(ph, 0.45, 0.45);
-      const p = base({ torso: 80, head: -40 });
-      p.root = [190, 262 + 13 * k, 0];
-      p.nearArm = [-80 + 20 * k, -4 - 66 * k];
-      p.farArm = [-80 + 20 * k, -4 - 66 * k];
-      p.nearLeg = ikSide(p, 'near', [110, FL - ANK - 2]);
-      p.farLeg = ikSide(p, 'far', [116, FL - ANK - 2]);
-      p.nearFoot = 58; p.farFoot = 56;
-      p.cam = [1.26, 170, 240];
-      p.m = { pec: 0.6 + 0.4 * k, tri: 0.55 + 0.35 * k, delt: 0.4 + 0.3 * k, abs: 0.5, glute: 0.3 };
-      p.shadow = [172, FL - 2, 100, 8, 0.34];
-      return p;
-    }
-  };
-
-  A.shoulderPress = {
-    name: '덤벨 숄더프레스', view: 'front', cam: [1.32, 180, 192],
-    cue: ['귀 옆으로 밀어 올리기', '갈비뼈 들지 않게', '천천히 내리기'],
-    frame(ph) {
-      const k = wave(ph, 0.42, 0.45);
-      const p = base({ torso: 1, head: 0, prop: { db: 1 } });
-      p.nearArm = [lerp(-26, -154, k), lerp(-78, -8, k)];
-      p.farArm = [lerp(-26, -154, k), lerp(-78, -8, k)];
-      p.root = [180, 199, 0];
-      plant(p, FL, 'max');
-      p.cam = [1.34, 180, 192];
-      p.m = { delt: 0.6 + 0.4 * k, tri: 0.5 + 0.3 * k, trap: 0.3 + 0.3 * k, abs: 0.25 };
-      footShadow(p, 42);
-      return p;
-    }
-  };
-
-  A.legRaise = {
-    name: '레그 레이즈', view: 'side', cam: [1.3, 174, 240],
-    cue: ['허리가 들리지 않게', '하복부로 다리 끌어올리기', '내릴 때 천천히'],
-    frame(ph) {
-      const k = wave(ph, 0.42, 0.42);
-      const p = base({ root: [184, 284, 0], torso: -94, head: 12, nearArm: [2, -14], farArm: [4, -10] });
-      const ang = lerp(-86, -164, k);
-      p.nearLeg = [ang, 6]; p.farLeg = [ang + 3, 6];
-      p.nearFoot = 6; p.farFoot = 6;
-      p.cam = [1.26, 176, 242];
-      p.m = { abs: 0.6 + 0.4 * k, oblique: 0.4, quad: 0.35, glute: 0.2 };
-      p.shadow = [190, FL - 2, 88, 8, 0.34];
-      return p;
-    }
-  };
-
-  A.reverseCrunch = {
-    name: '리버스 크런치', view: 'side', cam: [1.3, 186, 242],
-    cue: ['골반을 말아 올리기', '무릎을 가슴 쪽으로', '내려갈 때 허리 붙이기'],
-    frame(ph) {
-      const k = wave(ph, 0.4, 0.45);
-      const p = base({ root: [202, 286 - 7 * k, 0], torso: -94, head: 10, nearArm: [2, -16], farArm: [4, -12] });
-      const th = lerp(-96, -126, k), kn = lerp(74, 96, k);
-      p.nearLeg = [th, kn]; p.farLeg = [th + 4, kn - 2];
-      p.nearFoot = 20; p.farFoot = 20;
-      p.cam = [1.28, 190, 244];
-      p.m = { abs: 0.55 + 0.45 * k, oblique: 0.45, quad: 0.3 };
-      p.shadow = [204, FL - 2, 80, 8, 0.34];
-      return p;
-    }
-  };
-
-  A.plankKnee = {
-    name: '플랭크 투 니터치', view: 'side', cam: [1.28, 170, 238],
-    cue: ['무릎을 팔꿈치로', '엉덩이는 높이 유지', '복부에 힘 유지'],
-    frame(ph) {
-      const k = wave(ph, 0.36, 0.42);
-      const p = base({ torso: 80, head: -40, nearArm: [-80, -88], farArm: [-80, -88] });
-      p.root = [192, 258, 0];
-      p.nearLeg = ikSide(p, 'near', [lerp(120, 182, k), lerp(FL - 10, 238, k)]);
-      p.farLeg = ikSide(p, 'far', [112, FL - ANK - 2]);
-      p.nearFoot = 30 + 26 * k; p.farFoot = 56;
-      p.cam = [1.26, 172, 240];
-      p.m = { abs: 0.75 + 0.25 * k, oblique: 0.6, quad: 0.4, glute: 0.3 };
-      p.shadow = [174, FL - 2, 100, 8, 0.34];
-      return p;
-    }
-  };
-
-  A.tricepKick = {
-    name: '트라이셉 킥백', view: 'side', cam: [1.42, 176, 210],
-    cue: ['팔꿈치를 옆구리에 고정', '팔 뒤쪽으로 쭉 펴기', '상체는 45도 숙여 유지'],
-    frame(ph) {
-      const k = wave(ph, 0.42, 0.42);
-      const p = base({ root: [180, 199, 0], torso: 46, head: -22, prop: { db: 1 } });
-      p.nearArm = [lerp(38, 42, k), lerp(-96, -12, k)];
-      p.farArm = [lerp(40, 44, k), lerp(-94, -14, k)];
-      p.nearLeg = [-10, 16]; p.farLeg = [-8, 14];
-      flatFeet(p);
-      plant(p, FL, 'max');
-      p.cam = [1.4, 174, 212];
-      p.m = { tri: 0.6 + 0.4 * k, delt: 0.35, lat: 0.3 };
-      footShadow(p, 44);
-      return p;
-    }
-  };
-
-  A.lateralRaise = {
-    name: '레터럴 레이즈', view: 'front', cam: [1.3, 180, 200],
-    cue: ['팔꿈치 살짝 굽힌 채', '어깨 높이까지만', '반동 없이 천천히'],
-    frame(ph) {
-      const k = wave(ph, 0.42, 0.45);
-      const p = base({ torso: 1, head: 0, prop: { db: 1 } });
-      p.nearArm = [lerp(-6, -86, k), -8 - 10 * k];
-      p.farArm = [lerp(-6, -86, k), -8 - 10 * k];
-      p.root = [180, 199, 0];
-      plant(p, FL, 'max');
-      p.cam = [1.28, 180, 198];
-      p.m = { delt: 0.65 + 0.35 * k, trap: 0.3, abs: 0.2 };
-      footShadow(p, 44);
-      return p;
-    }
-  };
-
-  /* ================= WEDNESDAY : cardio ================= */
-  A.jumpRope = {
-    name: '줄넘기', view: 'front', cam: [1.34, 180, 206],
-    cue: ['발목으로 가볍게', '팔꿈치는 몸 옆에', '호흡은 편하게'],
-    frame(ph) {
-      const hop = Math.max(0, sin(ph * 4 * PI));
-      const p = base({ torso: 3, head: -1 });
-      p.root = [180, 199 - 9 * hop, 0];
-      p.nearArm = [-16, -34]; p.farArm = [-16, -34];
-      p.nearLeg = [-4, 8 + 12 * hop]; p.farLeg = [4, 8 + 12 * hop];
-      p.nearFoot = 22; p.farFoot = 22;
-      p.prop.rope = (ph * 2) % 1;
-      const f = R.fkFront(p);
-      p.prop.ropeHands = [[f.near.hand[0], f.near.hand[1]], [f.far.hand[0], f.far.hand[1]]];
-      p.prop.ropeBox = [180, 212, 70, 84];
-      p.cam = [1.3, 180, 206];
-      p.m = { calf: 0.75, quad: 0.4, abs: 0.3 };
-      p.shadow = [180, FL - 1, 42 - 5 * hop, 7, 0.4];
-      return p;
-    }
-  };
-
-  A.burpee = {
-    name: '버피', view: 'side', cam: [1.3, 174, 228],
-    cue: ['손을 바닥에 짚고', '한 번에 점프!', '착지할 때 무릎 부드럽게'],
-    frame(ph) {
-      const t = ph;
-      let torso, rootY, legN, legF, armN, armF, head, hop = 0, squat = 0;
-      if (t < 0.18) {
-        const k = ez(t / 0.18);
-        torso = lerp(4, 40, k); rootY = lerp(199, 236, k); head = -8; squat = 1;
-        legN = [-64 - 6 * k, 92 + 4 * k]; legF = [-60 - 6 * k, 90 + 4 * k];
-        armN = [lerp(4, -30, k), -10]; armF = [lerp(0, -32, k), -10];
-      } else if (t < 0.34) {
-        const k = ez((t - 0.18) / 0.16);
-        torso = lerp(40, 80, k); rootY = lerp(236, 262, k); head = lerp(-8, -40, k);
-        legN = [lerp(-70, 58, k), lerp(96, 20, k)]; legF = [lerp(-66, 54, k), lerp(94, 20, k)];
-        armN = [lerp(-30, -80, k), lerp(-10, -4, k)]; armF = [lerp(-32, -80, k), lerp(-10, -4, k)];
-        squat = 0.5;
-      } else if (t < 0.56) {
-        const k = sin((t - 0.34) / 0.22 * PI);
-        torso = 80; rootY = 262 + 12 * k; head = -40;
-        legN = [58, 20]; legF = [54, 20];
-        armN = [-80 + 20 * k, -4 - 62 * k]; armF = [-80 + 20 * k, -4 - 62 * k];
-      } else if (t < 0.7) {
-        const k = ez((t - 0.56) / 0.14);
-        torso = lerp(80, 38, k); rootY = lerp(262, 234, k); head = lerp(-40, -10, k); squat = 0.6;
-        legN = [lerp(58, -68, k), lerp(20, 100, k)]; legF = [lerp(54, -64, k), lerp(20, 96, k)];
-        armN = [lerp(-80, -28, k), lerp(-4, -12, k)]; armF = [lerp(-80, -30, k), lerp(-4, -12, k)];
-      } else if (t < 0.86) {
-        const k = ez((t - 0.7) / 0.16);
-        torso = lerp(38, 2, k); rootY = lerp(234, 199, k); head = -4;
-        legN = [lerp(-68, -2, k), lerp(100, 4, k)]; legF = [lerp(-64, 2, k), lerp(96, 4, k)];
-        armN = [lerp(-28, 146, k), -12]; armF = [lerp(-30, 148, k), -12];
-        hop = Math.sin(clamp((t - 0.72) / 0.14) * PI);
-      } else {
-        const k = ez((t - 0.86) / 0.14);
-        torso = 6 + 10 * k; rootY = 199 + 20 * k; head = -6; squat = 0.5;
-        legN = [-6 - 10 * k, 6 + 22 * k]; legF = [2 - 8 * k, 6 + 20 * k];
-        armN = [lerp(146, 8, k), -12]; armF = [lerp(148, 6, k), -12];
-      }
-      const p = base({ root: [182, rootY, 0], torso, head, nearArm: armN, farArm: armF });
-      if (armN[0] < 0 && torso > 60) {
-        p.nearLeg = legN; p.farLeg = legF;
-        p.nearFoot = 56; p.farFoot = 56;
-        plant(p, FL, 'max');
-        p.nearFoot = 56; p.farFoot = 56;
-      } else {
-        p.nearLeg = legN; p.farLeg = legF;
-        flatFeet(p);
-        plant(p, FL, 'max');
-        flatFeet(p);
-      }
-      p.root[1] -= 24 * hop;
-      p.cam = [1.3, 174, 228];
-      p.m = squat > 0.45 ? { abs: 0.7, pec: 0.5, tri: 0.5, quad: 0.6, glute: 0.45 } : { quad: 0.6, glute: 0.5, delt: 0.4, calf: 0.45 };
-      p.shadow = [182, FL - 1, hop > 0.2 ? 34 : 48, 7, hop > 0.2 ? 0.26 : 0.44];
-      return p;
-    }
-  };
-
-  A.mountainClimber = {
-    name: '마운틴 클라이머', view: 'side', cam: [1.28, 170, 238],
-    cue: ['무릎을 가슴으로 빠르게', '골반 높이 유지', '손목에 체중 싣기'],
-    frame(ph) {
-      const s = Math.sin(ph * 2 * PI);
-      const p = base({ torso: 80, head: -40, nearArm: [-80, -88], farArm: [-80, -88] });
-      p.root = [192, 258 + 2 * abs(s), 0];
-      const kk = clamp(0.5 + 0.5 * s);
-      p.nearLeg = ikSide(p, 'near', [lerp(196, 150, kk), lerp(236, FL - 10, kk)]);
-      p.farLeg = ikSide(p, 'far', [112, FL - ANK - 2]);
-      p.nearFoot = 40; p.farFoot = 56;
-      p.cam = [1.26, 172, 240];
-      p.m = { abs: 0.7, oblique: 0.55, quad: 0.5, glute: 0.4 };
-      p.shadow = [174, FL - 2, 100, 8, 0.34];
-      return p;
-    }
-  };
-
-  A.jumpSquat = {
-    name: '점프 스쿼트', view: 'side', cam: [1.34, 180, 206],
-    cue: ['앉았다가 폭발적으로 점프', '착지 충격 흡수', '무릎이 안쪽으로 모이지 않게'],
-    frame(ph) {
-      const t = ph;
-      let k, hop = 0;
-      if (t < 0.42) k = ez(t / 0.42);
-      else if (t < 0.62) { k = 0.15; hop = Math.sin((t - 0.42) / 0.2 * PI); }
-      else k = 1 - ez((t - 0.62) / 0.38);
-      const p = base({ torso: 4 + 26 * k, head: -4 - 6 * k });
-      p.root = [180, 199 + 44 * k, 0];
-      p.nearLeg = ikSide(p, 'near', [188, FL - ANK]);
-      p.farLeg = ikSide(p, 'far', [172, FL - ANK]);
-      flatFeet(p);
-      plant(p, FL, 'max');
-      flatFeet(p);
-      p.root[1] -= 30 * hop;
-      p.nearLeg = [p.nearLeg[0] - 6 * hop, p.nearLeg[1] - 30 * hop];
-      p.farLeg = [p.farLeg[0] - 4 * hop, p.farLeg[1] - 28 * hop];
-      flatFeet(p);
-      p.nearArm = [lerp(-16 - 26 * k, -152, hop), -14];
-      p.farArm = [lerp(-18 - 26 * k, -150, hop), -12];
-      p.cam = [1.32, 180, 204];
-      p.m = { glute: 0.4 + 0.5 * k, quad: 0.4 + 0.5 * k, calf: 0.5 + 0.4 * hop, delt: 0.3 };
-      p.shadow = [180, FL - 1, hop > 0.2 ? 36 : 48, 7, hop > 0.2 ? 0.3 : 0.48];
-      return p;
-    }
-  };
-
-  /* ================= THURSDAY : lower strength ================= */
-  A.squat = {
-    name: '스쿼트', view: 'side', cam: [1.36, 180, 208],
-    cue: ['엉덩이를 뒤로 먼저', '무릎이 발끝을 넘지 않게', '가슴은 계속 들어 올리기'],
-    frame(ph) {
-      const k = wave(ph, 0.46, 0.46);
-      const p = base({ torso: 4 + 24 * k, head: -4 - 8 * k });
-      p.root = [176, 199 + 48 * k, 0];
-      p.nearLeg = ikSide(p, 'near', [190, FL - ANK]);
-      p.farLeg = ikSide(p, 'far', [172, FL - ANK]);
-      flatFeet(p);
-      p.nearArm = [-20 - 28 * k, -24];
-      p.farArm = [-18 - 28 * k, -22];
-      p.cam = [1.34, 180, 208];
-      p.m = { quad: 0.55 + 0.45 * k, glute: 0.55 + 0.45 * k, ham: 0.3 + 0.2 * k, abs: 0.25 };
-      footShadow(p, 50);
-      return p;
-    }
-  };
-
-  A.stepUp = {
-    name: '스텝업', view: 'side', cam: [1.24, 182, 216],
-    cue: ['발 전체로 박스에 올리기', '앞발 뒤꿈치로 밀어 올리기', '무릎이 안으로 무너지지 않게'],
-    frame(ph) {
-      const k = wave(ph, 0.46, 0.46);
-      const boxTop = FL - 32;
-      const p = base({ torso: 10 + 8 * k, head: -6, nearArm: [-16 - 26 * k, -28], farArm: [-14 - 26 * k, -24] });
-      p.root = [176, 199 - 4 * k, 0];
-      p.nearLeg = ikSide(p, 'near', [222, boxTop - ANK]);
-      p.farLeg = ikSide(p, 'far', [140, FL - ANK]);
-      p.nearFoot = 0; p.farFoot = 0;
-      p.prop.step = [224, FL];
-      p.cam = [1.2, 184, 220];
-      p.m = { glute: 0.6 + 0.4 * k, quad: 0.6 + 0.4 * k, ham: 0.35, calf: 0.3 };
-      p.shadow = [190, FL - 1, 64, 8, 0.4];
-      return p;
-    }
-  };
-
-  A.splitSquat = {
-    name: '스플릿 스쿼트', view: 'side', cam: [1.3, 180, 214],
-    cue: ['앞무릎이 발끝 방향', '몸통은 세워서', '내려갈 때 천천히'],
-    frame(ph) {
-      const k = wave(ph, 0.46, 0.46);
-      const p = base({ torso: 6 + 6 * k, head: -4 });
-      p.root = [176, 199 + 34 * k, 0];
-      p.nearLeg = ikSide(p, 'near', [214, FL - ANK]);
-      p.farLeg = ikSide(p, 'far', [124, FL - ANK - 2]);
-      p.nearFoot = 0; p.farFoot = 0;
-      // rear heel lifts
-      const f = R.fkSide(p);
-      p.farFoot = -(p.farLeg[0] + p.farLeg[1]) - 26;
-      p.nearArm = [12 - 8 * k, -22]; p.farArm = [10 - 8 * k, -20];
-      p.cam = [1.26, 178, 216];
-      p.m = { quad: 0.6 + 0.4 * k, glute: 0.5 + 0.4 * k, ham: 0.35, adductor: 0.25 };
-      p.shadow = [190, FL - 1, 70, 8, 0.42];
-      return p;
-    }
-  };
-
-  A.wallSit = {
-    name: '월 싯', view: 'side', cam: [1.32, 176, 214],
-    cue: ['등을 벽에 붙이기', '허벅지가 바닥과 평행', '무릎은 90도 유지'],
-    frame(ph) {
-      const breath = sin(ph * 2 * PI) * 0.8;
-      const p = base({ root: [166, 246 + breath, 0], torso: 4, head: -2, nearArm: [-4, -46], farArm: [-2, -44] });
-      p.nearLeg = [lerp(-88, -90, 0.5), 88];
-      p.farLeg = [lerp(-86, -88, 0.5), 88];
-      p.nearLeg = [-88, 88];
-      p.farLeg = [-86, 88];
-      p.nearFoot = 0; p.farFoot = 0;
-      p.prop.wall = [150, FL];
-      p.root = [166, 246 + breath, 0];
-      p.nearLeg = ikSide(p, 'near', [212, FL - ANK]);
-      p.farLeg = ikSide(p, 'far', [208, FL - ANK]);
-      flatFeet(p);
-      p.cam = [1.28, 174, 220];
-      p.m = { quad: 0.9, glute: 0.6, abs: 0.35 };
-      p.shadow = [196, FL - 1, 54, 8, 0.4];
-      return p;
-    }
-  };
-
-  /* ================= FRIDAY : yoga / pilates ================= */
-  A.catCow = {
-    name: '캣카우', view: 'side', cam: [1.3, 176, 226],
-    cue: ['숨 들이쉬며 등 펴기', '내쉬며 등을 둥글게', '목은 길게 유지'],
-    frame(ph) {
-      const b = sin(ph * 2 * PI);
-      const up = (b + 1) / 2;
-      const p = base({
-        root: [176, 244 - 2 * up, 0], torso: 76 - 8 * up, head: -66 + 44 * up,
-        nearArm: [-76 + 4 * up, 0], farArm: [-76 + 4 * up, 0],
-        nearLeg: [0, 92], farLeg: [0, 92], nearFoot: -14, farFoot: -14
-      });
-      p.cam = [1.26, 176, 228];
-      p.m = { erector: 0.75, abs: 0.55, lat: 0.4, glute: 0.3 };
-      p.shadow = [180, FL - 2, 84, 8, 0.4];
-      return p;
-    }
-  };
-
-  A.downDog = {
-    name: '다운독', view: 'side', cam: [1.16, 174, 236],
-    cue: ['엉덩이를 하늘로 높이', '어깨를 귀에서 멀리', '발뒤꿈치를 바닥으로'],
-    frame(ph) {
-      const breath = sin(ph * 2 * PI);
-      const p = base({ root: [192, 218 + breath, 0], torso: 112, head: -66, nearArm: [-112, -4], farArm: [-112, -4] });
-      p.nearLeg = ikSide(p, 'near', [146, FL - 4]);
-      p.farLeg = ikSide(p, 'far', [152, FL - 4]);
-      p.nearFoot = 42; p.farFoot = 42;
-      p.cam = [1.14, 178, 238];
-      p.m = { ham: 0.7, glute: 0.5, lat: 0.5, erector: 0.4, calf: 0.4 };
-      p.shadow = [176, FL - 2, 96, 8, 0.34];
-      return p;
-    }
-  };
-
-  A.bridge = {
-    name: '브릿지 홀드', view: 'side', cam: [1.28, 190, 242],
-    cue: ['갈비뼈 내리고 엉덩이 들기', '무릎은 골반 너비', '어깨는 바닥에 붙이기'],
-    frame(ph) {
-      const breath = sin(ph * 2 * PI);
-      const p = base({ root: [200, 272 - 3 * breath, 0], torso: -100, head: 20, nearArm: [8, 12], farArm: [10, 10] });
-      p.nearLeg = ikSide(p, 'near', [246, FL - ANK]);
-      p.farLeg = ikSide(p, 'far', [240, FL - ANK]);
-      flatFeet(p);
-      p.cam = [1.26, 194, 244];
-      p.m = { glute: 0.9, ham: 0.6, abs: 0.4, erector: 0.3 };
-      p.shadow = [214, FL - 2, 80, 8, 0.36];
-      return p;
-    }
-  };
-
-  A.birdDog = {
-    name: '버드독', view: 'side', cam: [1.28, 176, 228],
-    cue: ['반대 팔·다리 일직선', '골반 흔들리지 않게', '배에 힘 유지'],
-    frame(ph) {
-      const k = wave(ph, 0.42, 0.42);
-      const p = base({ root: [176, 244, 0], torso: 74, head: -54, nearArm: [-74, 0], farArm: [-74, 0], nearFoot: -14, farFoot: -14 });
-      p.farArm = [lerp(-74, -134, k), lerp(0, -4, k)];
-      p.nearLeg = [lerp(0, 98, k), lerp(92, 8, k)];
-      p.farLeg = [0, 92];
-      p.nearFoot = lerp(-14, 8, k);
-      p.cam = [1.24, 176, 230];
-      p.m = { erector: 0.7 + 0.2 * k, glute: 0.5 + 0.4 * k, abs: 0.6, ham: 0.4 + 0.3 * k };
-      p.shadow = [178, FL - 2, 82, 8, 0.4];
-      return p;
-    }
-  };
-
-  A.stretch = {
-    name: '전신 스트레칭', view: 'side', cam: [1.4, 178, 210],
-    cue: ['숨을 내쉬며 깊게', '반동 없이 늘려주기', '통증 직전까지만'],
-    frame(ph) {
-      const k = wave(ph, 0.45, 0.45);
-      const p = base({ root: [178, 199, 0], torso: 8 + 64 * k, head: -6 - 24 * k, nearArm: [-8 - 46 * k, -8], farArm: [-6 - 46 * k, -6] });
-      p.nearLeg = [-8 - 8 * k, 12 + 8 * k];
-      p.farLeg = [-6 - 8 * k, 12 + 8 * k];
-      flatFeet(p);
-      plant(p, FL, 'max');
-      p.nearArm = [-8 - 46 * k, -8];
-      p.farArm = [-6 - 44 * k, -6];
-      p.cam = [1.38, 176, 212];
-      p.m = { ham: 0.5 + 0.4 * k, erector: 0.4 + 0.3 * k, calf: 0.3 };
-      footShadow(p, 46);
-      return p;
-    }
-  };
-
-  window.PT_ANIM = A;
+  window.FIG3D = { mount, preload };
 })();
 </script>
 <script>/* data.js */
@@ -2145,25 +962,14 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
   const musmap = buildMuscleMap($('#musmap'));
   const pmusmap = buildMuscleMap($('#pmusmap'));
 
-  /* ---------------- figures ---------------- */
-  let homeFig = null, homeView = null;
-  const homeSvg = $('#figure');
-  function homeFigure(view) {
-    if (homeView === view && homeFig) return homeFig;
-    homeSvg.innerHTML = '';
-    homeFig = buildFigure(homeSvg, view);
-    homeView = view;
-    return homeFig;
+  /* ---------------- 3D anatomy figures ---------------- */
+  const figHomeEl = $('#figHome'), figPlayEl = $('#pFig');
+  function mweights(it) {
+    const w = {};
+    (it.muscles || []).forEach((m, i) => { w[m] = i === 0 ? 1 : (i === 1 ? 0.76 : 0.52); });
+    return w;
   }
-  let playFig = null, playView = null;
-  const playSvg = $('#pFigure');
-  function playerFigure(view) {
-    if (playView === view && playFig) return playFig;
-    playSvg.innerHTML = '';
-    playFig = buildFigure(playSvg, view);
-    playView = view;
-    return playFig;
-  }
+  function preloadItem(it) { if (it) FIG3D.preload(it.id); }
 
   /* ---------------- item helpers ---------------- */
   function allItems(dayKey) {
@@ -2177,8 +983,7 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
   }
   function cues(it) {
     if (it.cue && it.cue.length) return it.cue;
-    const a = window.PT_ANIM[it.id];
-    return (a && a.cue) || [];
+    return CUES[it.id] || ['자세에 집중하세요', '호흡을 놓지 마세요'];
   }
   function itemSeconds(it) {
     const perSet = it.type === 'reps' ? it.reps * it.tempo : it.hold;
@@ -2328,8 +1133,10 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     $('#statReps').textContent = totalReps;
     $('#statMin').textContent = fmtMin(daySeconds(d));
     $('#dockSub').textContent = `${d.items.length}동작 · ${totalSets}세트`;
-    const anim = window.PT_ANIM[it.id];
-    if (anim) { homeFigure(anim.view || 'side'); }
+    FIG3D.mount(figHomeEl).set(it.id);
+    preloadItem(it);
+    const d2 = DAYS[state.day];
+    d2.items.forEach(preloadItem);
     renderProgress();
   }
 
@@ -2382,19 +1189,14 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
   const home = { ph: 0, fade: 1 };
   function tickHome(dt) {
     const it = previewItem();
-    const anim = window.PT_ANIM[it.id];
-    if (!anim) return;
-    const f = homeFigure(anim.view || 'side');
-    const cycle = it.type === 'reps' ? (it.tempo || 3) : 4.2;
+    const f = FIG3D.mount(figHomeEl);
+    f.set(it.id);
+    const cycle = it.type === 'reps' ? Math.max(2.4, (it.tempo || 3) * 0.92) : 4.6;
     home.ph += dt / (cycle * (P.open ? 1 : 1.15));
     if (home.ph >= 1) home.ph -= 1;
-    let pose;
-    try { pose = anim.frame(home.ph); } catch (e) { return; }
-    if (pose.cam) pose.cam = [pose.cam[0] * 1.07, pose.cam[1], pose.cam[2]];
-    f.setPose(pose);
+    f.morph(home.ph);
     const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 380);
-    f.setMuscles(pose.m || {}, pulse);
-    if (!P.open) musmap.update(pose.m || {});
+    if (!P.open) musmap.update(mweights(it), pulse);
   }
 
   /* ---------------- player ---------------- */
@@ -2615,7 +1417,6 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
   function tickPlayer(dt) {
     if (!P.open) return;
     const it = curItem(); if (!it) return;
-    const anim = window.PT_ANIM[it.id];
     let ph = 0;
     if (!P.paused) {
       if (P.phase === 'prepare') {
@@ -2664,17 +1465,13 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
       }
     }
     // animate player figure
-    if (anim && P.phase !== 'rest') {
-      const f = playerFigure(anim.view || 'side');
-      try {
-        const pose = anim.frame(P.phase === 'prepare' ? 0.02 : ph);
-        if (pose.cam) pose.cam = [pose.cam[0] * 1.22, pose.cam[1], pose.cam[2]];
-        f.setPose(pose);
-        const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 300);
-        f.setMuscles(pose.m || {}, pulse);
-        P.frameNo = (P.frameNo || 0) + 1;
-        if (P.frameNo % 4 === 0) pmusmap.update(pose.m || {});
-      } catch (e) { }
+    if (P.phase !== 'rest') {
+      const f = FIG3D.mount(figPlayEl);
+      f.set(it.id);
+      f.morph(P.phase === 'prepare' ? 0 : ph);
+      const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 300);
+      P.frameNo = (P.frameNo || 0) + 1;
+      if (P.frameNo % 4 === 0) pmusmap.update(mweights(it), pulse);
     }
   }
 
