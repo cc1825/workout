@@ -734,7 +734,7 @@ h1,h2,h3,p{margin:0}
 
   /* ---------------- palette ---------------- */
   var P = {
-    body: '#D6DCE6', body2: '#C6CEDB', body3: '#B4BCC9',
+    body: '#E2E7EF', body2: '#D2D9E3', body3: '#BCC4D1',
     line: 'rgba(78,86,102,0.58)', line2: 'rgba(78,86,102,0.26)',
     cloth0: '#7A8290', cloth1: '#636B79', cloth2: '#4B5360', cloth3: '#3A414D',
     hair0: '#4A505C', hair1: '#31363F', hair2: '#20242B',
@@ -753,7 +753,7 @@ h1,h2,h3,p{margin:0}
       stops.forEach(function (s) { E('stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] === undefined ? 1 : s[2] }, g); });
       return g;
     }
-    lg(ns + 'body', [[0, '#AFB7C6'], [0.42, '#BAC2CF'], [1, '#9CA5B4']], '0.12', '0', '0.92', '1');
+    lg(ns + 'body', [[0, '#AEB6C5'], [0.4, '#BAC2CF'], [1, '#98A1B0']], '0.12', '0', '0.92', '1');
     lg(ns + 'shade', [[0, '#FFFFFF', 0.42], [0.26, '#FFFFFF', 0.08], [0.58, '#28303E', 0.05], [0.82, '#28303E', 0.24], [1, '#28303E', 0.42]], '0.02', '0', '0.98', '1');
     lg(ns + 'cloth', [[0, P.cloth0], [0.22, P.cloth1], [0.62, P.cloth2], [1, P.cloth3]], '0.08', '0', '0.95', '1');
     lg(ns + 'clothD', [[0, '#6C7482'], [0.5, '#545C6A'], [1, '#3B424E']], '0.1', '0', '0.9', '1');
