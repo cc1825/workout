@@ -1122,7 +1122,9 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     FIG3D.mount(figHomeEl).set(it.id);
     preloadItem(it);
     const d2 = DAYS[state.day];
-    d2.items.forEach(preloadItem);
+    // GIF는 용량이 커서 현재·다음 동작만 미리 받아둔다
+    const idx = d2.items.findIndex(x => x.id === it.id);
+    if (idx >= 0) d2.items.slice(idx, idx + 2).forEach(preloadItem);
     renderProgress();
   }
 
@@ -1453,7 +1455,12 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     // animate player figure
     if (P.phase !== 'rest') {
       const f = FIG3D.mount(figPlayEl);
+      const was = f.cur;
       f.set(it.id);
+      if (was !== it.id) {  // 다음 동작 GIF 미리 받기
+        const nx = P.list[P.idx + 1];
+        if (nx) FIG3D.preload(nx);
+      }
       f.morph(P.phase === 'prepare' ? 0 : ph);
       const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 300);
       P.frameNo = (P.frameNo || 0) + 1;
