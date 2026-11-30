@@ -707,7 +707,7 @@ h1,h2,h3,p{margin:0}
     }
     for (i = 0; i <= n; i++) pts.push(edge(fnA, i / n));
     for (i = n; i >= 0; i--) pts.push(edge(fnB, i / n));
-    var str = [], fr = o.fr || [0], q, steps = 8;
+    var str = [], fr = o.fr || [-0.28, 0.28], q, steps = 9;
     if (o.fib !== false) {
       for (q = 0; q < fr.length; q++) {
         var path = '';
@@ -735,7 +735,7 @@ h1,h2,h3,p{margin:0}
   /* ---------------- palette ---------------- */
   var P = {
     body: '#E2E7EF', body2: '#D2D9E3', body3: '#BCC4D1',
-    line: 'rgba(78,86,102,0.58)', line2: 'rgba(78,86,102,0.26)',
+    line: 'rgba(70,78,94,0.62)', line2: 'rgba(70,78,94,0.34)',
     cloth0: '#7A8290', cloth1: '#636B79', cloth2: '#4B5360', cloth3: '#3A414D',
     hair0: '#4A505C', hair1: '#31363F', hair2: '#20242B',
     h0: '#FFC08A', h1: '#FF7A3C', h2: '#F5331E', h3: '#B4110B'
@@ -788,14 +788,17 @@ h1,h2,h3,p{margin:0}
     o = o || {};
     var ns = F.ns;
     var g = E('g', { 'data-m': id }, segm.m);
-    E('path', { d: d, fill: o.deep ? P.body2 : P.body }, g);
+    E('path', { d: d, fill: o.deep ? '#B3BBC9' : '#C9D1DD' }, g);
     if (o.str && o.str.length) {
       for (var i = 0; i < o.str.length; i++) {
-        E('path', { d: o.str[i], fill: 'none', stroke: P.line2, 'stroke-width': 0.5, 'stroke-linecap': 'round' }, g);
+        E('path', {
+          d: o.str[i], fill: 'none',
+          stroke: 'rgba(74,82,98,0.22)', 'stroke-width': 0.55, 'stroke-linecap': 'round'
+        }, g);
       }
     }
     if (o.edge) {
-      E('path', { d: d, fill: 'none', stroke: P.line, 'stroke-width': o.sw || 0.5, 'stroke-linejoin': 'round' }, g);
+      E('path', { d: d, fill: 'none', stroke: P.line, 'stroke-width': o.sw || 0.55, 'stroke-linejoin': 'round' }, g);
     }
     var h = E('g', { 'data-hm': id, opacity: 0 }, segm.hot);
     E('path', { d: d, fill: 'none', stroke: 'url(#' + ns + 'hot)', 'stroke-width': 5.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: 0.26 }, h);
@@ -814,9 +817,8 @@ h1,h2,h3,p{margin:0}
   }
 
   function jointCap(g, ns, rx, ry) {
-    /* small body-toned cap that hides the seam between two limb segments */
-    E('ellipse', { cx: 0, cy: 0.5, rx: rx, ry: ry, fill: 'url(#' + ns + 'body)' }, g);
-    E('ellipse', { cx: 0, cy: 0.5, rx: rx, ry: ry, fill: 'none', stroke: P.line, 'stroke-width': 0.45 }, g);
+    /* patella / elbow bursa : subtle, inside the joint, no seam ring */
+    E('ellipse', { cx: 0.6, cy: 0.8, rx: rx * 0.62, ry: ry * 0.72, fill: '#C6CDDA', opacity: 0.55 }, g);
   }
 
   /* =====================================================================
@@ -993,12 +995,13 @@ h1,h2,h3,p{margin:0}
 
     /* shorts */
     var SHORT = [
-      [-10.4, -7.6], [-11.0, -4.0], [-10.6, 0.2], [-8.6, 3.6], [-5.0, 5.6],
-      [-1.0, 6.4], [3.2, 6.2], [5.8, 4.4], [6.6, 1.0], [6.2, -3.0], [5.4, -7.0],
-      [1.0, -8.2], [-4.0, -8.4]
+      [-9.4, -7.2], [-10.2, -3.4], [-9.8, 0.6], [-8.0, 3.4], [-5.0, 5.2],
+      [-1.2, 5.8], [2.6, 5.4], [5.0, 3.6], [5.8, 0.4], [5.4, -3.4], [4.8, -6.6],
+      [0.6, -7.6], [-3.6, -7.8]
     ];
     cloth(T, smooth(SHORT, true, 0.95));
-    E('path', { d: 'M-9.6 -6.6C-4.0 -8.0 2.0 -8.4 5.6 -7.0', fill: 'none', stroke: 'rgba(255,255,255,0.22)', 'stroke-width': 0.9 }, T.c);
+    E('path', { d: 'M-8.8 -6.2C-3.6 -7.4 1.8 -7.8 5.0 -6.4', fill: 'none', stroke: 'rgba(255,255,255,0.20)', 'stroke-width': 0.8 }, T.c);
+    E('path', { d: 'M-8.4 3.0C-5.0 5.4 -1.0 6.2 3.0 5.2', fill: 'none', stroke: 'rgba(255,255,255,0.12)', 'stroke-width': 0.9 }, T.c);
 
     /* arms */
     var farArm = E('g', {}, torsoG); sideArm(farArm, ns, 'far');
