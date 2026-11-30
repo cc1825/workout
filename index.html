@@ -168,7 +168,7 @@ h1,h2,h3,p{margin:0}
 .figplate .f3{position:absolute; inset:0}
 .figplate img{
   position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
-  opacity:0; will-change:opacity; transform:translateZ(0);
+  opacity:1; transform:translateZ(0);
 }
 .figplate .figtag{
   position:absolute; left:14px; bottom:11px; z-index:2; pointer-events:none;
@@ -502,7 +502,7 @@ h1,h2,h3,p{margin:0}
       </div>
       <div class="stage" id="stage">
         <div class="figplate" id="figHome">
-          <div class="f3"><img alt=""><img alt=""><img alt=""><img alt=""></div>
+          <div class="f3"><img alt="운동 동작 애니메이션"></div>
           <div class="figtag">3D ANATOMY</div>
         </div>
         <div class="ex-tag"><b id="previewName">글루트 킥백</b><span id="previewMeta">3세트 × 15회 · 둔근</span></div>
@@ -575,7 +575,7 @@ h1,h2,h3,p{margin:0}
       <div class="p-rail" id="pRail"></div>
       <div class="p-stage" id="pStage">
         <div class="figplate pf" id="pFig">
-          <div class="f3"><img alt=""><img alt=""><img alt=""><img alt=""></div>
+          <div class="f3"><img alt="운동 동작 애니메이션"></div>
         </div>
         <div class="musmap p-musmap" id="pmusmap"><div class="mm-title">TARGET</div></div>
         <div class="p-count" id="pCount"><b id="pCountNum">15</b><span id="pCountUnit">회</span></div>
@@ -629,35 +629,35 @@ h1,h2,h3,p{margin:0}
 </div>
 <script>/* figs.js — 3D 해부학 모션 뷰어 */
 const FIGS = {
-  bandSquat: ['img/bandSquat-1.webp', 'img/bandSquat-2.webp', 'img/bandSquat-3.webp', 'img/bandSquat-4.webp'],
-  bandWalk: ['img/bandWalk-1.webp', 'img/bandWalk-2.webp', 'img/bandWalk-3.webp', 'img/bandWalk-4.webp'],
-  birdDog: ['img/birdDog-1.webp', 'img/birdDog-2.webp', 'img/birdDog-3.webp', 'img/birdDog-4.webp'],
-  bridge: ['img/bridge-1.webp', 'img/bridge-2.webp', 'img/bridge-3.webp', 'img/bridge-4.webp'],
-  burpee: ['img/burpee-1.webp', 'img/burpee-2.webp', 'img/burpee-3.webp', 'img/burpee-4.webp'],
-  catCow: ['img/catCow-1.webp', 'img/catCow-2.webp', 'img/catCow-3.webp', 'img/catCow-4.webp'],
-  crunch: ['img/crunch-1.webp', 'img/crunch-2.webp', 'img/crunch-3.webp', 'img/crunch-4.webp'],
-  downDog: ['img/downDog-1.webp', 'img/downDog-2.webp', 'img/downDog-3.webp', 'img/downDog-4.webp'],
-  gluteKickback: ['img/gluteKickback-1.webp', 'img/gluteKickback-2.webp', 'img/gluteKickback-3.webp', 'img/gluteKickback-4.webp'],
-  hipThrust: ['img/hipThrust-1.webp', 'img/hipThrust-2.webp', 'img/hipThrust-3.webp', 'img/hipThrust-4.webp'],
-  jumpRope: ['img/jumpRope-1.webp', 'img/jumpRope-2.webp', 'img/jumpRope-3.webp', 'img/jumpRope-4.webp'],
-  jumpSquat: ['img/jumpSquat-1.webp', 'img/jumpSquat-2.webp', 'img/jumpSquat-3.webp'],
-  lateralRaise: ['img/lateralRaise-1.webp', 'img/lateralRaise-2.webp', 'img/lateralRaise-3.webp', 'img/lateralRaise-4.webp'],
-  legRaise: ['img/legRaise-1.webp', 'img/legRaise-2.webp', 'img/legRaise-3.webp', 'img/legRaise-4.webp'],
-  mountainClimber: ['img/mountainClimber-1.webp', 'img/mountainClimber-2.webp', 'img/mountainClimber-3.webp', 'img/mountainClimber-4.webp'],
-  plank: ['img/plank-1.webp', 'img/plank-2.webp', 'img/plank-3.webp', 'img/plank-4.webp'],
-  plankKnee: ['img/plankKnee-1.webp', 'img/plankKnee-2.webp', 'img/plankKnee-3.webp', 'img/plankKnee-4.webp'],
-  pushup: ['img/pushup-1.webp', 'img/pushup-2.webp', 'img/pushup-3.webp', 'img/pushup-4.webp'],
-  rdl: ['img/rdl-1.webp', 'img/rdl-2.webp', 'img/rdl-3.webp', 'img/rdl-4.webp'],
-  reverseCrunch: ['img/reverseCrunch-1.webp', 'img/reverseCrunch-2.webp', 'img/reverseCrunch-3.webp', 'img/reverseCrunch-4.webp'],
-  shoulderPress: ['img/shoulderPress-1.webp', 'img/shoulderPress-2.webp', 'img/shoulderPress-3.webp', 'img/shoulderPress-4.webp'],
-  sideLunge: ['img/sideLunge-1.webp', 'img/sideLunge-2.webp', 'img/sideLunge-3.webp', 'img/sideLunge-4.webp'],
-  splitSquat: ['img/splitSquat-1.webp', 'img/splitSquat-2.webp', 'img/splitSquat-3.webp', 'img/splitSquat-4.webp'],
-  squat: ['img/squat-1.webp', 'img/squat-2.webp', 'img/squat-3.webp', 'img/squat-4.webp'],
-  stepUp: ['img/stepUp-1.webp', 'img/stepUp-2.webp', 'img/stepUp-3.webp', 'img/stepUp-4.webp'],
-  stretch: ['img/stretch-1.webp', 'img/stretch-2.webp', 'img/stretch-3.webp', 'img/stretch-4.webp'],
-  superman: ['img/superman-1.webp', 'img/superman-2.webp', 'img/superman-3.webp', 'img/superman-4.webp'],
-  tricepKick: ['img/tricepKick-1.webp', 'img/tricepKick-2.webp', 'img/tricepKick-3.webp', 'img/tricepKick-4.webp'],
-  wallSit: ['img/wallSit-1.webp', 'img/wallSit-2.webp', 'img/wallSit-3.webp', 'img/wallSit-4.webp'],
+  bandSquat: ['img/bandSquat.gif'],
+  bandWalk: ['img/bandWalk.gif'],
+  birdDog: ['img/birdDog.gif'],
+  bridge: ['img/bridge.gif'],
+  burpee: ['img/burpee.gif'],
+  catCow: ['img/catCow.gif'],
+  crunch: ['img/crunch.gif'],
+  downDog: ['img/downDog.gif'],
+  gluteKickback: ['img/gluteKickback.gif'],
+  hipThrust: ['img/hipThrust.gif'],
+  jumpRope: ['img/jumpRope.gif'],
+  jumpSquat: ['img/jumpSquat.gif'],
+  lateralRaise: ['img/lateralRaise.gif'],
+  legRaise: ['img/legRaise.gif'],
+  mountainClimber: ['img/mountainClimber.gif'],
+  plank: ['img/plank.gif'],
+  plankKnee: ['img/plankKnee.gif'],
+  pushup: ['img/pushup.gif'],
+  rdl: ['img/rdl.gif'],
+  reverseCrunch: ['img/reverseCrunch.gif'],
+  shoulderPress: ['img/shoulderPress.gif'],
+  sideLunge: ['img/sideLunge.gif'],
+  splitSquat: ['img/splitSquat.gif'],
+  squat: ['img/squat.gif'],
+  stepUp: ['img/stepUp.gif'],
+  stretch: ['img/stretch.gif'],
+  superman: ['img/superman.gif'],
+  tricepKick: ['img/tricepKick.gif'],
+  wallSit: ['img/wallSit.gif'],
 };
 const CUES = {"gluteKickback": ["무릎이 발끝을 넘지 않게!", "올라갈 때 엉덩이 꽉!", "허리가 꺾이지 않게 일자로"], "hipThrust": ["올라갈 때 엉덩이 꽉 쥐어주세요", "무릎은 발끝 방향으로", "허리 대신 엉덩이로 들어올리기"], "rdl": ["가슴을 편 채 엉덩이를 뒤로", "햄스트링이 당기는 곳까지", "무릎은 살짝만 굽혀주세요"], "sideLunge": ["엉덩이를 뒤로 빼며 앉기", "무릎이 안쪽으로 무너지지 않게", "반대쪽 다리는 쭉 펴주세요"], "bandSquat": ["밴드를 옆으로 밀며 앉기", "무릎은 발끝 방향", "일어날 때 엉덩이 꽉"], "bandWalk": ["한 걸음씩 옆으로", "밴드 장력을 유지하세요", "상체는 흔들리지 않게"], "plank": ["머리부터 발끝까지 일직선", "배에 힘, 허리는 꺾지 않기", "호흡 멈추지 마세요"], "crunch": ["배꼽을 끌어내리며 올라오기", "목은 힘 빼세요", "천천히 내려가기"], "superman": ["팔과 다리를 동시에 들어올리기", "시선은 정면 아래로", "허리보다 엉덩이·등에 힘"], "pushup": ["몸통 일직선 유지", "팔꿈치는 사선 뒤로", "가슴이 바닥에 닿을 만큼"], "shoulderPress": ["귀 옆으로 밀어 올리기", "갈비뼈 들지 않게", "천천히 내리기"], "legRaise": ["허리가 들리지 않게", "하복부로 다리 끌어올리기", "내릴 때 천천히"], "reverseCrunch": ["골반을 말아 올리기", "무릎을 가슴 쪽으로", "내려갈 때 허리 붙이기"], "plankKnee": ["무릎을 팔꿈치로", "엉덩이는 높이 유지", "복부에 힘 유지"], "tricepKick": ["팔꿈치를 옆구리에 고정", "팔 뒤쪽으로 쭉 펴기", "상체는 45도 숙여 유지"], "lateralRaise": ["팔꿈치 살짝 굽힌 채", "어깨 높이까지만", "반동 없이 천천히"], "jumpRope": ["발목으로 가볍게", "팔꿈치는 몸 옆에", "호흡은 편하게"], "burpee": ["손을 바닥에 짚고", "한 번에 점프!", "착지할 때 무릎 부드럽게"], "mountainClimber": ["무릎을 가슴으로 빠르게", "골반 높이 유지", "손목에 체중 싣기"], "jumpSquat": ["앉았다가 폭발적으로 점프", "착지 충격 흡수", "무릎이 안쪽으로 모이지 않게"], "squat": ["엉덩이를 뒤로 먼저", "무릎이 발끝을 넘지 않게", "가슴은 계속 들어 올리기"], "stepUp": ["발 전체로 박스에 올리기", "앞발 뒤꿈치로 밀어 올리기", "무릎이 안으로 무너지지 않게"], "splitSquat": ["앞무릎이 발끝 방향", "몸통은 세워서", "내려갈 때 천천히"], "wallSit": ["등을 벽에 붙이기", "허벅지가 바닥과 평행", "무릎은 90도 유지"], "catCow": ["숨 들이쉬며 등 펴기", "내쉬며 등을 둥글게", "목은 길게 유지"], "downDog": ["엉덩이를 하늘로 높이", "어깨를 귀에서 멀리", "발뒤꿈치를 바닥으로"], "bridge": ["갈비뼈 내리고 엉덩이 들기", "무릎은 골반 너비", "어깨는 바닥에 붙이기"], "birdDog": ["반대 팔·다리 일직선", "골반 흔들리지 않게", "배에 힘 유지"], "stretch": ["숨을 내쉬며 깊게", "반동 없이 늘려주기", "통증 직전까지만"]};
 
@@ -672,33 +672,19 @@ const CUES = {"gluteKickback": ["무릎이 발끝을 넘지 않게!", "올라갈
   function mount(box) {
     if (!box) return null;
     if (box.__figs) return box.__figs;
-    const imgs = Array.from(box.querySelectorAll('.f3 img'));
+    const img = box.querySelector('.f3 img') || box.querySelector('img');
     const api = {
-      imgs, cur: null, n: imgs.length,
+      img, imgs: [img], cur: null, n: 1,
       set(id) {
         if (api.cur === id) return api;
         const u = FIGS[id];
-        if (!u) return api;
+        if (!u || !img) return api;
         api.cur = id;
-        imgs.forEach((im, i) => { im.src = u[i] || u[u.length - 1]; });
-        api.paint(0);
+        img.src = u[0];
         return api;
       },
-      paint(p) {
-        for (let i = 0; i < imgs.length; i++) {
-          let o = 1 - Math.abs(p - i);
-          o = o < 0 ? 0 : o > 1 ? 1 : o;
-          imgs[i].style.opacity = o < 0.03 ? '0' : o > 0.97 ? '1' : o.toFixed(3);
-        }
-      },
-      morph(ph) {
-        const n = api.n - 1;
-        const p = n * (1 - Math.abs(2 * Math.min(1, Math.max(0, ph)) - 1));
-        const i = Math.floor(p), f = p - i;
-        if (i >= n) { api.paint(n); return; }
-        const e = f <= 0.38 ? 0 : f >= 0.62 ? 1 : (f - 0.38) / 0.24;
-        api.paint(i + e * e * (3 - 2 * e));
-      }
+      paint() {},
+      morph() {}
     };
     box.__figs = api;
     return api;
