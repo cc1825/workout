@@ -502,7 +502,7 @@ h1,h2,h3,p{margin:0}
       </div>
       <div class="stage" id="stage">
         <div class="figplate" id="figHome">
-          <div class="f3"><img alt=""><img alt=""><img alt=""><img alt=""></div>
+          <div class="f3"><img alt=""><img alt=""></div>
           <div class="figtag">3D ANATOMY</div>
         </div>
         <div class="ex-tag"><b id="previewName">글루트 킥백</b><span id="previewMeta">3세트 × 15회 · 둔근</span></div>
@@ -575,7 +575,7 @@ h1,h2,h3,p{margin:0}
       <div class="p-rail" id="pRail"></div>
       <div class="p-stage" id="pStage">
         <div class="figplate pf" id="pFig">
-          <div class="f3"><img alt=""><img alt=""><img alt=""><img alt=""></div>
+          <div class="f3"><img alt=""><img alt=""></div>
         </div>
         <div class="musmap p-musmap" id="pmusmap"><div class="mm-title">TARGET</div></div>
         <div class="p-count" id="pCount"><b id="pCountNum">15</b><span id="pCountUnit">회</span></div>
@@ -629,35 +629,35 @@ h1,h2,h3,p{margin:0}
 </div>
 <script>/* figs.js — 3D 해부학 모션 뷰어 */
 const FIGS = {
-  bandSquat: ['img/bandSquat-1.webp', 'img/bandSquat-2.webp', 'img/bandSquat-3.webp', 'img/bandSquat-4.webp'],
-  bandWalk: ['img/bandWalk-1.webp', 'img/bandWalk-2.webp', 'img/bandWalk-3.webp', 'img/bandWalk-4.webp'],
-  birdDog: ['img/birdDog-1.webp', 'img/birdDog-2.webp', 'img/birdDog-3.webp', 'img/birdDog-4.webp'],
-  bridge: ['img/bridge-1.webp', 'img/bridge-2.webp', 'img/bridge-3.webp', 'img/bridge-4.webp'],
-  burpee: ['img/burpee-1.webp', 'img/burpee-2.webp', 'img/burpee-3.webp', 'img/burpee-4.webp'],
-  catCow: ['img/catCow-1.webp', 'img/catCow-2.webp', 'img/catCow-3.webp', 'img/catCow-4.webp'],
-  crunch: ['img/crunch-1.webp', 'img/crunch-2.webp', 'img/crunch-3.webp', 'img/crunch-4.webp'],
-  downDog: ['img/downDog-1.webp', 'img/downDog-2.webp', 'img/downDog-3.webp', 'img/downDog-4.webp'],
-  gluteKickback: ['img/gluteKickback-1.webp', 'img/gluteKickback-2.webp', 'img/gluteKickback-3.webp', 'img/gluteKickback-4.webp'],
-  hipThrust: ['img/hipThrust-1.webp', 'img/hipThrust-2.webp', 'img/hipThrust-3.webp', 'img/hipThrust-4.webp'],
-  jumpRope: ['img/jumpRope-1.webp', 'img/jumpRope-2.webp', 'img/jumpRope-3.webp', 'img/jumpRope-4.webp'],
-  jumpSquat: ['img/jumpSquat-1.webp', 'img/jumpSquat-2.webp', 'img/jumpSquat-3.webp'],
-  lateralRaise: ['img/lateralRaise-1.webp', 'img/lateralRaise-2.webp', 'img/lateralRaise-3.webp', 'img/lateralRaise-4.webp'],
-  legRaise: ['img/legRaise-1.webp', 'img/legRaise-2.webp', 'img/legRaise-3.webp', 'img/legRaise-4.webp'],
-  mountainClimber: ['img/mountainClimber-1.webp', 'img/mountainClimber-2.webp', 'img/mountainClimber-3.webp', 'img/mountainClimber-4.webp'],
-  plank: ['img/plank-1.webp', 'img/plank-2.webp', 'img/plank-3.webp', 'img/plank-4.webp'],
-  plankKnee: ['img/plankKnee-1.webp', 'img/plankKnee-2.webp', 'img/plankKnee-3.webp', 'img/plankKnee-4.webp'],
-  pushup: ['img/pushup-1.webp', 'img/pushup-2.webp', 'img/pushup-3.webp', 'img/pushup-4.webp'],
-  rdl: ['img/rdl-1.webp', 'img/rdl-2.webp', 'img/rdl-3.webp', 'img/rdl-4.webp'],
-  reverseCrunch: ['img/reverseCrunch-1.webp', 'img/reverseCrunch-2.webp', 'img/reverseCrunch-3.webp', 'img/reverseCrunch-4.webp'],
-  shoulderPress: ['img/shoulderPress-1.webp', 'img/shoulderPress-2.webp', 'img/shoulderPress-3.webp', 'img/shoulderPress-4.webp'],
-  sideLunge: ['img/sideLunge-1.webp', 'img/sideLunge-2.webp', 'img/sideLunge-3.webp', 'img/sideLunge-4.webp'],
-  splitSquat: ['img/splitSquat-1.webp', 'img/splitSquat-2.webp', 'img/splitSquat-3.webp', 'img/splitSquat-4.webp'],
-  squat: ['img/squat-1.webp', 'img/squat-2.webp', 'img/squat-3.webp', 'img/squat-4.webp'],
-  stepUp: ['img/stepUp-1.webp', 'img/stepUp-2.webp', 'img/stepUp-3.webp', 'img/stepUp-4.webp'],
-  stretch: ['img/stretch-1.webp', 'img/stretch-2.webp', 'img/stretch-3.webp', 'img/stretch-4.webp'],
-  superman: ['img/superman-1.webp', 'img/superman-2.webp', 'img/superman-3.webp', 'img/superman-4.webp'],
-  tricepKick: ['img/tricepKick-1.webp', 'img/tricepKick-2.webp', 'img/tricepKick-3.webp', 'img/tricepKick-4.webp'],
-  wallSit: ['img/wallSit-1.webp', 'img/wallSit-2.webp', 'img/wallSit-3.webp', 'img/wallSit-4.webp'],
+  gluteKickback: ['img/gluteKickback-1.webp', 'img/gluteKickback-2.webp', 'img/gluteKickback-3.webp', 'img/gluteKickback-4.webp', 'img/gluteKickback-5.webp', 'img/gluteKickback-6.webp', 'img/gluteKickback-7.webp', 'img/gluteKickback-8.webp', 'img/gluteKickback-9.webp', 'img/gluteKickback-10.webp'],
+  hipThrust: ['img/hipThrust-1.webp', 'img/hipThrust-2.webp', 'img/hipThrust-3.webp', 'img/hipThrust-4.webp', 'img/hipThrust-5.webp', 'img/hipThrust-6.webp', 'img/hipThrust-7.webp', 'img/hipThrust-8.webp', 'img/hipThrust-9.webp', 'img/hipThrust-10.webp'],
+  rdl: ['img/rdl-1.webp', 'img/rdl-2.webp', 'img/rdl-3.webp', 'img/rdl-4.webp', 'img/rdl-5.webp', 'img/rdl-6.webp', 'img/rdl-7.webp', 'img/rdl-8.webp', 'img/rdl-9.webp', 'img/rdl-10.webp'],
+  sideLunge: ['img/sideLunge-1.webp', 'img/sideLunge-2.webp', 'img/sideLunge-3.webp', 'img/sideLunge-4.webp', 'img/sideLunge-5.webp', 'img/sideLunge-6.webp', 'img/sideLunge-7.webp', 'img/sideLunge-8.webp', 'img/sideLunge-9.webp', 'img/sideLunge-10.webp'],
+  bandSquat: ['img/bandSquat-1.webp', 'img/bandSquat-2.webp', 'img/bandSquat-3.webp', 'img/bandSquat-4.webp', 'img/bandSquat-5.webp', 'img/bandSquat-6.webp', 'img/bandSquat-7.webp', 'img/bandSquat-8.webp', 'img/bandSquat-9.webp', 'img/bandSquat-10.webp'],
+  bandWalk: ['img/bandWalk-1.webp', 'img/bandWalk-2.webp', 'img/bandWalk-3.webp', 'img/bandWalk-4.webp', 'img/bandWalk-5.webp', 'img/bandWalk-6.webp', 'img/bandWalk-7.webp', 'img/bandWalk-8.webp', 'img/bandWalk-9.webp', 'img/bandWalk-10.webp'],
+  plank: ['img/plank-1.webp', 'img/plank-2.webp', 'img/plank-3.webp', 'img/plank-4.webp', 'img/plank-5.webp', 'img/plank-6.webp', 'img/plank-7.webp', 'img/plank-8.webp', 'img/plank-9.webp', 'img/plank-10.webp'],
+  crunch: ['img/crunch-1.webp', 'img/crunch-2.webp', 'img/crunch-3.webp', 'img/crunch-4.webp', 'img/crunch-5.webp', 'img/crunch-6.webp', 'img/crunch-7.webp', 'img/crunch-8.webp', 'img/crunch-9.webp', 'img/crunch-10.webp'],
+  superman: ['img/superman-1.webp', 'img/superman-2.webp', 'img/superman-3.webp', 'img/superman-4.webp', 'img/superman-5.webp', 'img/superman-6.webp', 'img/superman-7.webp', 'img/superman-8.webp', 'img/superman-9.webp', 'img/superman-10.webp'],
+  pushup: ['img/pushup-1.webp', 'img/pushup-2.webp', 'img/pushup-3.webp', 'img/pushup-4.webp', 'img/pushup-5.webp', 'img/pushup-6.webp', 'img/pushup-7.webp', 'img/pushup-8.webp', 'img/pushup-9.webp', 'img/pushup-10.webp'],
+  shoulderPress: ['img/shoulderPress-1.webp', 'img/shoulderPress-2.webp', 'img/shoulderPress-3.webp', 'img/shoulderPress-4.webp', 'img/shoulderPress-5.webp', 'img/shoulderPress-6.webp', 'img/shoulderPress-7.webp', 'img/shoulderPress-8.webp', 'img/shoulderPress-9.webp', 'img/shoulderPress-10.webp'],
+  legRaise: ['img/legRaise-1.webp', 'img/legRaise-2.webp', 'img/legRaise-3.webp', 'img/legRaise-4.webp', 'img/legRaise-5.webp', 'img/legRaise-6.webp', 'img/legRaise-7.webp', 'img/legRaise-8.webp', 'img/legRaise-9.webp', 'img/legRaise-10.webp'],
+  reverseCrunch: ['img/reverseCrunch-1.webp', 'img/reverseCrunch-2.webp', 'img/reverseCrunch-3.webp', 'img/reverseCrunch-4.webp', 'img/reverseCrunch-5.webp', 'img/reverseCrunch-6.webp', 'img/reverseCrunch-7.webp', 'img/reverseCrunch-8.webp', 'img/reverseCrunch-9.webp', 'img/reverseCrunch-10.webp'],
+  plankKnee: ['img/plankKnee-1.webp', 'img/plankKnee-2.webp', 'img/plankKnee-3.webp', 'img/plankKnee-4.webp', 'img/plankKnee-5.webp', 'img/plankKnee-6.webp', 'img/plankKnee-7.webp', 'img/plankKnee-8.webp', 'img/plankKnee-9.webp', 'img/plankKnee-10.webp'],
+  tricepKick: ['img/tricepKick-1.webp', 'img/tricepKick-2.webp', 'img/tricepKick-3.webp', 'img/tricepKick-4.webp', 'img/tricepKick-5.webp', 'img/tricepKick-6.webp', 'img/tricepKick-7.webp', 'img/tricepKick-8.webp', 'img/tricepKick-9.webp', 'img/tricepKick-10.webp'],
+  lateralRaise: ['img/lateralRaise-1.webp', 'img/lateralRaise-2.webp', 'img/lateralRaise-3.webp', 'img/lateralRaise-4.webp', 'img/lateralRaise-5.webp', 'img/lateralRaise-6.webp', 'img/lateralRaise-7.webp', 'img/lateralRaise-8.webp', 'img/lateralRaise-9.webp', 'img/lateralRaise-10.webp'],
+  jumpRope: ['img/jumpRope-1.webp', 'img/jumpRope-2.webp', 'img/jumpRope-3.webp', 'img/jumpRope-4.webp', 'img/jumpRope-5.webp', 'img/jumpRope-6.webp', 'img/jumpRope-7.webp', 'img/jumpRope-8.webp', 'img/jumpRope-9.webp', 'img/jumpRope-10.webp'],
+  burpee: ['img/burpee-1.webp', 'img/burpee-2.webp', 'img/burpee-3.webp', 'img/burpee-4.webp', 'img/burpee-5.webp', 'img/burpee-6.webp', 'img/burpee-7.webp', 'img/burpee-8.webp', 'img/burpee-9.webp', 'img/burpee-10.webp'],
+  mountainClimber: ['img/mountainClimber-1.webp', 'img/mountainClimber-2.webp', 'img/mountainClimber-3.webp', 'img/mountainClimber-4.webp', 'img/mountainClimber-5.webp', 'img/mountainClimber-6.webp', 'img/mountainClimber-7.webp', 'img/mountainClimber-8.webp', 'img/mountainClimber-9.webp', 'img/mountainClimber-10.webp'],
+  jumpSquat: ['img/jumpSquat-1.webp', 'img/jumpSquat-2.webp', 'img/jumpSquat-3.webp', 'img/jumpSquat-4.webp', 'img/jumpSquat-5.webp', 'img/jumpSquat-6.webp', 'img/jumpSquat-7.webp', 'img/jumpSquat-8.webp', 'img/jumpSquat-9.webp', 'img/jumpSquat-10.webp'],
+  squat: ['img/squat-1.webp', 'img/squat-2.webp', 'img/squat-3.webp', 'img/squat-4.webp', 'img/squat-5.webp', 'img/squat-6.webp', 'img/squat-7.webp', 'img/squat-8.webp', 'img/squat-9.webp', 'img/squat-10.webp'],
+  stepUp: ['img/stepUp-1.webp', 'img/stepUp-2.webp', 'img/stepUp-3.webp', 'img/stepUp-4.webp', 'img/stepUp-5.webp', 'img/stepUp-6.webp', 'img/stepUp-7.webp', 'img/stepUp-8.webp', 'img/stepUp-9.webp', 'img/stepUp-10.webp'],
+  splitSquat: ['img/splitSquat-1.webp', 'img/splitSquat-2.webp', 'img/splitSquat-3.webp', 'img/splitSquat-4.webp', 'img/splitSquat-5.webp', 'img/splitSquat-6.webp', 'img/splitSquat-7.webp', 'img/splitSquat-8.webp', 'img/splitSquat-9.webp', 'img/splitSquat-10.webp'],
+  wallSit: ['img/wallSit-1.webp', 'img/wallSit-2.webp', 'img/wallSit-3.webp', 'img/wallSit-4.webp', 'img/wallSit-5.webp', 'img/wallSit-6.webp', 'img/wallSit-7.webp', 'img/wallSit-8.webp', 'img/wallSit-9.webp', 'img/wallSit-10.webp'],
+  catCow: ['img/catCow-1.webp', 'img/catCow-2.webp', 'img/catCow-3.webp', 'img/catCow-4.webp', 'img/catCow-5.webp', 'img/catCow-6.webp', 'img/catCow-7.webp', 'img/catCow-8.webp', 'img/catCow-9.webp', 'img/catCow-10.webp'],
+  downDog: ['img/downDog-1.webp', 'img/downDog-2.webp', 'img/downDog-3.webp', 'img/downDog-4.webp', 'img/downDog-5.webp', 'img/downDog-6.webp', 'img/downDog-7.webp', 'img/downDog-8.webp', 'img/downDog-9.webp', 'img/downDog-10.webp'],
+  bridge: ['img/bridge-1.webp', 'img/bridge-2.webp', 'img/bridge-3.webp', 'img/bridge-4.webp', 'img/bridge-5.webp', 'img/bridge-6.webp', 'img/bridge-7.webp', 'img/bridge-8.webp', 'img/bridge-9.webp', 'img/bridge-10.webp'],
+  birdDog: ['img/birdDog-1.webp', 'img/birdDog-2.webp', 'img/birdDog-3.webp', 'img/birdDog-4.webp', 'img/birdDog-5.webp', 'img/birdDog-6.webp', 'img/birdDog-7.webp', 'img/birdDog-8.webp', 'img/birdDog-9.webp', 'img/birdDog-10.webp'],
+  stretch: ['img/stretch-1.webp', 'img/stretch-2.webp', 'img/stretch-3.webp', 'img/stretch-4.webp', 'img/stretch-5.webp', 'img/stretch-6.webp', 'img/stretch-7.webp', 'img/stretch-8.webp', 'img/stretch-9.webp', 'img/stretch-10.webp'],
 };
 const CUES = {"gluteKickback": ["무릎이 발끝을 넘지 않게!", "올라갈 때 엉덩이 꽉!", "허리가 꺾이지 않게 일자로"], "hipThrust": ["올라갈 때 엉덩이 꽉 쥐어주세요", "무릎은 발끝 방향으로", "허리 대신 엉덩이로 들어올리기"], "rdl": ["가슴을 편 채 엉덩이를 뒤로", "햄스트링이 당기는 곳까지", "무릎은 살짝만 굽혀주세요"], "sideLunge": ["엉덩이를 뒤로 빼며 앉기", "무릎이 안쪽으로 무너지지 않게", "반대쪽 다리는 쭉 펴주세요"], "bandSquat": ["밴드를 옆으로 밀며 앉기", "무릎은 발끝 방향", "일어날 때 엉덩이 꽉"], "bandWalk": ["한 걸음씩 옆으로", "밴드 장력을 유지하세요", "상체는 흔들리지 않게"], "plank": ["머리부터 발끝까지 일직선", "배에 힘, 허리는 꺾지 않기", "호흡 멈추지 마세요"], "crunch": ["배꼽을 끌어내리며 올라오기", "목은 힘 빼세요", "천천히 내려가기"], "superman": ["팔과 다리를 동시에 들어올리기", "시선은 정면 아래로", "허리보다 엉덩이·등에 힘"], "pushup": ["몸통 일직선 유지", "팔꿈치는 사선 뒤로", "가슴이 바닥에 닿을 만큼"], "shoulderPress": ["귀 옆으로 밀어 올리기", "갈비뼈 들지 않게", "천천히 내리기"], "legRaise": ["허리가 들리지 않게", "하복부로 다리 끌어올리기", "내릴 때 천천히"], "reverseCrunch": ["골반을 말아 올리기", "무릎을 가슴 쪽으로", "내려갈 때 허리 붙이기"], "plankKnee": ["무릎을 팔꿈치로", "엉덩이는 높이 유지", "복부에 힘 유지"], "tricepKick": ["팔꿈치를 옆구리에 고정", "팔 뒤쪽으로 쭉 펴기", "상체는 45도 숙여 유지"], "lateralRaise": ["팔꿈치 살짝 굽힌 채", "어깨 높이까지만", "반동 없이 천천히"], "jumpRope": ["발목으로 가볍게", "팔꿈치는 몸 옆에", "호흡은 편하게"], "burpee": ["손을 바닥에 짚고", "한 번에 점프!", "착지할 때 무릎 부드럽게"], "mountainClimber": ["무릎을 가슴으로 빠르게", "골반 높이 유지", "손목에 체중 싣기"], "jumpSquat": ["앉았다가 폭발적으로 점프", "착지 충격 흡수", "무릎이 안쪽으로 모이지 않게"], "squat": ["엉덩이를 뒤로 먼저", "무릎이 발끝을 넘지 않게", "가슴은 계속 들어 올리기"], "stepUp": ["발 전체로 박스에 올리기", "앞발 뒤꿈치로 밀어 올리기", "무릎이 안으로 무너지지 않게"], "splitSquat": ["앞무릎이 발끝 방향", "몸통은 세워서", "내려갈 때 천천히"], "wallSit": ["등을 벽에 붙이기", "허벅지가 바닥과 평행", "무릎은 90도 유지"], "catCow": ["숨 들이쉬며 등 펴기", "내쉬며 등을 둥글게", "목은 길게 유지"], "downDog": ["엉덩이를 하늘로 높이", "어깨를 귀에서 멀리", "발뒤꿈치를 바닥으로"], "bridge": ["갈비뼈 내리고 엉덩이 들기", "무릎은 골반 너비", "어깨는 바닥에 붙이기"], "birdDog": ["반대 팔·다리 일직선", "골반 흔들리지 않게", "배에 힘 유지"], "stretch": ["숨을 내쉬며 깊게", "반동 없이 늘려주기", "통증 직전까지만"]};
 
@@ -672,32 +672,35 @@ const CUES = {"gluteKickback": ["무릎이 발끝을 넘지 않게!", "올라갈
   function mount(box) {
     if (!box) return null;
     if (box.__figs) return box.__figs;
-    const imgs = Array.from(box.querySelectorAll('.f3 img'));
+    const imgs = Array.from(box.querySelectorAll('img'));
     const api = {
-      imgs, cur: null, n: imgs.length,
+      cur: null, urls: null, n: 0, idx: -1, front: imgs[0], back: imgs[1] || imgs[0],
       set(id) {
         if (api.cur === id) return api;
         const u = FIGS[id];
         if (!u) return api;
-        api.cur = id;
-        imgs.forEach((im, i) => { im.src = u[i] || u[u.length - 1]; });
-        api.paint(0);
+        api.cur = id; api.urls = u; api.n = u.length; api.idx = 0;
+        api.front.src = u[0];
+        api.front.style.opacity = '1';
+        api.back.style.opacity = '0';
         return api;
       },
-      paint(p) {
-        for (let i = 0; i < imgs.length; i++) {
-          let o = 1 - Math.abs(p - i);
-          o = o < 0 ? 0 : o > 1 ? 1 : o;
-          imgs[i].style.opacity = o < 0.03 ? '0' : o > 0.97 ? '1' : o.toFixed(3);
-        }
+      frame(i) {
+        const u = api.urls;
+        if (!u) return api;
+        i = Math.max(0, Math.min(u.length - 1, i | 0));
+        if (i === api.idx) return api;
+        api.idx = i;
+        const b = api.back, f = api.front;
+        const swap = () => { b.style.opacity = '1'; f.style.opacity = '0'; api.front = b; api.back = f; };
+        if (b.getAttribute('src') === u[i] && b.complete) swap();
+        else { b.onload = swap; b.src = u[i]; if (b.complete) swap(); }
+        return api;
       },
       morph(ph) {
-        const n = api.n - 1;
-        const p = n * (1 - Math.abs(2 * Math.min(1, Math.max(0, ph)) - 1));
-        const i = Math.floor(p), f = p - i;
-        if (i >= n) { api.paint(n); return; }
-        const e = f <= 0.38 ? 0 : f >= 0.62 ? 1 : (f - 0.38) / 0.24;
-        api.paint(i + e * e * (3 - 2 * e));
+        const n = api.n || 10;
+        const p = ((ph % 1) + 1) % 1;
+        return api.frame(Math.min(n - 1, Math.floor(p * n)));
       }
     };
     box.__figs = api;
@@ -728,42 +731,42 @@ const DAYS = {
     key: 'mon', label: '월', long: '월요일', en: 'MONDAY', focus: '힙 & 하체', level: '중급',
     tipIds: ['band'],
     items: [
-      { id: 'gluteKickback', name: '글루트 킥백', type: 'reps', sets: 3, reps: 15, tempo: 3.0, rest: 30, muscles: ['glute', 'ham', 'erector'], note: '네 발 자세에서 다리 뒤로' },
-      { id: 'hipThrust', name: '힙 쓰러스트', type: 'reps', sets: 3, reps: 15, tempo: 2.9, rest: 30, muscles: ['glute', 'ham', 'abs'], note: '벤치에 어깨를 대고' },
-      { id: 'rdl', name: '루마니안 데드리프트', type: 'reps', sets: 3, reps: 12, tempo: 3.3, rest: 35, muscles: ['ham', 'glute', 'erector'], note: '덤벨 · 엉덩이 뒤로' },
-      { id: 'sideLunge', name: '사이드 런지', type: 'reps', sets: 3, reps: 12, tempo: 3.0, rest: 30, muscles: ['glute', 'quad', 'adductor'], note: '좌우 번갈아' }
+      { id: 'gluteKickback', name: '글루트 킥백', type: 'reps', sets: 3, reps: 15, tempo: 2.8, cut: 0.28, rest: 30, muscles: ['glute', 'ham', 'erector'], note: '네 발 자세에서 다리 뒤로' },
+      { id: 'hipThrust', name: '힙 쓰러스트', type: 'reps', sets: 3, reps: 15, tempo: 2.8, cut: 0.28, rest: 30, muscles: ['glute', 'ham', 'abs'], note: '벤치에 어깨를 대고' },
+      { id: 'rdl', name: '루마니안 데드리프트', type: 'reps', sets: 3, reps: 12, tempo: 2.8, cut: 0.28, rest: 35, muscles: ['ham', 'glute', 'erector'], note: '덤벨 · 엉덩이 뒤로' },
+      { id: 'sideLunge', name: '사이드 런지', type: 'reps', sets: 3, reps: 12, tempo: 2.8, cut: 0.28, rest: 30, muscles: ['glute', 'quad', 'adductor'], note: '좌우 번갈아' }
     ],
     bonus: [
-      { id: 'bandSquat', name: '밴드 스쿼트', type: 'reps', sets: 3, reps: 15, tempo: 2.8, rest: 25, muscles: ['glute', 'quad', 'adductor'], note: '밴드를 무릎 위에' },
-      { id: 'bandWalk', name: '밴드 사이드워킹', type: 'reps', sets: 3, reps: 20, tempo: 2.0, rest: 25, muscles: ['glute', 'adductor'], note: '20스텝 × 3' }
+      { id: 'bandSquat', name: '밴드 스쿼트', type: 'reps', sets: 3, reps: 15, tempo: 2.6, cut: 0.26, rest: 25, muscles: ['glute', 'quad', 'adductor'], note: '밴드를 무릎 위에' },
+      { id: 'bandWalk', name: '밴드 사이드워킹', type: 'reps', sets: 3, reps: 20, tempo: 2.5, cut: 0.25, rest: 25, muscles: ['glute', 'adductor'], note: '20스텝 × 3' }
     ]
   },
   tue: {
     key: 'tue', label: '화', long: '화요일', en: 'TUESDAY', focus: '코어 + 상체', level: '중급',
     tipIds: ['core', 'upper'],
     items: [
-      { id: 'plank', name: '플랭크', type: 'time', sets: 3, hold: 40, rest: 30, muscles: ['abs', 'oblique', 'erector'], note: '플랭크 시리즈 · 40초' },
-      { id: 'crunch', name: '크런치', type: 'reps', sets: 3, reps: 15, tempo: 2.8, rest: 25, muscles: ['abs', 'oblique'], note: '복직근 상부' },
-      { id: 'superman', name: '슈퍼맨', type: 'reps', sets: 3, reps: 12, tempo: 3.2, rest: 25, muscles: ['erector', 'glute', 'ham'], note: '척추기립근' },
-      { id: 'pushup', name: '푸쉬업', type: 'reps', sets: 3, reps: 10, tempo: 3.0, rest: 30, muscles: ['pec', 'tri', 'delt'], note: '가슴 · 삼두' },
-      { id: 'shoulderPress', name: '숄더프레스', type: 'reps', sets: 3, reps: 12, tempo: 2.9, rest: 30, muscles: ['delt', 'tri', 'trap'], note: '덤벨 · 어깨' }
+      { id: 'plank', name: '플랭크', type: 'time', sets: 3, hold: 40, cut: 0.3, rest: 30, muscles: ['abs', 'oblique', 'erector'], note: '플랭크 시리즈 · 40초' },
+      { id: 'crunch', name: '크런치', type: 'reps', sets: 3, reps: 15, tempo: 2.6, cut: 0.26, rest: 25, muscles: ['abs', 'oblique'], note: '복직근 상부' },
+      { id: 'superman', name: '슈퍼맨', type: 'reps', sets: 3, reps: 12, tempo: 2.8, cut: 0.28, rest: 25, muscles: ['erector', 'glute', 'ham'], note: '척추기립근' },
+      { id: 'pushup', name: '푸쉬업', type: 'reps', sets: 3, reps: 10, tempo: 2.7, cut: 0.27, rest: 30, muscles: ['pec', 'tri', 'delt'], note: '가슴 · 삼두' },
+      { id: 'shoulderPress', name: '숄더프레스', type: 'reps', sets: 3, reps: 12, tempo: 2.7, cut: 0.27, rest: 30, muscles: ['delt', 'tri', 'trap'], note: '덤벨 · 어깨' }
     ],
     bonus: [
-      { id: 'legRaise', name: '레그 레이즈', type: 'reps', sets: 3, reps: 12, tempo: 3.2, rest: 25, muscles: ['abs', 'oblique'], note: '하복부' },
-      { id: 'reverseCrunch', name: '리버스 크런치', type: 'reps', sets: 3, reps: 15, tempo: 2.8, rest: 25, muscles: ['abs', 'oblique'], note: '하복부' },
-      { id: 'plankKnee', name: '플랭크 투 니터치', type: 'reps', sets: 3, reps: 10, tempo: 3.0, rest: 25, muscles: ['abs', 'oblique', 'quad'], note: '코어 안정성' },
-      { id: 'tricepKick', name: '트라이셉 킥백', type: 'reps', sets: 3, reps: 12, tempo: 2.8, rest: 25, muscles: ['tri', 'delt'], note: '팔뚝 뒤쪽' },
-      { id: 'lateralRaise', name: '레터럴 레이즈', type: 'reps', sets: 3, reps: 15, tempo: 2.6, rest: 25, muscles: ['delt', 'trap'], note: '어깨 옆면' }
+      { id: 'legRaise', name: '레그 레이즈', type: 'reps', sets: 3, reps: 12, tempo: 2.8, cut: 0.28, rest: 25, muscles: ['abs', 'oblique'], note: '하복부' },
+      { id: 'reverseCrunch', name: '리버스 크런치', type: 'reps', sets: 3, reps: 15, tempo: 2.6, cut: 0.26, rest: 25, muscles: ['abs', 'oblique'], note: '하복부' },
+      { id: 'plankKnee', name: '플랭크 투 니터치', type: 'reps', sets: 3, reps: 10, tempo: 2.5, cut: 0.25, rest: 25, muscles: ['abs', 'oblique', 'quad'], note: '코어 안정성' },
+      { id: 'tricepKick', name: '트라이셉 킥백', type: 'reps', sets: 3, reps: 12, tempo: 2.6, cut: 0.26, rest: 25, muscles: ['tri', 'delt'], note: '팔뚝 뒤쪽' },
+      { id: 'lateralRaise', name: '레터럴 레이즈', type: 'reps', sets: 3, reps: 15, tempo: 2.5, cut: 0.25, rest: 25, muscles: ['delt', 'trap'], note: '어깨 옆면' }
     ]
   },
   wed: {
     key: 'wed', label: '수', long: '수요일', en: 'WEDNESDAY', focus: '유산소 + 전신 서킷', level: '중상급',
     tipIds: ['core'],
     items: [
-      { id: 'jumpRope', name: '줄넘기 / 걷기', type: 'long', hold: 1800, sets: 1, rest: 0, muscles: ['calf', 'quad', 'abs'], note: '30분 타이머 · 체크' },
-      { id: 'burpee', name: '버피', type: 'reps', sets: 3, reps: 10, tempo: 3.4, rest: 30, muscles: ['quad', 'glute', 'pec'], note: '전신 서킷 1' },
-      { id: 'mountainClimber', name: '마운틴 클라이머', type: 'reps', sets: 3, reps: 20, tempo: 1.5, rest: 30, muscles: ['abs', 'quad', 'oblique'], note: '전신 서킷 2' },
-      { id: 'jumpSquat', name: '점프 스쿼트', type: 'reps', sets: 3, reps: 15, tempo: 2.4, rest: 30, muscles: ['glute', 'quad', 'calf'], note: '전신 서킷 3' }
+      { id: 'jumpRope', name: '줄넘기 / 걷기', type: 'long', hold: 1800, sets: 1, cut: 0.2, rest: 0, muscles: ['calf', 'quad', 'abs'], note: '30분 타이머 · 체크' },
+      { id: 'burpee', name: '버피', type: 'reps', sets: 3, reps: 10, tempo: 2.2, cut: 0.22, rest: 30, muscles: ['quad', 'glute', 'pec'], note: '전신 서킷 1' },
+      { id: 'mountainClimber', name: '마운틴 클라이머', type: 'reps', sets: 3, reps: 20, tempo: 2.0, cut: 0.2, rest: 30, muscles: ['abs', 'quad', 'oblique'], note: '전신 서킷 2' },
+      { id: 'jumpSquat', name: '점프 스쿼트', type: 'reps', sets: 3, reps: 15, tempo: 2.2, cut: 0.22, rest: 30, muscles: ['glute', 'quad', 'calf'], note: '전신 서킷 3' }
     ],
     bonus: []
   },
@@ -771,22 +774,22 @@ const DAYS = {
     key: 'thu', label: '목', long: '목요일', en: 'THURSDAY', focus: '하체 중점 스트렝스', level: '중상급',
     tipIds: ['band'],
     items: [
-      { id: 'squat', name: '스쿼트 바리에이션', type: 'reps', sets: 4, reps: 12, tempo: 3.2, rest: 40, muscles: ['quad', 'glute', 'abs'], note: '와이드 · 내로우 번갈아' },
-      { id: 'stepUp', name: '스텝업', type: 'reps', sets: 3, reps: 12, tempo: 3.0, rest: 35, muscles: ['glute', 'quad', 'ham'], note: '박스 · 한 다리씩' },
-      { id: 'splitSquat', name: '레그프레스 (홈트)', type: 'reps', sets: 3, reps: 12, tempo: 3.0, rest: 35, muscles: ['quad', 'glute', 'adductor'], note: '홈트 대안 · 스플릿 스쿼트 / 월 싯' }
+      { id: 'squat', name: '스쿼트 바리에이션', type: 'reps', sets: 4, reps: 12, tempo: 2.8, cut: 0.28, rest: 40, muscles: ['quad', 'glute', 'abs'], note: '와이드 · 내로우 번갈아' },
+      { id: 'stepUp', name: '스텝업', type: 'reps', sets: 3, reps: 12, tempo: 2.7, cut: 0.27, rest: 35, muscles: ['glute', 'quad', 'ham'], note: '박스 · 한 다리씩' },
+      { id: 'splitSquat', name: '레그프레스 (홈트)', type: 'reps', sets: 3, reps: 12, tempo: 2.7, cut: 0.27, rest: 35, muscles: ['quad', 'glute', 'adductor'], note: '홈트 대안 · 스플릿 스쿼트 / 월 싯' }
     ],
     bonus: [
-      { id: 'wallSit', name: '월 싯', type: 'time', sets: 3, hold: 40, rest: 25, muscles: ['quad', 'glute'], note: '벽 대고 버티기' }
+      { id: 'wallSit', name: '월 싯', type: 'time', sets: 3, hold: 40, cut: 0.3, rest: 25, muscles: ['quad', 'glute'], note: '벽 대고 버티기' }
     ]
   },
   fri: {
     key: 'fri', label: '금', long: '금요일', en: 'FRIDAY', focus: '요가 or 필라테스', level: '전체',
     tipIds: [],
     items: [
-      { id: 'catCow', name: '캣카우', type: 'reps', sets: 2, reps: 10, tempo: 3.6, rest: 20, muscles: ['erector', 'abs', 'lat'], note: '척추 움직임' },
-      { id: 'downDog', name: '다운독', type: 'time', sets: 3, hold: 30, rest: 20, muscles: ['ham', 'glute', 'lat'], note: '전신 스트레칭' },
-      { id: 'bridge', name: '브릿지 홀드', type: 'time', sets: 3, hold: 30, rest: 20, muscles: ['glute', 'ham', 'abs'], note: '코어 안정성' },
-      { id: 'birdDog', name: '버드독', type: 'reps', sets: 3, reps: 10, tempo: 3.6, rest: 20, muscles: ['erector', 'glute', 'abs'], note: '반대 팔·다리' }
+      { id: 'catCow', name: '캣카우', type: 'reps', sets: 2, reps: 10, tempo: 3.0, cut: 0.3, rest: 20, muscles: ['erector', 'abs', 'lat'], note: '척추 움직임' },
+      { id: 'downDog', name: '다운독', type: 'time', sets: 3, hold: 30, cut: 0.3, rest: 20, muscles: ['ham', 'glute', 'lat'], note: '전신 스트레칭' },
+      { id: 'bridge', name: '브릿지 홀드', type: 'time', sets: 3, hold: 30, cut: 0.28, rest: 20, muscles: ['glute', 'ham', 'abs'], note: '코어 안정성' },
+      { id: 'birdDog', name: '버드독', type: 'reps', sets: 3, reps: 10, tempo: 2.8, cut: 0.28, rest: 20, muscles: ['erector', 'glute', 'abs'], note: '반대 팔·다리' }
     ],
     bonus: []
   },
@@ -794,7 +797,7 @@ const DAYS = {
     key: 'sat', label: '토', long: '토요일', en: 'SATURDAY', focus: '가벼운 회복', level: '회복', recovery: true,
     tipIds: [],
     items: [
-      { id: 'stretch', name: '전신 스트레칭', type: 'time', sets: 1, hold: 300, rest: 0, muscles: ['ham', 'erector', 'calf'], note: '5분 천천히' }
+      { id: 'stretch', name: '전신 스트레칭', type: 'time', sets: 1, hold: 300, cut: 0.3, rest: 0, muscles: ['ham', 'erector', 'calf'], note: '5분 천천히' }
     ],
     bonus: []
   },
@@ -802,7 +805,7 @@ const DAYS = {
     key: 'sun', label: '일', long: '일요일', en: 'SUNDAY', focus: '회복 & 리셋', level: '회복', recovery: true,
     tipIds: [],
     items: [
-      { id: 'stretch', name: '전신 스트레칭', type: 'time', sets: 1, hold: 300, rest: 0, muscles: ['ham', 'erector', 'calf'], note: '5분 천천히' }
+      { id: 'stretch', name: '전신 스트레칭', type: 'time', sets: 1, hold: 300, cut: 0.3, rest: 0, muscles: ['ham', 'erector', 'calf'], note: '5분 천천히' }
     ],
     bonus: []
   }
@@ -853,32 +856,60 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
   function todayDayKey() { return DKEY[TODAY.getDay()]; }
 
   /* ---------------- audio ---------------- */
-  let ac = null;
+  let ac = null, masterBus = null;
+  function useAmbientSession() {
+    try { if ('audioSession' in navigator) navigator.audioSession.type = 'ambient'; } catch (e) { }
+  }
+  useAmbientSession();
   function audio() {
     if (store.prefs.muted) return null;
     try {
+      useAmbientSession();
       if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
       if (ac.state === 'suspended') ac.resume();
       return ac;
     } catch (e) { return null; }
+  }
+  function bus(a) {
+    if (!masterBus) {
+      try {
+        masterBus = a.createDynamicsCompressor();
+        masterBus.threshold.value = -6; masterBus.knee.value = 6; masterBus.ratio.value = 4;
+        masterBus.attack.value = 0.003; masterBus.release.value = 0.18;
+        masterBus.connect(a.destination);
+      } catch (e) { masterBus = a.destination; }
+    }
+    return masterBus;
+  }
+  /* keep the screen awake while a workout is running */
+  let wakeLock = null;
+  async function acquireWake() {
+    try {
+      if (!('wakeLock' in navigator) || wakeLock) return;
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    } catch (e) { wakeLock = null; }
+  }
+  function releaseWake() {
+    try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) { }
   }
   function beep(freq, dur, type, gain, when) {
     const a = audio(); if (!a) return;
     const o = a.createOscillator(), g = a.createGain();
     o.type = type || 'sine'; o.frequency.value = freq;
     const t = a.currentTime + (when || 0);
-    o.connect(g); g.connect(a.destination);
+    o.connect(g); g.connect(bus(a));
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(gain || 0.06, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(Math.min(1, gain || 0.9), t + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.08));
     o.start(t); o.stop(t + (dur || 0.08) + 0.03);
   }
   const SND = {
-    tick: () => beep(700, 0.05, 'sine', 0.05),
-    count: () => beep(880, 0.09, 'triangle', 0.07),
-    go: () => { beep(660, 0.09, 'triangle', 0.06); beep(990, 0.13, 'triangle', 0.05, 0.08); },
-    setDone: () => { beep(784, 0.1, 'sine', 0.06); beep(1046, 0.1, 'sine', 0.06, 0.1); beep(1318, 0.16, 'sine', 0.05, 0.2); },
-    finish: () => [523, 659, 784, 1046].forEach((f, i) => beep(f, 0.22, 'triangle', 0.06, i * 0.14))
+    tick: () => beep(700, 0.05, 'sine', 0.9),
+    count: () => beep(880, 0.09, 'triangle', 0.95),
+    go: () => { beep(660, 0.09, 'triangle', 0.9); beep(990, 0.13, 'triangle', 0.85, 0.08); },
+    setDone: () => { beep(784, 0.1, 'sine', 0.9); beep(1046, 0.1, 'sine', 0.9, 0.1); beep(1318, 0.16, 'sine', 0.85, 0.2); },
+    finish: () => [523, 659, 784, 1046].forEach((f, i) => beep(f, 0.22, 'triangle', 0.8, i * 0.14))
   };
 
   /* ---------------- speech ---------------- */
@@ -894,8 +925,9 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     if (store.prefs.muted || !synth || !text) return;
     try {
       synth.cancel();
+      useAmbientSession();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ko-KR'; u.rate = rate || 1.03; u.pitch = 1.06;
+      u.lang = 'ko-KR'; u.rate = rate || 1.03; u.pitch = 1.06; u.volume = 1.0;
       if (koVoice) u.voice = koVoice;
       synth.speak(u);
     } catch (e) { }
@@ -1191,8 +1223,8 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     const it = previewItem();
     const f = FIG3D.mount(figHomeEl);
     f.set(it.id);
-    const cycle = it.type === 'reps' ? Math.max(2.4, (it.tempo || 3) * 0.92) : 4.6;
-    home.ph += dt / (cycle * (P.open ? 1 : 1.15));
+    const cycle = 10 * (it.cut || 0.27);
+    home.ph += dt / cycle;
     if (home.ph >= 1) home.ph -= 1;
     f.morph(home.ph);
     const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 380);
@@ -1215,9 +1247,10 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     prepare(true);
     if (ac) ac.resume();
     audio();
+    acquireWake();
   }
   function closePlayer() {
-    P.open = false; P.phase = 'idle'; hush();
+    P.open = false; P.phase = 'idle'; hush(); releaseWake();
     pEl.classList.remove('on');
     $('#restPanel').classList.remove('on');
     $('#finishPanel').classList.remove('on');
@@ -1373,7 +1406,7 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
   function addRest() { if (P.phase === 'rest') { P.restLeft += 15; $('#restTime').textContent = Math.ceil(P.restLeft); } }
 
   function finish() {
-    P.phase = 'done'; P.finished = true;
+    P.phase = 'done'; P.finished = true; releaseWake();
     $('#restPanel').classList.remove('on');
     $('#pCount').classList.add('hide');
     const r = todayRec();
@@ -1448,7 +1481,7 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
           }
         } else {
           P.holdLeft -= dt;
-          ph = (P.t * (it.type === 'long' ? 0.28 : 0.24)) % 1;
+          ph = (P.t / (10 * (it.cut || 0.27))) % 1;
           updateCount();
           const s = Math.ceil(P.holdLeft);
           if (s <= 3 && s > 0 && s !== P._lastBeep) { P._lastBeep = s; SND.count(); say(String(s), 1.15); }
@@ -1483,7 +1516,7 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     b.classList.toggle('paused', P.paused);
     b.textContent = P.paused ? '▶' : '❚❚';
     if (P.paused) { hush(); $('#pCue').textContent = '일시정지'; }
-    else { $('#pCue').textContent = cues(curItem())[P.cueIdx] || '자세에 집중하세요'; audio(); }
+    else { acquireWake(); $('#pCue').textContent = cues(curItem())[P.cueIdx] || '자세에 집중하세요'; audio(); }
   }
   function gotoItem(dir) {
     if (!P.open) return;
@@ -1491,6 +1524,10 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     if (ni === P.idx && dir > 0) { finish(); return; }
     P.idx = ni; P.set = 0; P.doneSets = P.doneSets; prepare(false);
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && P.open && P.phase !== 'done') acquireWake();
+  });
 
   /* ---------------- loop ---------------- */
   let last = performance.now();
