@@ -427,6 +427,26 @@ h1,h2,h3,p{margin:0}
   .p-count b{font-size:64px}
 }
 
+/* phones: 요일 7칸이 스크롤·잘림 없이 한 줄에 모두 들어가게 */
+@media (max-width:640px){
+  .weekbar{
+    gap:4px; padding:0 12px 4px; flex-wrap:nowrap; overflow:visible; justify-content:space-between;
+  }
+  .weekbar .wk-label{font-size:10px; letter-spacing:.05em; margin-right:2px; flex:0 0 auto}
+  .wk{width:auto; flex:1 1 0; min-width:0}
+  .chips{
+    display:grid; grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:5px; padding:6px 12px 10px; overflow:visible;
+  }
+  .chip{padding:9px 0; font-size:12.5px; gap:5px; justify-content:center; min-width:0; border-radius:11px}
+  .chip.tip{display:none}
+}
+@media (max-width:360px){
+  .weekbar .wk-label{font-size:9px; letter-spacing:0}
+  .wk i{width:28px; height:28px}
+  .chip{font-size:12px}
+}
+
 /* set complete burst */
 .setcheck{
   position:absolute; left:50%; top:44%; transform:translate(-50%,-50%);
@@ -912,7 +932,13 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     finish: () => [523, 659, 784, 1046].forEach((f, i) => beep(f, 0.22, 'triangle', 0.8, i * 0.14))
   };
 
-  /* ---------------- speech ---------------- */
+  /* ---------------- speech --------------
+     iOS는 말하기(speechSynthesis)를 시작할 때 오디오 세션을 크게 건드린다.
+     - 다른 앱 음악과 섞이도록 항상 ambient(섞임) 세션을 잡고,
+     - 발화가 끝나면 세션을 다시 잡아 끊겼던 배경 음악이 돌아오게 하며,
+     - 문장마다 cancel()을 남발하지 않는다(iOS는 취소 직후 speak를 삼키는 경우가 있다).
+     3·2·1 카운트다운은 최우선: 진행 중인 안내 멘트를 시작 시점에 한 번만 끊고
+     숫자 3·2·1은 서로 끊지 않고 이어서 읽는다. */
   const synth = window.speechSynthesis;
   let koVoice = null;
   function pickVoice() {
@@ -921,18 +947,87 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     koVoice = vs.find(v => /^ko([-_]|$)/i.test(v.lang) && v.localService) || vs.find(v => /^ko([-_]|$)/i.test(v.lang)) || null;
   }
   if (synth) { pickVoice(); if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = pickVoice; }
-  function say(text, rate) {
+
+  const SP = { count: false, countAt: 0, timer: 0, mixTimer: 0, log: [] };
+
+  /* ambient = 다른 앱이 재생 중인 음악과 섞이는 세션(음악을 멈추지 않음) */
+  function mixSession(force) {
+    try {
+      if (!('audioSession' in navigator)) return;
+      const s = navigator.audioSession;
+      if (force && s.type === 'ambient') s.type = 'auto';   // 같은 값은 무시되므로 한 번 흔들어 다시 적용
+      if (s.type !== 'ambient') s.type = 'ambient';
+    } catch (e) { }
+  }
+  mixSession();
+  /* 발화가 끝난 뒤 세션을 섞임으로 되돌려, 멈췄던 배경 음악이 다시 나오게 한다 */
+  function restoreMix() {
+    const busy = !!(synth && (synth.speaking || synth.pending));
+    mixSession(!busy);          // 발화가 남아 있으면 값만 맞추고, 끝났으면 한 번 흔들어 다시 적용
+    clearTimeout(SP.mixTimer);
+    SP.mixTimer = setTimeout(() => mixSession(true), 420);
+  }
+
+  function speakNow(text, rate, kind) {
     if (store.prefs.muted || !synth || !text) return;
     try {
-      synth.cancel();
-      useAmbientSession();
+      mixSession();
+      if (ac && ac.state === 'suspended') ac.resume();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'ko-KR'; u.rate = rate || 1.03; u.pitch = 1.06; u.volume = 1.0;
       if (koVoice) u.voice = koVoice;
+      u.onstart = () => { mixSession(); };
+      u.onend = u.onerror = () => { restoreMix(); };
+      SP.log.push({ t: Math.round(performance.now()), text: text, kind: kind || 'say' });
+      if (SP.log.length > 80) SP.log.shift();
       synth.speak(u);
     } catch (e) { }
   }
-  function hush() { try { if (synth) synth.cancel(); } catch (e) { } }
+  function stopSpeech() {
+    clearTimeout(SP.timer);
+    try { if (synth) synth.cancel(); } catch (e) { }
+  }
+
+  /* 일반 안내 멘트: 읽는 중이면 한 번 끊고(취소 직후 무시 방지로 90ms 뒤) 새 문장을 읽는다 */
+  function say(text, rate, force) {
+    if (store.prefs.muted || !synth || !text) return;
+    if (SP.count && !force) return;                       // 카운트다운 중에는 안내 멘트 금지
+    const justCounted = performance.now() - SP.countAt < 1500;
+    const busy = !!(synth.speaking || synth.pending);
+    if (busy && !justCounted) {
+      stopSpeech();
+      SP.timer = setTimeout(() => speakNow(text, rate, 'say'), 90);
+    } else {
+      speakNow(text, rate, 'say');                        // 카운트다운 직후: 앞 숫자를 자르지 않고 뒤에 붙임
+    }
+  }
+
+  /* 3·2·1: 시작할 때 한 번만 기존 멘트를 끊고, 숫자는 서로 끊지 않고 이어 읽는다 */
+  function countEnter() {
+    if (SP.count) return false;
+    SP.count = true; SP.countAt = performance.now();
+    if (synth && (synth.speaking || synth.pending)) { stopSpeech(); return true; }
+    return false;
+  }
+  function countSay(n) {
+    if (store.prefs.muted || !synth) return;
+    const interrupted = countEnter();
+    SP.countAt = performance.now();
+    const text = String(n);
+    if (interrupted) SP.timer = setTimeout(() => speakNow(text, 1.16, 'count'), 90);
+    else speakNow(text, 1.16, 'count');
+  }
+  function countExit() { SP.count = false; }
+  function inCountdown(it) {
+    if (!it) return false;
+    return it.type === 'reps' ? (it.reps - P.rep) <= 3 : P.holdLeft <= 3;
+  }
+  /* 이 동작(세트)에 남은 시간(초). 남은 시간이 짧으면 안내 멘트가 3·2·1에 잘리지 않도록 읽지 않는다 */
+  function remainingWork(it) {
+    if (!it) return 0;
+    return it.type === 'reps' ? (it.reps - P.rep) * (it.tempo || 2) : Math.max(0, P.holdLeft);
+  }
+  function hush() { SP.count = false; stopSpeech(); }
 
   /* ---------------- state ---------------- */
   const state = {
@@ -1300,21 +1395,24 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
 
   function prepare(first) {
     const it = curItem(); if (!it) return;
-    P.phase = 'prepare'; P.t = 0; P.rep = 0; P.repT = 0; P.paused = false;
+    countExit();
+    P.phase = 'prepare'; P.t = 0; P.rep = 0; P.repT = 0; P.paused = false; P._saidRep = 0; P._lastBeep = 0;
     P.holdLeft = it.type === 'reps' ? 0 : it.hold;
     renderPlayerChrome();
     $('#playBtn').classList.remove('paused');
     $('#playBtn').textContent = '❚❚';
     $('#restPanel').classList.remove('on');
     const nm = it.type === 'reps' ? `${it.reps}회` : it.type === 'long' ? '30분' : `${it.hold}초`;
-    if (first) say(`${it.name}. ${it.sets}세트, ${nm}. 자세 준비하세요.`);
+    if (first) say(`${it.name}. ${it.sets}세트 ${nm}.`);
     else say(`${it.set ? it.set : ''}${it.name} ${P.set + 1}세트. 준비!`);
   }
 
   function beginWork() {
     const it = curItem();
-    P.phase = 'work'; P.t = 0; P.repT = 0; P.rep = 0;
+    countExit();
+    P.phase = 'work'; P.t = 0; P.repT = 0; P.rep = 0; P.cueT = 0;
     P.holdLeft = it.type === 'reps' ? 0 : it.hold;
+    P._saidRep = 0; P._lastBeep = 0;
     P.doneSetsStarted = true;
     SND.go();
     if (it.type === 'reps') say(`${it.reps}회 시작!`, 1.08);
@@ -1339,6 +1437,7 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
 
   function endSet() {
     const it = curItem();
+    countExit();
     P.doneSets++; P.doneReps += it.type === 'reps' ? it.reps : 0;
     P.doneItems = P.doneItems || [];
     SND.setDone();
@@ -1406,7 +1505,7 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
   function addRest() { if (P.phase === 'rest') { P.restLeft += 15; $('#restTime').textContent = Math.ceil(P.restLeft); } }
 
   function finish() {
-    P.phase = 'done'; P.finished = true; releaseWake();
+    P.phase = 'done'; P.finished = true; releaseWake(); countExit();
     $('#restPanel').classList.remove('on');
     $('#pCount').classList.add('hide');
     const r = todayRec();
@@ -1461,7 +1560,8 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
       } else if (P.phase === 'work') {
         P.t += dt; P.workSec = (P.workSec || 0) + dt;
         P.cueT += dt;
-        if (P.cueT > 6.5) {
+        if (inCountdown(it)) { P.cueT = 0; }
+        else if (P.cueT > 6.5 && remainingWork(it) > 5.5) {
           const cl = cues(it);
           P.cueT = 0; P.cueIdx = (P.cueIdx + 1) % Math.max(1, cl.length);
           const c = cl[P.cueIdx]; if (c) { $('#pCue').textContent = c; say(c, 1.06); }
@@ -1477,14 +1577,15 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
           ph = clamp(P.repT / T, 0, 0.999);
           if (P.phase === 'work') {
             const left = it.reps - P.rep;
-            if (left <= 3 && left > 0 && Math.abs(P.repT - T * 0.5) < dt * 0.9) say(String(left), 1.15);
+            if (left > 3) P._saidRep = 0;
+            else if (left > 0 && P._saidRep !== left) { P._saidRep = left; countSay(left); }
           }
         } else {
           P.holdLeft -= dt;
           ph = (P.t / (10 * (it.cut || 0.27))) % 1;
           updateCount();
           const s = Math.ceil(P.holdLeft);
-          if (s <= 3 && s > 0 && s !== P._lastBeep) { P._lastBeep = s; SND.count(); say(String(s), 1.15); }
+          if (s <= 3 && s > 0 && s !== P._lastBeep) { P._lastBeep = s; SND.count(); countSay(s); }
           if (s > 3) P._lastBeep = 0;
           if (P.holdLeft <= 0) endSet();
         }
@@ -1616,7 +1717,11 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     setMuted(m) { store.prefs.muted = !!m; saveStore(); syncMute(); },
     phase() { return P.phase; },
     todayRec,
+    items: () => DAYS[state.day].items,
     hasKoVoice: () => !!koVoice,
+    speechLog: () => SP.log.slice(),
+    speechState: () => ({ count: SP.count, countAt: Math.round(SP.countAt), speaking: !!(synth && synth.speaking) }),
+    sessionType: () => { try { return ('audioSession' in navigator) ? navigator.audioSession.type : 'n/a'; } catch (e) { return 'error'; } },
     reset() { try { localStorage.removeItem(KEY); } catch (e) { } location.reload(); }
   };
 })();
