@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07080C">
-<title>PT STUDIO — 3D 해부학 모션 코치</title>
+<title>PT STUDIO</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF4D6D'/%3E%3Cpath d='M22 44V20h11a8 8 0 0 1 0 16h-6' stroke='white' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>/* =========================================================
    PT STUDIO — realtime 2D personal training
@@ -64,8 +64,7 @@ h1,h2,h3,p{margin:0}
   box-shadow:0 8px 22px rgba(255,77,109,.35), inset 0 1px 0 rgba(255,255,255,.35);
   font-weight:900; font-size:13px; letter-spacing:-.04em; color:#fff;
 }
-.brand b{display:block; font-size:15.5px; letter-spacing:.14em; font-weight:800}
-.brand span{display:block; font-size:11.5px; color:var(--dim); letter-spacing:.01em; margin-top:2px}
+.brand b{display:block; font-size:15.5px; letter-spacing:.14em; font-weight:800; line-height:1.15}
 .tstats{display:flex; align-items:center; gap:8px}
 .streak{
   display:flex; align-items:center; gap:6px; padding:8px 12px; border-radius:999px;
@@ -170,12 +169,7 @@ h1,h2,h3,p{margin:0}
   position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
   opacity:0; will-change:opacity; transform:translateZ(0);
 }
-.figplate .figtag{
-  position:absolute; left:14px; bottom:11px; z-index:2; pointer-events:none;
-  font-size:8.5px; font-weight:850; letter-spacing:.2em; color:#B7BECB;
-}
 .figplate.pf{inset:0; border-radius:26px}
-.figplate.pf .figtag{display:none}
 .stage .ex-tag{
   position:absolute; left:24px; top:18px; display:flex; flex-direction:column; gap:2px; pointer-events:none; z-index:3;
 }
@@ -183,16 +177,19 @@ h1,h2,h3,p{margin:0}
 .stage .ex-tag span{font-size:11px; color:#6F788A; font-weight:600}
 
 .musmap{
-  position:absolute; right:14px; top:14px; width:88px; padding:6px 6px 4px; border-radius:14px;
-  background:#F7F8FB; border:1px solid #E1E5EE;
-  box-shadow:0 12px 28px rgba(16,20,32,.16); z-index:3;
+  position:absolute; right:14px; top:14px; width:116px; padding:8px 8px 7px; border-radius:16px;
+  background:linear-gradient(180deg,#FFFFFF,#F7F9FC); border:1px solid #E4E8F0;
+  box-shadow:0 14px 30px rgba(16,20,32,.18), inset 0 1px 0 #fff; z-index:3;
 }
-.musmap .mm-title{font-size:8px; letter-spacing:.14em; color:#848EA1; text-align:center; margin-bottom:3px}
-.musmap svg{width:100%; height:auto; display:block; min-height:0; max-height:120px}
-.mm-body{fill:#E1E5EE; stroke:#C9D0DD; stroke-width:.6}
-.mm-region{fill:#AFB8C9; opacity:.85; transition:fill .2s, opacity .2s}
-.mm-region.hot{fill:#FF3D60; opacity:1; filter:drop-shadow(0 0 4px rgba(255,61,96,.55))}
-.mm-region.warm{fill:#FF8A5C; opacity:.9}
+.musmap .mm-title{font-size:8px; letter-spacing:.16em; color:#8A93A6; text-align:center; margin-bottom:4px; font-weight:800}
+.mm-stack{position:relative; width:100%; aspect-ratio:560/594; border-radius:9px; overflow:hidden; background:#FEFEFE}
+.mm-stack img{position:absolute; left:0; top:0; width:100%; height:100%; display:block; object-fit:contain}
+.mm-layer{opacity:0; transition:opacity .28s ease; will-change:opacity}
+.mm-layer.on{opacity:1; animation:mmPulse 2.4s ease-in-out infinite}
+.mm-layer.warm{opacity:.62}
+.mm-layer.warm.on{animation:none}
+@keyframes mmPulse{0%,100%{opacity:1}50%{opacity:.74}}
+@media (prefers-reduced-motion:reduce){.mm-layer.on{animation:none}}
 
 .stage-foot{
   display:flex; align-items:center; justify-content:space-between; gap:10px;
@@ -310,7 +307,7 @@ h1,h2,h3,p{margin:0}
 .p-stage{position:relative; width:100%; max-width:480px; margin:0 auto;
   height:clamp(320px, 58dvh, 470px); min-height:0; align-self:center}
 
-.p-musmap{position:absolute; right:8px; top:8px; width:78px; z-index:3}
+.p-musmap{position:absolute; right:8px; top:8px; width:104px; z-index:3}
 .p-count{
   position:absolute; left:50%; bottom:6px; transform:translateX(-50%); text-align:center; pointer-events:none;
   display:flex; align-items:baseline; gap:7px; z-index:2;
@@ -396,8 +393,9 @@ h1,h2,h3,p{margin:0}
   .layout{grid-template-columns:1fr; padding-bottom:96px}
   .stage{min-height:300px; flex:1}
   .stage-head h1{font-size:22px}
-  .musmap{width:62px; top:10px; right:10px; padding:4px}
-  .musmap .mm-title{font-size:7.5px}
+  .musmap{width:88px; top:10px; right:10px; padding:5px}
+  .musmap .mm-title{font-size:7.5px; margin-bottom:3px}
+  .p-musmap{width:86px; top:6px; right:6px; padding:5px}
   .stage .ex-tag{left:18px; top:14px}
   .stage .ex-tag b{font-size:14px}
   .stage{min-height:320px}
@@ -407,7 +405,6 @@ h1,h2,h3,p{margin:0}
   .topbar{padding:12px 14px 6px}
   .logo{width:36px;height:36px;border-radius:11px;font-size:12px}
   .brand b{font-size:14px}
-  .brand span{font-size:10.5px}
   .chips{padding:6px 14px 10px; gap:6px}
   .chip{padding:8px 12px; font-size:12.5px}
   .stage{min-height:270px}
@@ -497,7 +494,7 @@ h1,h2,h3,p{margin:0}
   <header class="topbar">
     <div class="brand">
       <span class="logo">PT</span>
-      <div><b>PT STUDIO</b><span>3D 해부학 모션 코칭</span></div>
+      <b>PT STUDIO</b>
     </div>
     <div class="tstats">
       <div class="streak" title="연속 운동일"><i>🔥</i><b id="streakNum">0</b><span>일 연속</span></div>
@@ -523,7 +520,6 @@ h1,h2,h3,p{margin:0}
       <div class="stage" id="stage">
         <div class="figplate" id="figHome">
           <div class="f3"><img alt=""><img alt=""></div>
-          <div class="figtag">3D ANATOMY</div>
         </div>
         <div class="ex-tag"><b id="previewName">글루트 킥백</b><span id="previewMeta">3세트 × 15회 · 둔근</span></div>
         <div class="musmap" id="musmap"><div class="mm-title">TARGET</div></div>
@@ -1043,46 +1039,34 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     doneSets: 0, doneReps: 0, cueIdx: 0, cueT: 0, acc: 0
   };
 
-  /* ---------------- muscle mini map ---------------- */
+  /* ---------------- muscle mini map (3D anatomy plates) ----------------
+     앞/뒤 3D 해부학 그림 위에 근육별 하이라이트 컷을 겹쳐 올린다.
+     주동근은 또렷하게(맥동), 보조근은 옅게. */
+  const MM_MUSCLES = ['delt', 'pec', 'abs', 'oblique', 'trap', 'lat', 'erector', 'glute', 'ham', 'quad', 'adductor', 'calf', 'tri'];
   function buildMuscleMap(host) {
-    const svg = svgEl('svg', { viewBox: '0 0 104 132' }, host);
-    const front = svgEl('g', {}, svg);
-    const back = svgEl('g', { transform: 'translate(52 0)' }, svg);
-    function body(g, cx) {
-      svgEl('circle', { cx: cx, cy: 11.5, r: 7, class: 'mm-body' }, g);
-      svgEl('path', { d: `M ${cx - 10} 21 L ${cx + 10} 21 L ${cx + 12} 40 L ${cx + 8} 56 L ${cx - 8} 56 L ${cx - 12} 40 Z`, class: 'mm-body' }, g);
-      svgEl('path', { d: `M ${cx - 12} 22 L ${cx - 16} 52`, class: 'mm-body', stroke: '#232937', 'stroke-width': 5.4, 'stroke-linecap': 'round', fill: 'none' }, g);
-      svgEl('path', { d: `M ${cx + 12} 22 L ${cx + 16} 52`, class: 'mm-body', stroke: '#232937', 'stroke-width': 5.4, 'stroke-linecap': 'round', fill: 'none' }, g);
-      svgEl('path', { d: `M ${cx - 4.5} 56 L ${cx - 5} 96`, class: 'mm-body', stroke: '#232937', 'stroke-width': 7, 'stroke-linecap': 'round', fill: 'none' }, g);
-      svgEl('path', { d: `M ${cx + 4.5} 56 L ${cx + 5} 96`, class: 'mm-body', stroke: '#232937', 'stroke-width': 7, 'stroke-linecap': 'round', fill: 'none' }, g);
-    }
-    body(front, 26); body(back, 26);
-    const regs = [];
-    function reg(g, cx, cy, rx, ry, m) {
-      const e = svgEl('ellipse', { cx: cx, cy: cy, rx: rx, ry: ry, class: 'mm-region', 'data-m': m }, g);
-      regs.push(e);
-    }
-    // front
-    reg(front, 15, 25, 3.4, 3.2, 'delt'); reg(front, 37, 25, 3.4, 3.2, 'delt');
-    reg(front, 21, 31.5, 4.6, 3.2, 'pec'); reg(front, 31, 31.5, 4.6, 3.2, 'pec');
-    reg(front, 26, 42, 4.6, 7, 'abs');
-    reg(front, 19.5, 43, 2.2, 4.6, 'oblique'); reg(front, 32.5, 43, 2.2, 4.6, 'oblique');
-    reg(front, 16.5, 33, 2.1, 4, 'bicep'); reg(front, 35.5, 33, 2.1, 4, 'bicep');
-    reg(front, 22.5, 70, 3.6, 8.5, 'quad'); reg(front, 29.5, 70, 3.6, 8.5, 'quad');
-    reg(front, 22, 88, 2.8, 4.6, 'calf'); reg(front, 30, 88, 2.8, 4.6, 'calf');
-    // back
-    reg(back, 26, 25, 7.6, 2.8, 'trap');
-    reg(back, 20, 36, 3.8, 5.4, 'lat'); reg(back, 32, 36, 3.8, 5.4, 'lat');
-    reg(back, 26, 43, 2.2, 7, 'erector');
-    reg(back, 22, 54, 4, 3.6, 'glute'); reg(back, 30, 54, 4, 3.6, 'glute');
-    reg(back, 21, 70, 3.4, 7.5, 'ham'); reg(back, 31, 70, 3.4, 7.5, 'ham');
-    reg(back, 14.5, 33, 2.4, 4.4, 'tri'); reg(back, 37.5, 33, 2.4, 4.4, 'tri');
-    reg(back, 21.5, 88, 2.8, 4.6, 'calf'); reg(back, 30.5, 88, 2.8, 4.6, 'calf');
+    const stack = document.createElement('div');
+    stack.className = 'mm-stack';
+    host.appendChild(stack);
+    const base = document.createElement('img');
+    base.className = 'mm-base'; base.alt = ''; base.decoding = 'async';
+    base.src = 'img/tgt/base.webp';
+    stack.appendChild(base);
+    const layers = {};
+    MM_MUSCLES.forEach(m => {
+      const im = document.createElement('img');
+      im.className = 'mm-layer'; im.alt = ''; im.decoding = 'async';
+      im.dataset.m = m;
+      im.src = 'img/tgt/' + m + '.webp';
+      stack.appendChild(im);
+      layers[m] = im;
+    });
     return {
       update(map) {
-        for (const e of regs) {
-          const v = map[e.getAttribute('data-m')] || 0;
-          e.setAttribute('class', 'mm-region' + (v > 0.72 ? ' hot' : v > 0.2 ? ' warm' : ''));
+        for (const m in layers) {
+          const v = map[m] || 0;
+          const el = layers[m];
+          el.classList.toggle('on', v > 0.72);
+          el.classList.toggle('warm', v > 0.2 && v <= 0.72);
         }
       }
     };
