@@ -962,10 +962,11 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
   mixSession();
   /* 발화가 끝난 뒤 세션을 섞임으로 되돌려, 멈췄던 배경 음악이 다시 나오게 한다 */
   function restoreMix() {
-    const busy = !!(synth && (synth.speaking || synth.pending));
-    mixSession(!busy);          // 발화가 남아 있으면 값만 맞추고, 끝났으면 한 번 흔들어 다시 적용
+    mixSession(false);          // 지금 세션이 말하기용으로 바뀌었으면 곧바로 섞임으로 되돌린다
     clearTimeout(SP.mixTimer);
-    SP.mixTimer = setTimeout(() => mixSession(true), 420);
+    SP.mixTimer = setTimeout(() => {
+      if (!(synth && (synth.speaking || synth.pending))) mixSession(true);   // 말이 다 끝난 뒤 한 번 더 확실히 적용
+    }, 450);
   }
 
   function speakNow(text, rate, kind) {
