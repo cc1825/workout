@@ -31,3 +31,5 @@
 
 - `index.html` — 배포본 전체
 - `img/{동작}-{1..10}.webp` — 29동작 × 10컷
+- `apple-touch-icon.png`(180)·`icon-192.png`·`icon-512.png` — 홈 화면 추가용 아이콘 (앱 상단 PT 배지와 같은 디자인)
+- `manifest.json` — 홈 화면 앱 이름·아이콘·standalone 설정
