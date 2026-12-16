@@ -367,6 +367,9 @@ h1,h2,h3,p{margin:0}
 .rest .box .lbl{font-size:11px; letter-spacing:.18em; color:var(--lime); font-weight:800}
 .rest .box h3{font-size:20px; font-weight:850; margin:7px 0 3px; letter-spacing:-.02em}
 .rest .box p{font-size:12px; color:var(--dim)}
+.rest-thumb{width:128px; height:128px; margin:0 auto 8px; border-radius:18px; overflow:hidden; background:#fff; box-shadow:0 10px 24px rgba(0,0,0,.35); display:grid; place-items:center}
+.rest-thumb img{width:100%; height:100%; object-fit:contain; display:block}
+@media (max-width:380px){.rest-thumb{width:108px; height:108px; border-radius:15px}}
 .rest .box .time{font-size:54px; font-weight:900; letter-spacing:-.05em; margin:6px 0 12px}
 .restbar{height:4px; width:100%; border-radius:2px; background:rgba(255,255,255,.1); margin:0 0 14px; overflow:hidden}
 .restbar i{display:block; height:100%; width:100%; border-radius:2px; background:linear-gradient(90deg,var(--lime),#8FD827); transition:width .25s linear}
@@ -613,6 +616,7 @@ h1,h2,h3,p{margin:0}
             <h3>잠깐 숨 고르기</h3>
             <div class="time" id="restTime">30</div>
             <div class="restbar"><i id="restBar"></i></div>
+            <div class="rest-thumb" id="restThumb"><img id="restThumbImg" alt="다음 동작 미리보기" decoding="async"></div>
             <p id="restNext">다음 · 힙 쓰러스트 1세트</p>
             <div class="btns">
               <button id="restAdd">+15초</button>
@@ -1481,10 +1485,18 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     $('#pCount').classList.add('hide');
     $('#restTime').textContent = Math.ceil(sec);
     const nx = nextItem ? P.list[P.idx + 1] : it;
+    setRestThumb(nx);
     $('#restNext').textContent = nextItem ? `다음 · ${nx.name} 1세트` : `다음 · ${nx.name} ${P.set + 2}세트`;
     $('#pCue').textContent = nextItem ? `${nx.name} 준비!` : '호흡 고르고 다음 세트!';
     updateCount();
     say(`${Math.round(sec)}초 쉬어요. ${nextItem ? '다음은 ' + nx.name : '곧 다음 세트'}.`, 1.05);
+  }
+
+  function setRestThumb(nx) {
+    const u = FIGS[nx.id]; if (!u) return;
+    P.thumbId = nx.id; P.thumbIdx = 0; P.thumbT = 0;
+    const img = $('#restThumbImg'); if (img) img.src = u[0];
+    preloadItem(nx);
   }
 
   function advance() {
@@ -1590,6 +1602,17 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
         $('#restTime').textContent = Math.max(0, Math.ceil(P.restLeft));
         const rb = $('#restBar'); if (rb) rb.style.width = Math.max(0, Math.min(100, P.restLeft / (P.restTotal || 30) * 100)) + '%';
         updateCount();
+        if (P.thumbId) {
+          P.thumbT = (P.thumbT || 0) + dt;
+          if (P.thumbT >= 0.22) {
+            P.thumbT = 0;
+            const u = FIGS[P.thumbId];
+            if (u) {
+              P.thumbIdx = (P.thumbIdx + 1) % u.length;
+              const img = $('#restThumbImg'); if (img) img.src = u[P.thumbIdx];
+            }
+          }
+        }
         if (P.restLeft <= 0) advance();
         ph = (P.t += dt) * 0.1 % 1;
       }
