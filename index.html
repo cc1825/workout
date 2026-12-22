@@ -399,6 +399,45 @@ h1,h2,h3,p{margin:0}
 }
 .toast.on{opacity:1; transform:translateX(-50%)}
 
+/* ---------------- demo video plate ---------------- */
+.figplate .figvid{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#fff;
+  opacity:0; visibility:hidden; transition:opacity .22s ease; pointer-events:none;
+}
+.figplate.hasvid .figvid{opacity:1; visibility:visible}
+.figplate.hasvid .f3{visibility:hidden}
+.p-stage.hasvid{height:clamp(280px, 46dvh, min(470px, 106vw))}
+
+/* ---------------- mfr breathing / pressure timer ---------------- */
+.list-sec{display:flex; align-items:center; justify-content:space-between; padding:10px 11px 3px; margin-top:2px}
+.list-sec b{font-size:10.5px; font-weight:800; letter-spacing:.07em; color:var(--lime)}
+.list-sec span{font-size:10px; color:var(--dim2)}
+.mfr{
+  position:absolute; left:10px; right:122px; top:10px; z-index:4; display:none;
+  padding:11px 13px 12px; border-radius:18px;
+  background:linear-gradient(180deg, rgba(255,255,255,.97), rgba(244,247,252,.95));
+  border:1px solid #E2E7F0; box-shadow:0 16px 36px rgba(16,20,32,.18); color:#141821;
+}
+@media (max-width:860px){ .mfr{right:100px} }
+.mfr.on{display:block; animation:fadeUp .22s ease}
+.mfr-top{display:flex; align-items:center; gap:8px; margin-bottom:8px}
+.mfr-tag{font-size:10px; font-weight:800; letter-spacing:.06em; color:#3F6212; background:rgba(201,245,63,.55); border:1px solid rgba(140,200,40,.45); padding:3px 8px; border-radius:999px}
+.mfr-side{font-size:11.5px; font-weight:800; color:#C2374F}
+.mfr-side:empty{display:none}
+.mfr-clock{margin-left:auto; font-size:13px; font-weight:850; letter-spacing:-.01em; color:#141821; font-variant-numeric:tabular-nums}
+.mfr-breath{display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:12px; background:#EEF6FF; border:1px solid #D6E8FF; transition:background .35s, border-color .35s}
+.mfr-breath i{width:9px; height:9px; border-radius:50%; background:#3B9CFF; box-shadow:0 0 0 4px rgba(59,156,255,.16); flex:0 0 auto; transition:.3s}
+.mfr-breath b{font-size:13.5px; font-weight:800; letter-spacing:-.02em; flex:1}
+.mfr-breath em{font-style:normal; font-size:12px; font-weight:800; color:#6B7488; font-variant-numeric:tabular-nums}
+.mfr-breath.out{background:#FFF1F3; border-color:#FFD3DB}
+.mfr-breath.out i{background:#FF4D6D; box-shadow:0 0 0 5px rgba(255,77,109,.16)}
+.mfr-breath.roll{background:#F5FBE6; border-color:#DCEFB4}
+.mfr-breath.roll i{background:#8CCB26; box-shadow:0 0 0 5px rgba(140,203,38,.18)}
+.mfrbar{position:relative; height:6px; border-radius:3px; background:#E6EAF2; margin-top:10px; overflow:hidden}
+.mfrbar i{display:block; height:100%; width:0; border-radius:3px; background:linear-gradient(90deg,#C9F53F,#8FD827 55%, #FF8A5C); transition:width .12s linear}
+.mfrbar u{position:absolute; top:0; bottom:0; width:2px; left:50%; background:#fff; box-shadow:0 0 0 1px rgba(20,24,33,.14); display:none}
+.mfr.sides .mfrbar u{display:block}
+
 /* ---------------- responsive ---------------- */
 @media (max-width:860px){
   .layout{grid-template-columns:1fr; padding-bottom:96px}
@@ -535,6 +574,7 @@ h1,h2,h3,p{margin:0}
       <div class="stage" id="stage">
         <div class="figplate" id="figHome">
           <div class="f3"><img alt=""><img alt=""></div>
+          <video class="figvid" id="homeVid" muted playsinline loop preload="auto" tabindex="-1" aria-hidden="true"></video>
         </div>
         <div class="ex-tag"><b id="previewName">글루트 킥백</b><span id="previewMeta">3세트 × 15회 · 둔근</span></div>
         <div class="musmap" id="musmap"><div class="mm-title">TARGET</div></div>
@@ -607,9 +647,21 @@ h1,h2,h3,p{margin:0}
       <div class="p-stage" id="pStage">
         <div class="figplate pf" id="pFig">
           <div class="f3"><img alt=""><img alt=""></div>
+          <video class="figvid" id="pVid" muted playsinline loop preload="auto" tabindex="-1" aria-hidden="true"></video>
         </div>
         <div class="musmap p-musmap" id="pmusmap"><div class="mm-title">TARGET</div></div>
         <div class="p-count" id="pCount"><b id="pCountNum">15</b><span id="pCountUnit">회</span></div>
+        <div class="mfr" id="mfrPanel">
+          <div class="mfr-top">
+            <span class="mfr-tag">근막 이완</span>
+            <span class="mfr-side" id="mfrSide"></span>
+            <span class="mfr-clock" id="mfrClock">00:30</span>
+          </div>
+          <div class="mfr-breath" id="mfrBreath">
+            <i></i><b id="mfrBreathTxt">들이마시기 4초</b><em id="mfrBreathSec">4초</em>
+          </div>
+          <div class="mfrbar"><i id="mfrBar"></i><u></u></div>
+        </div>
         <div class="rest" id="restPanel">
           <div class="box">
             <div class="lbl">REST</div>
@@ -690,8 +742,12 @@ const FIGS = {
   bridge: ['img/bridge-1.webp', 'img/bridge-2.webp', 'img/bridge-3.webp', 'img/bridge-4.webp', 'img/bridge-5.webp', 'img/bridge-6.webp', 'img/bridge-7.webp', 'img/bridge-8.webp', 'img/bridge-9.webp', 'img/bridge-10.webp'],
   birdDog: ['img/birdDog-1.webp', 'img/birdDog-2.webp', 'img/birdDog-3.webp', 'img/birdDog-4.webp', 'img/birdDog-5.webp', 'img/birdDog-6.webp', 'img/birdDog-7.webp', 'img/birdDog-8.webp', 'img/birdDog-9.webp', 'img/birdDog-10.webp'],
   stretch: ['img/stretch-1.webp', 'img/stretch-2.webp', 'img/stretch-3.webp', 'img/stretch-4.webp', 'img/stretch-5.webp', 'img/stretch-6.webp', 'img/stretch-7.webp', 'img/stretch-8.webp', 'img/stretch-9.webp', 'img/stretch-10.webp'],
+  mfrGlute: ['img/mfrGlute.webp'],
+  mfrHam: ['img/mfrHam.webp'],
+  mfrPiriformis: ['img/mfrPiriformis.webp'],
+  mfrCalf: ['img/mfrCalf.webp'],
 };
-const CUES = {"gluteKickback": ["무릎이 발끝을 넘지 않게!", "올라갈 때 엉덩이 꽉!", "허리가 꺾이지 않게 일자로"], "hipThrust": ["올라갈 때 엉덩이 꽉 쥐어주세요", "무릎은 발끝 방향으로", "허리 대신 엉덩이로 들어올리기"], "rdl": ["가슴을 편 채 엉덩이를 뒤로", "햄스트링이 당기는 곳까지", "무릎은 살짝만 굽혀주세요"], "sideLunge": ["엉덩이를 뒤로 빼며 앉기", "무릎이 안쪽으로 무너지지 않게", "반대쪽 다리는 쭉 펴주세요"], "bandSquat": ["밴드를 옆으로 밀며 앉기", "무릎은 발끝 방향", "일어날 때 엉덩이 꽉"], "bandWalk": ["한 걸음씩 옆으로", "밴드 장력을 유지하세요", "상체는 흔들리지 않게"], "plank": ["머리부터 발끝까지 일직선", "배에 힘, 허리는 꺾지 않기", "호흡 멈추지 마세요"], "crunch": ["배꼽을 끌어내리며 올라오기", "목은 힘 빼세요", "천천히 내려가기"], "superman": ["팔과 다리를 동시에 들어올리기", "시선은 정면 아래로", "허리보다 엉덩이·등에 힘"], "pushup": ["몸통 일직선 유지", "팔꿈치는 사선 뒤로", "가슴이 바닥에 닿을 만큼"], "shoulderPress": ["귀 옆으로 밀어 올리기", "갈비뼈 들지 않게", "천천히 내리기"], "legRaise": ["허리가 들리지 않게", "하복부로 다리 끌어올리기", "내릴 때 천천히"], "reverseCrunch": ["골반을 말아 올리기", "무릎을 가슴 쪽으로", "내려갈 때 허리 붙이기"], "plankKnee": ["무릎을 팔꿈치로", "엉덩이는 높이 유지", "복부에 힘 유지"], "tricepKick": ["팔꿈치를 옆구리에 고정", "팔 뒤쪽으로 쭉 펴기", "상체는 45도 숙여 유지"], "lateralRaise": ["팔꿈치 살짝 굽힌 채", "어깨 높이까지만", "반동 없이 천천히"], "jumpRope": ["발목으로 가볍게", "팔꿈치는 몸 옆에", "호흡은 편하게"], "burpee": ["손을 바닥에 짚고", "한 번에 점프!", "착지할 때 무릎 부드럽게"], "mountainClimber": ["무릎을 가슴으로 빠르게", "골반 높이 유지", "손목에 체중 싣기"], "jumpSquat": ["앉았다가 폭발적으로 점프", "착지 충격 흡수", "무릎이 안쪽으로 모이지 않게"], "squat": ["엉덩이를 뒤로 먼저", "무릎이 발끝을 넘지 않게", "가슴은 계속 들어 올리기"], "stepUp": ["발 전체로 박스에 올리기", "앞발 뒤꿈치로 밀어 올리기", "무릎이 안으로 무너지지 않게"], "splitSquat": ["앞무릎이 발끝 방향", "몸통은 세워서", "내려갈 때 천천히"], "wallSit": ["등을 벽에 붙이기", "허벅지가 바닥과 평행", "무릎은 90도 유지"], "catCow": ["숨 들이쉬며 등 펴기", "내쉬며 등을 둥글게", "목은 길게 유지"], "downDog": ["엉덩이를 하늘로 높이", "어깨를 귀에서 멀리", "발뒤꿈치를 바닥으로"], "bridge": ["갈비뼈 내리고 엉덩이 들기", "무릎은 골반 너비", "어깨는 바닥에 붙이기"], "birdDog": ["반대 팔·다리 일직선", "골반 흔들리지 않게", "배에 힘 유지"], "stretch": ["숨을 내쉬며 깊게", "반동 없이 늘려주기", "통증 직전까지만"]};
+const CUES = {"gluteKickback": ["무릎이 발끝을 넘지 않게!", "올라갈 때 엉덩이 꽉!", "허리가 꺾이지 않게 일자로"], "hipThrust": ["올라갈 때 엉덩이 꽉 쥐어주세요", "무릎은 발끝 방향으로", "허리 대신 엉덩이로 들어올리기"], "rdl": ["가슴을 편 채 엉덩이를 뒤로", "햄스트링이 당기는 곳까지", "무릎은 살짝만 굽혀주세요"], "sideLunge": ["엉덩이를 뒤로 빼며 앉기", "무릎이 안쪽으로 무너지지 않게", "반대쪽 다리는 쭉 펴주세요"], "bandSquat": ["밴드를 옆으로 밀며 앉기", "무릎은 발끝 방향", "일어날 때 엉덩이 꽉"], "bandWalk": ["한 걸음씩 옆으로", "밴드 장력을 유지하세요", "상체는 흔들리지 않게"], "plank": ["머리부터 발끝까지 일직선", "배에 힘, 허리는 꺾지 않기", "호흡 멈추지 마세요"], "crunch": ["배꼽을 끌어내리며 올라오기", "목은 힘 빼세요", "천천히 내려가기"], "superman": ["팔과 다리를 동시에 들어올리기", "시선은 정면 아래로", "허리보다 엉덩이·등에 힘"], "pushup": ["몸통 일직선 유지", "팔꿈치는 사선 뒤로", "가슴이 바닥에 닿을 만큼"], "shoulderPress": ["귀 옆으로 밀어 올리기", "갈비뼈 들지 않게", "천천히 내리기"], "legRaise": ["허리가 들리지 않게", "하복부로 다리 끌어올리기", "내릴 때 천천히"], "reverseCrunch": ["골반을 말아 올리기", "무릎을 가슴 쪽으로", "내려갈 때 허리 붙이기"], "plankKnee": ["무릎을 팔꿈치로", "엉덩이는 높이 유지", "복부에 힘 유지"], "tricepKick": ["팔꿈치를 옆구리에 고정", "팔 뒤쪽으로 쭉 펴기", "상체는 45도 숙여 유지"], "lateralRaise": ["팔꿈치 살짝 굽힌 채", "어깨 높이까지만", "반동 없이 천천히"], "jumpRope": ["발목으로 가볍게", "팔꿈치는 몸 옆에", "호흡은 편하게"], "burpee": ["손을 바닥에 짚고", "한 번에 점프!", "착지할 때 무릎 부드럽게"], "mountainClimber": ["무릎을 가슴으로 빠르게", "골반 높이 유지", "손목에 체중 싣기"], "jumpSquat": ["앉았다가 폭발적으로 점프", "착지 충격 흡수", "무릎이 안쪽으로 모이지 않게"], "squat": ["엉덩이를 뒤로 먼저", "무릎이 발끝을 넘지 않게", "가슴은 계속 들어 올리기"], "stepUp": ["발 전체로 박스에 올리기", "앞발 뒤꿈치로 밀어 올리기", "무릎이 안으로 무너지지 않게"], "splitSquat": ["앞무릎이 발끝 방향", "몸통은 세워서", "내려갈 때 천천히"], "wallSit": ["등을 벽에 붙이기", "허벅지가 바닥과 평행", "무릎은 90도 유지"], "catCow": ["숨 들이쉬며 등 펴기", "내쉬며 등을 둥글게", "목은 길게 유지"], "downDog": ["엉덩이를 하늘로 높이", "어깨를 귀에서 멀리", "발뒤꿈치를 바닥으로"], "bridge": ["갈비뼈 내리고 엉덩이 들기", "무릎은 골반 너비", "어깨는 바닥에 붙이기"], "birdDog": ["반대 팔·다리 일직선", "골반 흔들리지 않게", "배에 힘 유지"], "stretch": ["숨을 내쉬며 깊게", "반동 없이 늘려주기", "통증 직전까지만"], "mfrGlute": ["엉덩이 아래에서 천천히 굴리세요", "통증이 아니라 시원함까지", "호흡을 멈추지 마세요"], "mfrHam": ["허벅지 뒤쪽을 천천히 굴리세요", "무릎 위부터 엉덩이 아래까지", "호흡을 길게 내쉬세요"], "mfrPiriformis": ["한쪽 엉덩이 깊은 곳에 차분히", "통증이 아니라 묵직한 압박감까지", "숨을 내쉴 때 힘을 더 빼세요"], "mfrCalf": ["종아리 중앙에서 천천히 굴리세요", "아픈 곳에 머물며 호흡", "발목 앞뒤로 부드럽게"]};
 
 (function () {
   'use strict';
@@ -758,19 +814,32 @@ const TIPS = [
   { id: 'upper', label: '상체 개선', body: '어깨가 좁거나 팔뚝이 신경 쓰인다면 소중량 반복으로 쌓아가세요.', sets: '덤벨 숄더프레스 · 트라이셉 킥백 · 레터럴 레이즈' }
 ];
 
+const MFR_BREATH = {
+  roll: [{ t: '들이마시기 4초', s: 4 }, { t: '내쉬며 압박 4초', s: 4 }, { t: '천천히 굴리기', s: 4 }],
+  press: [{ t: '들이마시기 4초', s: 4 }, { t: '내쉬며 압박 4초', s: 4 }, { t: '압박 유지 4초', s: 4 }]
+};
+
 const DAYS = {
   mon: {
     key: 'mon', label: '월', long: '월요일', en: 'MONDAY', focus: '힙 & 하체', level: '중급',
     tipIds: ['band'],
+    pre: [
+      { id: 'mfrGlute', name: '폼롤러 둔근 이완', type: 'mfr', sets: 1, hold: 30, rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrGlute.mp4', poster: 'video/mfrGlute-poster.jpg', muscles: ['glute'], note: '엉덩이 아래에서 천천히' },
+      { id: 'mfrHam', name: '폼롤러 허벅지 뒤 이완', type: 'mfr', sets: 1, hold: 30, rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrHam.mp4', poster: 'video/mfrHam-poster.jpg', muscles: ['ham'], note: '허벅지 뒤쪽을 천천히' }
+    ],
     items: [
-      { id: 'gluteKickback', name: '글루트 킥백', type: 'reps', sets: 3, reps: 15, tempo: 2.8, cut: 0.28, rest: 30, muscles: ['glute', 'ham', 'erector'], note: '네 발 자세에서 다리 뒤로' },
-      { id: 'hipThrust', name: '힙 쓰러스트', type: 'reps', sets: 3, reps: 15, tempo: 2.8, cut: 0.28, rest: 30, muscles: ['glute', 'ham', 'abs'], note: '벤치에 어깨를 대고' },
-      { id: 'rdl', name: '루마니안 데드리프트', type: 'reps', sets: 3, reps: 12, tempo: 2.8, cut: 0.28, rest: 35, muscles: ['ham', 'glute', 'erector'], note: '덤벨 · 엉덩이 뒤로' },
-      { id: 'sideLunge', name: '사이드 런지', type: 'reps', sets: 3, reps: 12, tempo: 2.8, cut: 0.28, rest: 30, muscles: ['glute', 'quad', 'adductor'], note: '좌우 번갈아' }
+      { id: 'gluteKickback', name: '글루트 킥백', type: 'reps', sets: 3, reps: 15, tempo: 2.8, cut: 0.28, rest: 30, video: 'video/gluteKickback.mp4', poster: 'video/gluteKickback-poster.jpg', muscles: ['glute', 'ham', 'erector'], note: '네 발 자세에서 다리 뒤로' },
+      { id: 'hipThrust', name: '힙 쓰러스트', type: 'reps', sets: 3, reps: 15, tempo: 2.8, cut: 0.28, rest: 30, video: 'video/hipThrust.mp4', poster: 'video/hipThrust-poster.jpg', muscles: ['glute', 'ham', 'abs'], note: '벤치에 어깨를 대고' },
+      { id: 'rdl', name: '루마니안 데드리프트', type: 'reps', sets: 3, reps: 12, tempo: 2.8, cut: 0.28, rest: 35, video: 'video/rdl.mp4', poster: 'video/rdl-poster.jpg', muscles: ['ham', 'glute', 'erector'], note: '덤벨 · 엉덩이 뒤로' },
+      { id: 'sideLunge', name: '사이드 런지', type: 'reps', sets: 3, reps: 12, tempo: 2.8, cut: 0.28, rest: 30, video: 'video/sideLunge.mp4', poster: 'video/sideLunge-poster.jpg', muscles: ['glute', 'quad', 'adductor'], note: '좌우 번갈아' }
     ],
     bonus: [
-      { id: 'bandSquat', name: '밴드 스쿼트', type: 'reps', sets: 3, reps: 15, tempo: 2.6, cut: 0.26, rest: 25, muscles: ['glute', 'quad', 'adductor'], note: '밴드를 무릎 위에' },
-      { id: 'bandWalk', name: '밴드 사이드워킹', type: 'reps', sets: 3, reps: 20, tempo: 2.5, cut: 0.25, rest: 25, muscles: ['glute', 'adductor'], note: '20스텝 × 3' }
+      { id: 'bandSquat', name: '밴드 스쿼트', type: 'reps', sets: 3, reps: 15, tempo: 2.6, cut: 0.26, rest: 25, video: 'video/bandSquat.mp4', poster: 'video/bandSquat-poster.jpg', muscles: ['glute', 'quad', 'adductor'], note: '밴드를 무릎 위에' },
+      { id: 'bandWalk', name: '밴드 사이드워킹', type: 'reps', sets: 3, reps: 20, tempo: 2.5, cut: 0.25, rest: 25, video: 'video/bandWalk.mp4', poster: 'video/bandWalk-poster.jpg', muscles: ['glute', 'adductor'], note: '20스텝 × 3' }
+    ],
+    post: [
+      { id: 'mfrPiriformis', name: '마사지볼 이상근 이완', type: 'mfr', sets: 1, hold: 40, sideSec: 20, sides: ['왼쪽', '오른쪽'], rest: 0, cut: 0.3, breath: MFR_BREATH.press, video: 'video/mfrPiriformis.mp4', poster: 'video/mfrPiriformis-poster.jpg', muscles: ['glute'], note: '한쪽 엉덩이 옆 깊은 곳' },
+      { id: 'mfrCalf', name: '폼롤러 종아리 이완', type: 'mfr', sets: 1, hold: 30, rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrCalf.mp4', poster: 'video/mfrCalf-poster.jpg', muscles: ['calf'], note: '종아리를 천천히' }
     ]
   },
   tue: {
@@ -1098,15 +1167,90 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
   }
   function preloadItem(it) { if (it) FIG3D.preload(it.id); }
 
-  /* ---------------- item helpers ---------------- */
-  function allItems(dayKey) {
-    const d = DAYS[dayKey];
-    return d ? d.items : [];
+  /* ---------------- demo video (4s clip on the stage plate) ---------------- */
+  const homeVid = $('#homeVid'), pVid = $('#pVid');
+  function videoRateFor(it, dur) {
+    if (!it) return 1;
+    const d = (isFinite(dur) && dur > 0) ? dur : 4;
+    if (it.type === 'reps') return clamp(d / (it.tempo || 2.8), 0.5, 1.8);   // 한 바퀴 = 카운트 1회
+    if (it.type === 'mfr') return 0.7;                                       // 근막 이완은 천천히
+    return 0.8;                                                             // 시간제도 부드럽게
   }
+  function applyVideoRate(v) {
+    const it = v && v.__item; if (!it) return;
+    const r = videoRateFor(it, v.duration);
+    try { v.defaultPlaybackRate = r; v.playbackRate = r; } catch (e) { }
+  }
+  function setPlateVideo(box, v, it) {
+    const has = !!(it && it.video && v);
+    if (box) { box.classList.toggle('hasvid', has); if (box.parentElement) box.parentElement.classList.toggle('hasvid', has); }
+    if (!v) return false;
+    if (!has) {
+      if (v.__item) {
+        try { v.pause(); } catch (e) { }
+        v.__item = null; v.removeAttribute('src'); v.removeAttribute('poster');
+        try { v.load(); } catch (e) { }
+      }
+      return false;
+    }
+    if (v.__item !== it) {
+      v.__item = it;
+      v.poster = it.poster || '';
+      v.src = it.video;
+      applyVideoRate(v);
+      try { v.load(); } catch (e) { }
+    }
+    return true;
+  }
+  function playVid(v) {
+    if (!v || !v.__item) return;
+    v.muted = true;
+    applyVideoRate(v);
+    try { const pr = v.play(); if (pr && pr.catch) pr.catch(() => { }); } catch (e) { }
+  }
+  function pauseVid(v, reset) {
+    if (!v) return;
+    try { v.pause(); if (reset) v.currentTime = 0; } catch (e) { }
+  }
+  function primeVid(v) {
+    if (!v || !v.__item) return;
+    try {
+      v.muted = true;
+      const pr = v.play();
+      if (pr && pr.then) pr.then(() => {
+        if (!(P.open && P.phase === 'work' && !P.paused)) { try { v.pause(); v.currentTime = 0; } catch (e) { } }
+      }).catch(() => { });
+      else { try { v.pause(); v.currentTime = 0; } catch (e) { } }
+    } catch (e) { }
+  }
+  [homeVid, pVid].forEach(v => {
+    if (!v) return;
+    v.addEventListener('loadedmetadata', () => applyVideoRate(v));
+    v.addEventListener('loadeddata', () => applyVideoRate(v));
+  });
+  function syncHomeVideo(it) {
+    if (!homeVid) return;
+    if (!setPlateVideo(figHomeEl, homeVid, it)) return;
+    if (P.open) pauseVid(homeVid); else playVid(homeVid);
+  }
+  function syncPlayerVideo(it, reset) {
+    if (!pVid) return;
+    if (!setPlateVideo(figPlayEl, pVid, it)) return;
+    if (reset) { pauseVid(pVid); try { pVid.currentTime = 0; } catch (e) { } }
+  }
+
+  /* ---------------- item helpers ---------------- */
+  function routineOf(d) {
+    if (!d) return [];
+    if (!d.pre && !d.post) return d.items || [];
+    return [].concat(d.pre || [], d.items || [], d.bonus || [], d.post || []);
+  }
+  function routineItems(dayKey) { return routineOf(DAYS[dayKey]); }
+  function allItems(dayKey) { return routineItems(dayKey); }
   function findItem(dayKey, id) {
     const d = DAYS[dayKey];
     if (!d) return null;
-    return d.items.concat(d.bonus || []).find(i => i.id === id) || null;
+    return routineOf(d).find(i => i.id === id) || null;
   }
   function cues(it) {
     if (it.cue && it.cue.length) return it.cue;
@@ -1117,7 +1261,7 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     return it.sets * perSet + Math.max(0, it.sets - 1) * (it.rest || 30);
   }
   function daySeconds(d) {
-    return d.items.reduce((a, it) => a + itemSeconds(it) + 6, 0);
+    return routineOf(d).reduce((a, it) => a + itemSeconds(it) + 6, 0);
   }
   function fmtMin(sec) { return Math.max(1, Math.round(sec / 60)); }
   function hhmmss(sec) {
@@ -1181,21 +1325,48 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
   }
 
   /* ---------------- render : list ---------------- */
+  function mfrTimeLabel(it) {
+    return it.sides && it.sides.length ? it.sides.map(s => s + ' ' + it.sideSec + '초').join(' · ') : it.hold + '초';
+  }
+  function rowSub(it) {
+    if (it.type === 'mfr') return `${mfrTimeLabel(it)} · 호흡 이완 · ${M_LABEL[it.muscles[0]]}`;
+    const sets = it.type === 'reps' ? `${it.sets}세트 × ${it.reps}회` : (it.type === 'long' ? '30분 타이머' : `${it.sets}세트 × ${it.hold}초`);
+    return `${sets} · ${it.muscles.map(m => M_LABEL[m]).slice(0, 2).join(' · ')}`;
+  }
+  function listSections(d) {
+    if (!d.pre && !d.post) return [{ label: '', items: d.items || [] }];
+    return [
+      { label: '앞 · 근막 이완', items: d.pre || [] },
+      { label: '본 운동', items: d.items || [] },
+      { label: '보너스', items: d.bonus || [] },
+      { label: '뒤 · 근막 이완', items: d.post || [] }
+    ].filter(s => s.items.length);
+  }
   function renderList() {
     const d = DAYS[state.day];
     const host = $('#exList'); host.innerHTML = '';
-    d.items.forEach((it, i) => {
-      const done = isDone(it.id);
-      const b = document.createElement('button');
-      b.className = 'row' + (state.previewId === it.id ? ' on' : '') + (done ? ' done' : '');
-      const sets = it.type === 'reps' ? `${it.sets}세트 × ${it.reps}회` : (it.type === 'long' ? '30분 타이머' : `${it.sets}세트 × ${it.hold}초`);
-      b.innerHTML = `<span class="idx">${done ? '✓' : i + 1}</span>
-        <span class="nm"><b>${it.name}</b><span>${sets} · ${it.muscles.map(m => M_LABEL[m]).slice(0, 2).join(' · ')}</span></span>
-        <span class="chk">${done ? '✓' : ''}</span>`;
-      b.addEventListener('click', () => { state.previewId = it.id; renderList(); renderStage(); });
-      host.appendChild(b);
+    const routine = routineOf(d);
+    let n = 0;
+    listSections(d).forEach(sec => {
+      if (sec.label) {
+        const h = document.createElement('div');
+        h.className = 'list-sec';
+        h.innerHTML = `<b>${sec.label}</b><span>${sec.items.length}</span>`;
+        host.appendChild(h);
+      }
+      sec.items.forEach(it => {
+        n++;
+        const done = isDone(it.id);
+        const b = document.createElement('button');
+        b.className = 'row' + (state.previewId === it.id ? ' on' : '') + (done ? ' done' : '');
+        b.innerHTML = `<span class="idx">${done ? '✓' : n}</span>
+          <span class="nm"><b>${it.name}</b><span>${rowSub(it)}</span></span>
+          <span class="chk">${done ? '✓' : ''}</span>`;
+        b.addEventListener('click', () => { state.previewId = it.id; renderList(); renderStage(); });
+        host.appendChild(b);
+      });
     });
-    $('#listMeta').textContent = d.items.length + ' 동작';
+    $('#listMeta').textContent = routine.length + ' 동작';
     renderBonus();
   }
 
@@ -1211,7 +1382,7 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
       div.innerHTML = `<b>${t.label}</b> — ${t.body}<br><span style="color:#D8F98B">→ ${t.sets}</span>`;
       host.appendChild(div);
     });
-    if ((d.bonus || []).length) {
+    if ((d.bonus || []).length && !(d.pre || d.post)) {
       const head = document.createElement('div');
       head.className = 'list-head';
       head.style.padding = '8px 6px 4px';
@@ -1239,38 +1410,41 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
   function previewItem() {
     const d = DAYS[state.day];
     let it = state.previewId ? findItem(state.day, state.previewId) : null;
-    if (!it) it = d.items[0];
+    if (!it) it = routineOf(d)[0];
     return it;
   }
   function renderStage() {
     const d = DAYS[state.day];
     const it = previewItem();
+    const routine = routineOf(d);
     $('#stageKicker').textContent = d.en;
     $('#focusTitle').textContent = d.focus;
     $('#stageLevel').textContent = d.level;
     $('#previewName').textContent = it.name;
     const meta = it.type === 'reps' ? `${it.sets}세트 × ${it.reps}회 · ${M_LABEL[it.muscles[0]]}`
+      : it.type === 'mfr' ? `${mfrTimeLabel(it)} · 호흡 이완`
       : it.type === 'long' ? '30분 · 유산소' : `${it.sets}세트 × ${it.hold}초 · ${M_LABEL[it.muscles[0]]}`;
     $('#previewMeta').textContent = meta;
-    $('#stageSub').innerHTML = `<span>${d.items.length}개 동작</span><i class="dot"></i><span>약 ${fmtMin(daySeconds(d))}분</span><i class="dot"></i><span id="stageLevel">${d.level}</span>`;
+    $('#stageSub').innerHTML = `<span>${routine.length}개 동작</span><i class="dot"></i><span>약 ${fmtMin(daySeconds(d))}분</span><i class="dot"></i><span id="stageLevel">${d.level}</span>`;
     $('#stageTags').innerHTML = it.muscles.slice(0, 3).map((m, i) => `<span class="tag${i === 2 ? ' lime' : ''}">${M_LABEL[m]}</span>`).join('');
-    const totalSets = d.items.reduce((a, x) => a + x.sets, 0);
-    const totalReps = d.items.reduce((a, x) => a + (x.type === 'reps' ? x.sets * x.reps : 0), 0);
+    const totalSets = routine.reduce((a, x) => a + (x.sets || 1), 0);
+    const totalReps = routine.reduce((a, x) => a + (x.type === 'reps' ? x.sets * x.reps : 0), 0);
     $('#statSets').textContent = totalSets;
     $('#statReps').textContent = totalReps;
     $('#statMin').textContent = fmtMin(daySeconds(d));
-    $('#dockSub').textContent = `${d.items.length}동작 · ${totalSets}세트`;
+    $('#dockSub').textContent = `${routine.length}동작 · ${totalSets}세트`;
     FIG3D.mount(figHomeEl).set(it.id);
     preloadItem(it);
-    const d2 = DAYS[state.day];
-    d2.items.forEach(preloadItem);
+    routine.forEach(preloadItem);
+    syncHomeVideo(it);
     renderProgress();
   }
 
   function renderProgress() {
     const d = DAYS[state.day];
-    const done = d.items.filter(it => isDone(it.id)).length;
-    const p = d.items.length ? done / d.items.length : 0;
+    const routine = routineOf(d);
+    const done = routine.filter(it => isDone(it.id)).length;
+    const p = routine.length ? done / routine.length : 0;
     const ring = $('#ringFg');
     if (ring) ring.setAttribute('stroke-dashoffset', String(194.8 * (1 - p)));
     $('#ringPct').innerHTML = Math.round(p * 100) + '<small>%</small>';
@@ -1278,17 +1452,17 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     if (done === 0) {
       $('#pcTitle').textContent = '오늘의 진행률';
       $('#pcSub').textContent = '아직 시작 전이에요 · 첫 세트를 시작해보세요';
-    } else if (done >= d.items.length) {
+    } else if (done >= routine.length) {
       $('#pcTitle').textContent = '오늘 루틴 완료!';
       $('#pcSub').textContent = `${d.focus} · ${done}개 동작 모두 끝냈어요 🔥`;
     } else {
-      $('#pcTitle').textContent = `${done} / ${d.items.length} 동작 완료`;
-      $('#pcSub').textContent = `남은 동작 ${d.items.length - done}개 · 조금만 더!`;
+      $('#pcTitle').textContent = `${done} / ${routine.length} 동작 완료`;
+      $('#pcSub').textContent = `남은 동작 ${routine.length - done}개 · 조금만 더!`;
     }
   }
 
   function setDay(k) {
-    if (state.day === k) { if (!P.open) startPlayer(DAYS[k].items, 0); return; }
+    if (state.day === k) { if (!P.open) startPlayer(routineItems(k), 0); return; }
     state.day = k; state.previewId = null;
     renderChips(); renderList(); renderStage();
     renderWeek();
@@ -1340,12 +1514,16 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     renderPlayerChrome();
     $('#pCount').classList.remove('hide');
     prepare(true);
+    if (pVid && pVid.__item) primeVid(pVid);
+    if (homeVid) pauseVid(homeVid);
     if (ac) ac.resume();
     audio();
     acquireWake();
   }
   function closePlayer() {
     P.open = false; P.phase = 'idle'; hush(); releaseWake();
+    pauseVid(pVid);
+    syncMfrPanel();
     pEl.classList.remove('on');
     $('#restPanel').classList.remove('on');
     $('#finishPanel').classList.remove('on');
@@ -1361,7 +1539,7 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     $('#pCue').textContent = cues(it)[0] || '자세에 집중하세요';
     const nx = P.list[P.idx + 1];
     $('#pNext').textContent = nx ? nx.name : '마무리';
-    $('#pNextMeta').textContent = nx ? `${nx.sets}세트 × ${nx.type === 'reps' ? nx.reps + '회' : nx.hold + '초'}` : '오늘 루틴 완료';
+    $('#pNextMeta').textContent = nx ? (nx.type === 'mfr' ? (nx.sides && nx.sides.length ? nx.sides.map(s => s + ' ' + nx.sideSec + '초').join(' · ') : nx.hold + '초 이완') : `${nx.sets}세트 × ${nx.type === 'reps' ? nx.reps + '회' : nx.hold + '초'}`) : '오늘 루틴 완료';
     renderRail();
     const bars = [];
     for (let s = 0; s < it.sets; s++) bars.push(`<i class="${s < P.set ? 'on' : ''}"></i>`);
@@ -1393,15 +1571,71 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     });
   }
 
+  /* ---------------- mfr : breathing · pressure timer ---------------- */
+  const mfrPanelEl = $('#mfrPanel');
+  const MFR_FALLBACK_BREATH = [{ t: '들이마시기 4초', s: 4 }, { t: '내쉬며 압박 4초', s: 4 }, { t: '천천히 굴리기', s: 4 }];
+  function syncMfrPanel() {
+    const it = curItem();
+    const on = !!(P.open && it && it.type === 'mfr' && P.phase !== 'rest' && P.phase !== 'done');
+    if (mfrPanelEl) {
+      mfrPanelEl.classList.toggle('on', on);
+      mfrPanelEl.classList.toggle('sides', !!(it && it.sides && it.sides.length));
+    }
+    const pc = $('#pCount');
+    if (pc) {
+      if (on) pc.classList.add('hide');
+      else if (P.open && P.phase !== 'rest' && P.phase !== 'done') pc.classList.remove('hide');
+    }
+    if (!on) return;
+    const clock = $('#mfrClock'); if (clock) clock.textContent = hhmmss(it.hold);
+    const side = $('#mfrSide'); if (side) side.textContent = (it.sides && it.sides.length) ? it.sides[0] : '';
+    updateMfr(it, true);
+  }
+  function updateMfr(it, force) {
+    if (!mfrPanelEl || !mfrPanelEl.classList.contains('on')) return;
+    const total = it.hold || 30;
+    const left = Math.max(0, P.holdLeft || 0);
+    const elapsed = clamp(total - left, 0, total);
+    const clock = $('#mfrClock'); if (clock) clock.textContent = hhmmss(left);
+    const bar = $('#mfrBar'); if (bar) bar.style.width = (elapsed / total * 100) + '%';
+    if (it.sides && it.sides.length && it.sideSec) {
+      const si = Math.min(it.sides.length - 1, Math.floor(elapsed / it.sideSec));
+      if (P._sideIdx !== si) {
+        const prev = P._sideIdx; P._sideIdx = si;
+        const sl = $('#mfrSide'); if (sl) sl.textContent = it.sides[si];
+        if (prev !== undefined && si > prev && P.phase === 'work') { SND.count(); say(`이제 ${it.sides[si]}으로 바꿔 주세요`, 1.06, true); }
+      }
+    }
+    const br = (it.breath && it.breath.length) ? it.breath : MFR_FALLBACK_BREATH;
+    const cyc = br.reduce((a, b) => a + (b.s || 4), 0);
+    const tt = P.phase === 'work' ? (P.t % cyc) : 0;
+    let k = 0, acc = 0;
+    for (let i = 0; i < br.length; i++) { if (tt < acc + (br[i].s || 4)) { k = i; break; } acc += (br[i].s || 4); }
+    const ph = br[k], rem = Math.max(1, Math.ceil(acc + (ph.s || 4) - tt));
+    const tone = k === 0 ? 'in' : (k === 1 ? 'out' : 'roll');
+    const box = $('#mfrBreath');
+    if (box) {
+      box.classList.toggle('in', tone === 'in');
+      box.classList.toggle('out', tone === 'out');
+      box.classList.toggle('roll', tone === 'roll');
+    }
+    const tx = $('#mfrBreathTxt'); if (tx) tx.textContent = ph.t;
+    const sc = $('#mfrBreathSec'); if (sc) sc.textContent = (P.phase === 'work' ? rem : (ph.s || 4)) + '초';
+    P._breathK = k;
+  }
+
   function prepare(first) {
     const it = curItem(); if (!it) return;
     countExit();
     P.phase = 'prepare'; P.t = 0; P.rep = 0; P.repT = 0; P.paused = false; P._saidRep = 0; P._lastBeep = 0;
+    P._sideIdx = undefined; P._breathK = -1;
     P.holdLeft = it.type === 'reps' ? 0 : it.hold;
     renderPlayerChrome();
     $('#playBtn').classList.remove('paused');
     $('#playBtn').textContent = '❚❚';
     $('#restPanel').classList.remove('on');
+    syncPlayerVideo(it, true);
+    syncMfrPanel();
     const nm = it.type === 'reps' ? `${it.reps}회` : it.type === 'long' ? '30분' : `${it.hold}초`;
     if (first) say(`${it.name}. ${it.sets}세트 ${nm}.`);
     else say(`${it.set ? it.set : ''}${it.name} ${P.set + 1}세트. 준비!`);
@@ -1417,7 +1651,11 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     SND.go();
     if (it.type === 'reps') say(`${it.reps}회 시작!`, 1.08);
     else if (it.type === 'long') say('유산소 시작. 30분 타이머.');
+    else if (it.type === 'mfr') say(it.sides && it.sides.length ? `${it.sides[0]} 시작. 들이마시고 내쉬며 압박하세요.` : '들이마시고 내쉬며 천천히 이완하세요.', 1.03);
     else say(`${it.hold}초 버티세요.`);
+    if (pVid && pVid.__item === it) playVid(pVid);
+    syncMfrPanel();
+    updateMfr(it, true);
     updateCount();
   }
 
@@ -1480,6 +1718,8 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
   function startRest(sec, nextSet, nextItem) {
     const it = curItem();
     P.phase = 'rest'; P.restLeft = sec; P.restTotal = sec;
+    pauseVid(pVid);
+    syncMfrPanel();
     $('#restPanel').classList.remove('on');
     setTimeout(() => { if (P.phase === 'rest') $('#restPanel').classList.add('on'); }, 620);
     $('#pCount').classList.add('hide');
@@ -1514,11 +1754,13 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
 
   function finish() {
     P.phase = 'done'; P.finished = true; releaseWake(); countExit();
+    pauseVid(pVid);
+    syncMfrPanel();
     $('#restPanel').classList.remove('on');
     $('#pCount').classList.add('hide');
     const r = todayRec();
     const d = DAYS[state.day];
-    const allDone = d.items.every(it => (r.done || []).indexOf(it.id) >= 0);
+    const allDone = routineOf(d).every(it => (r.done || []).indexOf(it.id) >= 0);
     if (allDone) { r.completed = true; r.completedAt = Date.now(); }
     r.day = state.day;
     saveStore();
@@ -1592,6 +1834,7 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
           P.holdLeft -= dt;
           ph = (P.t / (10 * (it.cut || 0.27))) % 1;
           updateCount();
+          if (it.type === 'mfr') updateMfr(it);
           const s = Math.ceil(P.holdLeft);
           if (s <= 3 && s > 0 && s !== P._lastBeep) { P._lastBeep = s; SND.count(); countSay(s); }
           if (s > 3) P._lastBeep = 0;
@@ -1635,6 +1878,10 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     const b = $('#playBtn');
     b.classList.toggle('paused', P.paused);
     b.textContent = P.paused ? '▶' : '❚❚';
+    if (pVid && pVid.__item === curItem()) {
+      if (P.paused) pauseVid(pVid);
+      else if (P.phase === 'work') playVid(pVid);
+    }
     if (P.paused) { hush(); $('#pCue').textContent = '일시정지'; }
     else { acquireWake(); $('#pCue').textContent = cues(curItem())[P.cueIdx] || '자세에 집중하세요'; audio(); }
   }
@@ -1664,9 +1911,9 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
 
   /* ---------------- wiring ---------------- */
   $('#startBtn').addEventListener('click', () => {
-    const d = DAYS[state.day];
-    const first = state.previewId ? Math.max(0, d.items.findIndex(i => i.id === state.previewId)) : 0;
-    startPlayer(d.items, first);
+    const list = routineItems(state.day);
+    const first = state.previewId ? Math.max(0, list.findIndex(i => i.id === state.previewId)) : 0;
+    startPlayer(list, first);
   });
   $('#closePlayer').addEventListener('click', closePlayer);
   $('#playBtn').addEventListener('click', togglePlay);
@@ -1719,7 +1966,7 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     renderWeek(); renderChips(); renderList(); renderStage();
     const r = store.days[TODAY_KEY];
     if (r && r.done && r.done.length) {
-      const next = DAYS[state.day].items.find(i => (r.done || []).indexOf(i.id) < 0);
+      const next = routineOf(DAYS[state.day]).find(i => (r.done || []).indexOf(i.id) < 0);
       if (next) { state.previewId = next.id; renderList(); renderStage(); }
     }
   }
@@ -1737,6 +1984,10 @@ const WEEK_LABEL = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금',
     phase() { return P.phase; },
     todayRec,
     items: () => DAYS[state.day].items,
+    routine: () => routineItems(state.day),
+    pVideo: () => pVid,
+    homeVideo: () => homeVid,
+    videoRateFor,
     hasKoVoice: () => !!koVoice,
     speechLog: () => SP.log.slice(),
     speechState: () => ({ count: SP.count, countAt: Math.round(SP.countAt), speaking: !!(synth && synth.speaking) }),
