@@ -746,8 +746,17 @@ const FIGS = {
   mfrHam: ['img/mfrHam.webp'],
   mfrPiriformis: ['img/mfrPiriformis.webp'],
   mfrCalf: ['img/mfrCalf.webp'],
+  mfrThoracic: ['img/mfrThoracic.webp'],
+  mfrChestBall: ['img/mfrChestBall.webp'],
+  mfrScapulaBall: ['img/mfrScapulaBall.webp'],
+  mfrLat: ['img/mfrLat.webp'],
+  mfrFootBall: ['img/mfrFootBall.webp'],
+  mfrQuad: ['img/mfrQuad.webp'],
+  mfrIT: ['img/mfrIT.webp'],
+  mfrAdductor: ['img/mfrAdductor.webp'],
+  mfrNeckBall: ['img/mfrNeckBall.webp'],
 };
-const CUES = {"gluteKickback": ["무릎이 발끝을 넘지 않게!", "올라갈 때 엉덩이 꽉!", "허리가 꺾이지 않게 일자로"], "hipThrust": ["올라갈 때 엉덩이 꽉 쥐어주세요", "무릎은 발끝 방향으로", "허리 대신 엉덩이로 들어올리기"], "rdl": ["가슴을 편 채 엉덩이를 뒤로", "햄스트링이 당기는 곳까지", "무릎은 살짝만 굽혀주세요"], "sideLunge": ["엉덩이를 뒤로 빼며 앉기", "무릎이 안쪽으로 무너지지 않게", "반대쪽 다리는 쭉 펴주세요"], "bandSquat": ["밴드를 옆으로 밀며 앉기", "무릎은 발끝 방향", "일어날 때 엉덩이 꽉"], "bandWalk": ["한 걸음씩 옆으로", "밴드 장력을 유지하세요", "상체는 흔들리지 않게"], "plank": ["머리부터 발끝까지 일직선", "배에 힘, 허리는 꺾지 않기", "호흡 멈추지 마세요"], "crunch": ["배꼽을 끌어내리며 올라오기", "목은 힘 빼세요", "천천히 내려가기"], "superman": ["팔과 다리를 동시에 들어올리기", "시선은 정면 아래로", "허리보다 엉덩이·등에 힘"], "pushup": ["몸통 일직선 유지", "팔꿈치는 사선 뒤로", "가슴이 바닥에 닿을 만큼"], "shoulderPress": ["귀 옆으로 밀어 올리기", "갈비뼈 들지 않게", "천천히 내리기"], "legRaise": ["허리가 들리지 않게", "하복부로 다리 끌어올리기", "내릴 때 천천히"], "reverseCrunch": ["골반을 말아 올리기", "무릎을 가슴 쪽으로", "내려갈 때 허리 붙이기"], "plankKnee": ["무릎을 팔꿈치로", "엉덩이는 높이 유지", "복부에 힘 유지"], "tricepKick": ["팔꿈치를 옆구리에 고정", "팔 뒤쪽으로 쭉 펴기", "상체는 45도 숙여 유지"], "lateralRaise": ["팔꿈치 살짝 굽힌 채", "어깨 높이까지만", "반동 없이 천천히"], "jumpRope": ["발목으로 가볍게", "팔꿈치는 몸 옆에", "호흡은 편하게"], "burpee": ["손을 바닥에 짚고", "한 번에 점프!", "착지할 때 무릎 부드럽게"], "mountainClimber": ["무릎을 가슴으로 빠르게", "골반 높이 유지", "손목에 체중 싣기"], "jumpSquat": ["앉았다가 폭발적으로 점프", "착지 충격 흡수", "무릎이 안쪽으로 모이지 않게"], "squat": ["엉덩이를 뒤로 먼저", "무릎이 발끝을 넘지 않게", "가슴은 계속 들어 올리기"], "stepUp": ["발 전체로 박스에 올리기", "앞발 뒤꿈치로 밀어 올리기", "무릎이 안으로 무너지지 않게"], "splitSquat": ["앞무릎이 발끝 방향", "몸통은 세워서", "내려갈 때 천천히"], "wallSit": ["등을 벽에 붙이기", "허벅지가 바닥과 평행", "무릎은 90도 유지"], "catCow": ["숨 들이쉬며 등 펴기", "내쉬며 등을 둥글게", "목은 길게 유지"], "downDog": ["엉덩이를 하늘로 높이", "어깨를 귀에서 멀리", "발뒤꿈치를 바닥으로"], "bridge": ["갈비뼈 내리고 엉덩이 들기", "무릎은 골반 너비", "어깨는 바닥에 붙이기"], "birdDog": ["반대 팔·다리 일직선", "골반 흔들리지 않게", "배에 힘 유지"], "stretch": ["숨을 내쉬며 깊게", "반동 없이 늘려주기", "통증 직전까지만"], "mfrGlute": ["엉덩이 아래에서 천천히 굴리세요", "통증이 아니라 시원함까지", "호흡을 멈추지 마세요"], "mfrHam": ["허벅지 뒤쪽을 천천히 굴리세요", "무릎 위부터 엉덩이 아래까지", "호흡을 길게 내쉬세요"], "mfrPiriformis": ["한쪽 엉덩이 깊은 곳에 차분히", "통증이 아니라 묵직한 압박감까지", "숨을 내쉴 때 힘을 더 빼세요"], "mfrCalf": ["종아리 중앙에서 천천히 굴리세요", "아픈 곳에 머물며 호흡", "발목 앞뒤로 부드럽게"]};
+const CUES = {"gluteKickback": ["무릎이 발끝을 넘지 않게!", "올라갈 때 엉덩이 꽉!", "허리가 꺾이지 않게 일자로"], "hipThrust": ["올라갈 때 엉덩이 꽉 쥐어주세요", "무릎은 발끝 방향으로", "허리 대신 엉덩이로 들어올리기"], "rdl": ["가슴을 편 채 엉덩이를 뒤로", "햄스트링이 당기는 곳까지", "무릎은 살짝만 굽혀주세요"], "sideLunge": ["다리를 넓게 벌리고 서기", "한쪽 무릎 굽히며 엉덩이를 옆으로", "반대쪽 다리는 쭉 펴주세요"], "bandSquat": ["밴드를 옆으로 밀며 앉기", "무릎은 발끝 방향", "일어날 때 엉덩이 꽉"], "bandWalk": ["한 걸음씩 옆으로", "밴드 장력을 유지하세요", "상체는 흔들리지 않게"], "plank": ["머리부터 발끝까지 일직선", "배에 힘, 허리는 꺾지 않기", "호흡 멈추지 마세요"], "crunch": ["배꼽을 끌어내리며 올라오기", "목은 힘 빼세요", "천천히 내려가기"], "superman": ["팔과 다리를 동시에 들어올리기", "시선은 정면 아래로", "허리보다 엉덩이·등에 힘"], "pushup": ["몸통 일직선 유지", "팔꿈치는 사선 뒤로", "가슴이 바닥에 닿을 만큼"], "shoulderPress": ["귀 옆으로 밀어 올리기", "갈비뼈 들지 않게", "천천히 내리기"], "legRaise": ["허리가 들리지 않게", "하복부로 다리 끌어올리기", "내릴 때 천천히"], "reverseCrunch": ["골반을 말아 올리기", "무릎을 가슴 쪽으로", "내려갈 때 허리 붙이기"], "plankKnee": ["무릎을 팔꿈치로", "엉덩이는 높이 유지", "복부에 힘 유지"], "tricepKick": ["팔꿈치를 옆구리에 고정", "팔 뒤쪽으로 쭉 펴기", "상체는 45도 숙여 유지"], "lateralRaise": ["팔꿈치 살짝 굽힌 채", "어깨 높이까지만", "반동 없이 천천히"], "jumpRope": ["발목으로 가볍게", "팔꿈치는 몸 옆에", "호흡은 편하게"], "burpee": ["손을 바닥에 짚고", "한 번에 점프!", "착지할 때 무릎 부드럽게"], "mountainClimber": ["무릎을 가슴으로 빠르게", "골반 높이 유지", "손목에 체중 싣기"], "jumpSquat": ["앉았다가 폭발적으로 점프", "착지 충격 흡수", "무릎이 안쪽으로 모이지 않게"], "squat": ["엉덩이를 뒤로 먼저", "무릎이 발끝을 넘지 않게", "가슴은 계속 들어 올리기"], "stepUp": ["발 전체로 박스에 올리기", "앞발 뒤꿈치로 밀어 올리기", "무릎이 안으로 무너지지 않게"], "splitSquat": ["앞무릎이 발끝 방향", "몸통은 세워서", "내려갈 때 천천히"], "wallSit": ["등을 벽에 붙이기", "허벅지가 바닥과 평행", "무릎은 90도 유지"], "catCow": ["숨 들이쉬며 등 펴기", "내쉬며 등을 둥글게", "목은 길게 유지"], "downDog": ["엉덩이를 하늘로 높이", "어깨를 귀에서 멀리", "발뒤꿈치를 바닥으로"], "bridge": ["갈비뼈 내리고 엉덩이 들기", "무릎은 골반 너비", "어깨는 바닥에 붙이기"], "birdDog": ["반대 팔·다리 일직선", "골반 흔들리지 않게", "배에 힘 유지"], "stretch": ["숨을 내쉬며 깊게", "반동 없이 늘려주기", "통증 직전까지만"], "mfrGlute": ["엉덩이 아래에서 천천히 굴리세요", "통증이 아니라 시원함까지", "호흡을 멈추지 마세요"], "mfrHam": ["허벅지 뒤쪽을 천천히 굴리세요", "무릎 위부터 엉덩이 아래까지", "호흡을 길게 내쉬세요"], "mfrPiriformis": ["한쪽 엉덩이 깊은 곳에 차분히", "통증이 아니라 묵직한 압박감까지", "숨을 내쉴 때 힘을 더 빼세요"], "mfrCalf": ["종아리 중앙에서 천천히 굴리세요", "아픈 곳에 머물며 호흡", "발목 앞뒤로 부드럽게"], "mfrThoracic": ["폼롤러를 등 윗부분에 대고", "무릎은 굽힌 채 천천히 굴리기", "목에 힘 빼고 호흡"], "mfrChestBall": ["한쪽 가슴 위에 볼을 두고", "통증이 아니라 묵직함까지", "숨을 내쉴 때 압박을 살짝"], "mfrScapulaBall": ["날개뼈 주변에 볼을 대고", "누른 채 천천히 움직이기", "어깨를 바닥에 편하게"], "mfrLat": ["겨드랑이 아래에 폼롤러", "천천히 앞뒤로 굴리기", "팔은 머리 위로 길게"], "mfrFootBall": ["발바닥 아치에 볼을 두고", "앞뒤로 천천히 굴리기", "아픈 곳에서 숨 고르기"], "mfrQuad": ["허벅지 앞에 폼롤러를 두고", "무릎 위부터 골반 앞까지", "천천히 굴리며 호흡"], "mfrIT": ["허벅지 바깥에 폼롤러", "무릎 아래부터 골반 옆까지", "무게를 실어 천천히"], "mfrAdductor": ["허벅지 안쪽에 폼롤러", "엎드려 한쪽 무릎을 벌리고", "천천히 굴리며 호흡"], "mfrNeckBall": ["목 뒤에 볼을 대고", "고개를 좌우로 천천히", "어깨 힘을 완전히 빼세요"]};
 
 (function () {
   'use strict';
@@ -831,7 +840,7 @@ const DAYS = {
       { id: 'gluteKickback', name: '글루트 킥백', type: 'reps', sets: 3, reps: 15, tempo: 2.8, cut: 0.28, rest: 30, video: 'video/gluteKickback.mp4', poster: 'video/gluteKickback-poster.jpg', muscles: ['glute', 'ham', 'erector'], note: '네 발 자세에서 다리 뒤로' },
       { id: 'hipThrust', name: '힙 쓰러스트', type: 'reps', sets: 3, reps: 15, tempo: 2.8, cut: 0.28, rest: 30, video: 'video/hipThrust.mp4', poster: 'video/hipThrust-poster.jpg', muscles: ['glute', 'ham', 'abs'], note: '벤치에 어깨를 대고' },
       { id: 'rdl', name: '루마니안 데드리프트', type: 'reps', sets: 3, reps: 12, tempo: 2.8, cut: 0.28, rest: 35, video: 'video/rdl.mp4', poster: 'video/rdl-poster.jpg', muscles: ['ham', 'glute', 'erector'], note: '덤벨 · 엉덩이 뒤로' },
-      { id: 'sideLunge', name: '사이드 런지', type: 'reps', sets: 3, reps: 12, tempo: 2.8, cut: 0.28, rest: 30, video: 'video/sideLunge.mp4', poster: 'video/sideLunge-poster.jpg', muscles: ['glute', 'quad', 'adductor'], note: '좌우 번갈아' }
+      { id: 'sideLunge', name: '사이드 런지', type: 'reps', sets: 3, reps: 12, tempo: 2.8, cut: 0.28, rest: 30, video: 'video/sideLunge.mp4', poster: 'video/sideLunge-poster.jpg', muscles: ['glute', 'quad', 'adductor'], note: '다리 넓게 · 좌우 번갈아' }
     ],
     bonus: [
       { id: 'bandSquat', name: '밴드 스쿼트', type: 'reps', sets: 3, reps: 15, tempo: 2.6, cut: 0.26, rest: 25, video: 'video/bandSquat.mp4', poster: 'video/bandSquat-poster.jpg', muscles: ['glute', 'quad', 'adductor'], note: '밴드를 무릎 위에' },
@@ -845,67 +854,105 @@ const DAYS = {
   tue: {
     key: 'tue', label: '화', long: '화요일', en: 'TUESDAY', focus: '코어 + 상체', level: '중급',
     tipIds: ['core', 'upper'],
+    pre: [
+      { id: 'mfrThoracic', name: '폼롤러 흉추 이완', type: 'mfr', sets: 1, hold: 30, rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrThoracic.mp4', poster: 'video/mfrThoracic-poster.jpg', muscles: ['erector', 'trap'], note: '등 윗부분을 천천히' },
+      { id: 'mfrChestBall', name: '마사지볼 가슴 이완', type: 'mfr', sets: 1, hold: 40, sideSec: 20, sides: ['왼쪽', '오른쪽'], rest: 0, cut: 0.3, breath: MFR_BREATH.press, video: 'video/mfrChestBall.mp4', poster: 'video/mfrChestBall-poster.jpg', muscles: ['pec'], note: '한쪽 가슴을 볼로 압박' }
+    ],
     items: [
-      { id: 'plank', name: '플랭크', type: 'time', sets: 3, hold: 40, cut: 0.3, rest: 30, muscles: ['abs', 'oblique', 'erector'], note: '플랭크 시리즈 · 40초' },
-      { id: 'crunch', name: '크런치', type: 'reps', sets: 3, reps: 15, tempo: 2.6, cut: 0.26, rest: 25, muscles: ['abs', 'oblique'], note: '복직근 상부' },
-      { id: 'superman', name: '슈퍼맨', type: 'reps', sets: 3, reps: 12, tempo: 2.8, cut: 0.28, rest: 25, muscles: ['erector', 'glute', 'ham'], note: '척추기립근' },
-      { id: 'pushup', name: '푸쉬업', type: 'reps', sets: 3, reps: 10, tempo: 2.7, cut: 0.27, rest: 30, muscles: ['pec', 'tri', 'delt'], note: '가슴 · 삼두' },
-      { id: 'shoulderPress', name: '숄더프레스', type: 'reps', sets: 3, reps: 12, tempo: 2.7, cut: 0.27, rest: 30, muscles: ['delt', 'tri', 'trap'], note: '덤벨 · 어깨' }
+      { id: 'plank', name: '플랭크', type: 'time', sets: 3, hold: 40, cut: 0.3, rest: 30, video: 'video/plank.mp4', poster: 'video/plank-poster.jpg', muscles: ['abs', 'oblique', 'erector'], note: '플랭크 시리즈 · 40초' },
+      { id: 'crunch', name: '크런치', type: 'reps', sets: 3, reps: 15, tempo: 2.6, cut: 0.26, rest: 25, video: 'video/crunch.mp4', poster: 'video/crunch-poster.jpg', muscles: ['abs', 'oblique'], note: '복직근 상부' },
+      { id: 'superman', name: '슈퍼맨', type: 'reps', sets: 3, reps: 12, tempo: 2.8, cut: 0.28, rest: 25, video: 'video/superman.mp4', poster: 'video/superman-poster.jpg', muscles: ['erector', 'glute', 'ham'], note: '척추기립근' },
+      { id: 'pushup', name: '푸쉬업', type: 'reps', sets: 3, reps: 10, tempo: 2.7, cut: 0.27, rest: 30, video: 'video/pushup.mp4', poster: 'video/pushup-poster.jpg', muscles: ['pec', 'tri', 'delt'], note: '가슴 · 삼두' },
+      { id: 'shoulderPress', name: '숄더프레스', type: 'reps', sets: 3, reps: 12, tempo: 2.7, cut: 0.27, rest: 30, video: 'video/shoulderPress.mp4', poster: 'video/shoulderPress-poster.jpg', muscles: ['delt', 'tri', 'trap'], note: '덤벨 · 어깨' }
     ],
     bonus: [
-      { id: 'legRaise', name: '레그 레이즈', type: 'reps', sets: 3, reps: 12, tempo: 2.8, cut: 0.28, rest: 25, muscles: ['abs', 'oblique'], note: '하복부' },
-      { id: 'reverseCrunch', name: '리버스 크런치', type: 'reps', sets: 3, reps: 15, tempo: 2.6, cut: 0.26, rest: 25, muscles: ['abs', 'oblique'], note: '하복부' },
-      { id: 'plankKnee', name: '플랭크 투 니터치', type: 'reps', sets: 3, reps: 10, tempo: 2.5, cut: 0.25, rest: 25, muscles: ['abs', 'oblique', 'quad'], note: '코어 안정성' },
-      { id: 'tricepKick', name: '트라이셉 킥백', type: 'reps', sets: 3, reps: 12, tempo: 2.6, cut: 0.26, rest: 25, muscles: ['tri', 'delt'], note: '팔뚝 뒤쪽' },
-      { id: 'lateralRaise', name: '레터럴 레이즈', type: 'reps', sets: 3, reps: 15, tempo: 2.5, cut: 0.25, rest: 25, muscles: ['delt', 'trap'], note: '어깨 옆면' }
+      { id: 'legRaise', name: '레그 레이즈', type: 'reps', sets: 3, reps: 12, tempo: 2.8, cut: 0.28, rest: 25, video: 'video/legRaise.mp4', poster: 'video/legRaise-poster.jpg', muscles: ['abs', 'oblique'], note: '하복부' },
+      { id: 'reverseCrunch', name: '리버스 크런치', type: 'reps', sets: 3, reps: 15, tempo: 2.6, cut: 0.26, rest: 25, video: 'video/reverseCrunch.mp4', poster: 'video/reverseCrunch-poster.jpg', muscles: ['abs', 'oblique'], note: '하복부' },
+      { id: 'plankKnee', name: '플랭크 투 니터치', type: 'reps', sets: 3, reps: 10, tempo: 2.5, cut: 0.25, rest: 25, video: 'video/plankKnee.mp4', poster: 'video/plankKnee-poster.jpg', muscles: ['abs', 'oblique', 'quad'], note: '코어 안정성' },
+      { id: 'tricepKick', name: '트라이셉 킥백', type: 'reps', sets: 3, reps: 12, tempo: 2.6, cut: 0.26, rest: 25, video: 'video/tricepKick.mp4', poster: 'video/tricepKick-poster.jpg', muscles: ['tri', 'delt'], note: '팔뚝 뒤쪽' },
+      { id: 'lateralRaise', name: '레터럴 레이즈', type: 'reps', sets: 3, reps: 15, tempo: 2.5, cut: 0.25, rest: 25, video: 'video/lateralRaise.mp4', poster: 'video/lateralRaise-poster.jpg', muscles: ['delt', 'trap'], note: '어깨 옆면' }
+    ],
+    post: [
+      { id: 'mfrScapulaBall', name: '마사지볼 견갑 이완', type: 'mfr', sets: 1, hold: 40, sideSec: 20, sides: ['왼쪽', '오른쪽'], rest: 0, cut: 0.3, breath: MFR_BREATH.press, video: 'video/mfrScapulaBall.mp4', poster: 'video/mfrScapulaBall-poster.jpg', muscles: ['trap', 'delt'], note: '날개뼈 주변을 눌러 이완' },
+      { id: 'mfrLat', name: '폼롤러 광배 이완', type: 'mfr', sets: 1, hold: 40, sideSec: 20, sides: ['왼쪽', '오른쪽'], rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrLat.mp4', poster: 'video/mfrLat-poster.jpg', muscles: ['lat'], note: '겨드랑이 아래를 천천히' }
     ]
   },
   wed: {
     key: 'wed', label: '수', long: '수요일', en: 'WEDNESDAY', focus: '유산소 + 전신 서킷', level: '중상급',
     tipIds: ['core'],
-    items: [
-      { id: 'burpee', name: '버피', type: 'reps', sets: 3, reps: 10, tempo: 2.2, cut: 0.22, rest: 30, muscles: ['quad', 'glute', 'pec'], note: '전신 서킷 1' },
-      { id: 'mountainClimber', name: '마운틴 클라이머', type: 'reps', sets: 3, reps: 20, tempo: 2.0, cut: 0.2, rest: 30, muscles: ['abs', 'quad', 'oblique'], note: '전신 서킷 2' },
-      { id: 'jumpSquat', name: '점프 스쿼트', type: 'reps', sets: 3, reps: 15, tempo: 2.2, cut: 0.22, rest: 30, muscles: ['glute', 'quad', 'calf'], note: '전신 서킷 3' }
+    pre: [
+      { id: 'mfrFootBall', name: '마사지볼 발바닥 이완', type: 'mfr', sets: 1, hold: 40, sideSec: 20, sides: ['왼쪽', '오른쪽'], rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrFootBall.mp4', poster: 'video/mfrFootBall-poster.jpg', muscles: ['calf'], note: '발바닥 아치를 천천히' },
+      { id: 'mfrCalf', name: '폼롤러 종아리 이완', type: 'mfr', sets: 1, hold: 30, rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrCalf.mp4', poster: 'video/mfrCalf-poster.jpg', muscles: ['calf'], note: '종아리를 천천히' }
     ],
-    bonus: []
+    items: [
+      { id: 'burpee', name: '버피', type: 'reps', sets: 3, reps: 10, tempo: 2.2, cut: 0.22, rest: 30, video: 'video/burpee.mp4', poster: 'video/burpee-poster.jpg', muscles: ['quad', 'glute', 'pec'], note: '전신 서킷 1' },
+      { id: 'mountainClimber', name: '마운틴 클라이머', type: 'reps', sets: 3, reps: 20, tempo: 2.0, cut: 0.2, rest: 30, video: 'video/mountainClimber.mp4', poster: 'video/mountainClimber-poster.jpg', muscles: ['abs', 'quad', 'oblique'], note: '전신 서킷 2' },
+      { id: 'jumpSquat', name: '점프 스쿼트', type: 'reps', sets: 3, reps: 15, tempo: 2.2, cut: 0.22, rest: 30, video: 'video/jumpSquat.mp4', poster: 'video/jumpSquat-poster.jpg', muscles: ['glute', 'quad', 'calf'], note: '전신 서킷 3' }
+    ],
+    bonus: [],
+    post: [
+      { id: 'mfrQuad', name: '폼롤러 허벅지 앞 이완', type: 'mfr', sets: 1, hold: 40, sideSec: 20, sides: ['왼쪽', '오른쪽'], rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrQuad.mp4', poster: 'video/mfrQuad-poster.jpg', muscles: ['quad'], note: '허벅지 앞을 천천히' },
+      { id: 'mfrIT', name: '폼롤러 허벅지 바깥 이완', type: 'mfr', sets: 1, hold: 40, sideSec: 20, sides: ['왼쪽', '오른쪽'], rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrIT.mp4', poster: 'video/mfrIT-poster.jpg', muscles: ['quad'], note: '허벅지 바깥을 천천히' }
+    ]
   },
   thu: {
     key: 'thu', label: '목', long: '목요일', en: 'THURSDAY', focus: '하체 중점 스트렝스', level: '중상급',
     tipIds: ['band'],
+    pre: [
+      { id: 'mfrQuad', name: '폼롤러 허벅지 앞 이완', type: 'mfr', sets: 1, hold: 40, sideSec: 20, sides: ['왼쪽', '오른쪽'], rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrQuad.mp4', poster: 'video/mfrQuad-poster.jpg', muscles: ['quad'], note: '허벅지 앞을 천천히' },
+      { id: 'mfrAdductor', name: '폼롤러 허벅지 안쪽 이완', type: 'mfr', sets: 1, hold: 40, sideSec: 20, sides: ['왼쪽', '오른쪽'], rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrAdductor.mp4', poster: 'video/mfrAdductor-poster.jpg', muscles: ['adductor'], note: '허벅지 안쪽을 천천히' }
+    ],
     items: [
-      { id: 'squat', name: '스쿼트 바리에이션', type: 'reps', sets: 4, reps: 12, tempo: 2.8, cut: 0.28, rest: 40, muscles: ['quad', 'glute', 'abs'], note: '와이드 · 내로우 번갈아' },
-      { id: 'stepUp', name: '스텝업', type: 'reps', sets: 3, reps: 12, tempo: 2.7, cut: 0.27, rest: 35, muscles: ['glute', 'quad', 'ham'], note: '박스 · 한 다리씩' },
-      { id: 'splitSquat', name: '레그프레스 (홈트)', type: 'reps', sets: 3, reps: 12, tempo: 2.7, cut: 0.27, rest: 35, muscles: ['quad', 'glute', 'adductor'], note: '홈트 대안 · 스플릿 스쿼트 / 월 싯' }
+      { id: 'squat', name: '스쿼트 바리에이션', type: 'reps', sets: 4, reps: 12, tempo: 2.8, cut: 0.28, rest: 40, video: 'video/squat.mp4', poster: 'video/squat-poster.jpg', muscles: ['quad', 'glute', 'abs'], note: '와이드 · 내로우 번갈아' },
+      { id: 'stepUp', name: '스텝업', type: 'reps', sets: 3, reps: 12, tempo: 2.7, cut: 0.27, rest: 35, video: 'video/stepUp.mp4', poster: 'video/stepUp-poster.jpg', muscles: ['glute', 'quad', 'ham'], note: '박스 · 한 다리씩' },
+      { id: 'splitSquat', name: '레그프레스 (홈트)', type: 'reps', sets: 3, reps: 12, tempo: 2.7, cut: 0.27, rest: 35, video: 'video/splitSquat.mp4', poster: 'video/splitSquat-poster.jpg', muscles: ['quad', 'glute', 'adductor'], note: '홈트 대안 · 스플릿 스쿼트 / 월 싯' }
     ],
     bonus: [
-      { id: 'wallSit', name: '월 싯', type: 'time', sets: 3, hold: 40, cut: 0.3, rest: 25, muscles: ['quad', 'glute'], note: '벽 대고 버티기' }
+      { id: 'wallSit', name: '월 싯', type: 'time', sets: 3, hold: 40, cut: 0.3, rest: 25, video: 'video/wallSit.mp4', poster: 'video/wallSit-poster.jpg', muscles: ['quad', 'glute'], note: '벽 대고 버티기' }
+    ],
+    post: [
+      { id: 'mfrCalf', name: '폼롤러 종아리 이완', type: 'mfr', sets: 1, hold: 30, rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrCalf.mp4', poster: 'video/mfrCalf-poster.jpg', muscles: ['calf'], note: '종아리를 천천히' },
+      { id: 'mfrGlute', name: '폼롤러 둔근 이완', type: 'mfr', sets: 1, hold: 30, rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrGlute.mp4', poster: 'video/mfrGlute-poster.jpg', muscles: ['glute'], note: '엉덩이 아래에서 천천히' }
     ]
   },
   fri: {
-    key: 'fri', label: '금', long: '금요일', en: 'FRIDAY', focus: '요가 or 필라테스', level: '전체',
+    key: 'fri', label: '금', long: '금요일', en: 'FRIDAY', focus: '요가 / 필라테스', level: '전체',
     tipIds: [],
-    items: [
-      { id: 'catCow', name: '캣카우', type: 'reps', sets: 2, reps: 10, tempo: 3.0, cut: 0.3, rest: 20, muscles: ['erector', 'abs', 'lat'], note: '척추 움직임' },
-      { id: 'downDog', name: '다운독', type: 'time', sets: 3, hold: 30, cut: 0.3, rest: 20, muscles: ['ham', 'glute', 'lat'], note: '전신 스트레칭' },
-      { id: 'bridge', name: '브릿지 홀드', type: 'time', sets: 3, hold: 30, cut: 0.28, rest: 20, muscles: ['glute', 'ham', 'abs'], note: '코어 안정성' },
-      { id: 'birdDog', name: '버드독', type: 'reps', sets: 3, reps: 10, tempo: 2.8, cut: 0.28, rest: 20, muscles: ['erector', 'glute', 'abs'], note: '반대 팔·다리' }
+    pre: [
+      { id: 'mfrThoracic', name: '폼롤러 흉추 이완', type: 'mfr', sets: 1, hold: 30, rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrThoracic.mp4', poster: 'video/mfrThoracic-poster.jpg', muscles: ['erector', 'trap'], note: '등 윗부분을 천천히' }
     ],
-    bonus: []
+    items: [
+      { id: 'catCow', name: '캣카우', type: 'reps', sets: 2, reps: 10, tempo: 3.0, cut: 0.3, rest: 20, video: 'video/catCow.mp4', poster: 'video/catCow-poster.jpg', muscles: ['erector', 'abs', 'lat'], note: '척추 움직임' },
+      { id: 'downDog', name: '다운독', type: 'time', sets: 3, hold: 30, cut: 0.3, rest: 20, video: 'video/downDog.mp4', poster: 'video/downDog-poster.jpg', muscles: ['ham', 'glute', 'lat'], note: '전신 스트레칭' },
+      { id: 'bridge', name: '브릿지 홀드', type: 'time', sets: 3, hold: 30, cut: 0.28, rest: 20, video: 'video/bridge.mp4', poster: 'video/bridge-poster.jpg', muscles: ['glute', 'ham', 'abs'], note: '코어 안정성' },
+      { id: 'birdDog', name: '버드독', type: 'reps', sets: 3, reps: 10, tempo: 2.8, cut: 0.28, rest: 20, video: 'video/birdDog.mp4', poster: 'video/birdDog-poster.jpg', muscles: ['erector', 'glute', 'abs'], note: '반대 팔·다리' }
+    ],
+    bonus: [],
+    post: [
+      { id: 'mfrNeckBall', name: '마사지볼 목 뒤 이완', type: 'mfr', sets: 1, hold: 30, rest: 0, cut: 0.3, breath: MFR_BREATH.press, video: 'video/mfrNeckBall.mp4', poster: 'video/mfrNeckBall-poster.jpg', muscles: ['trap'], note: '목 뒤를 볼로 천천히' }
+    ]
   },
   sat: {
-    key: 'sat', label: '토', long: '토요일', en: 'SATURDAY', focus: '가벼운 회복', level: '회복', recovery: true,
+    key: 'sat', label: '토', long: '토요일', en: 'SATURDAY', focus: '하체·골반 근막 리커버리', level: '회복', recovery: true,
     tipIds: [],
     items: [
-      { id: 'stretch', name: '전신 스트레칭', type: 'time', sets: 1, hold: 300, cut: 0.3, rest: 0, muscles: ['ham', 'erector', 'calf'], note: '5분 천천히' }
+      { id: 'mfrQuad', name: '폼롤러 허벅지 앞 이완', type: 'mfr', sets: 1, hold: 40, sideSec: 20, sides: ['왼쪽', '오른쪽'], rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrQuad.mp4', poster: 'video/mfrQuad-poster.jpg', muscles: ['quad'], note: '허벅지 앞을 천천히' },
+      { id: 'mfrHam', name: '폼롤러 허벅지 뒤 이완', type: 'mfr', sets: 1, hold: 30, rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrHam.mp4', poster: 'video/mfrHam-poster.jpg', muscles: ['ham'], note: '허벅지 뒤쪽을 천천히' },
+      { id: 'mfrGlute', name: '폼롤러 둔근 이완', type: 'mfr', sets: 1, hold: 30, rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrGlute.mp4', poster: 'video/mfrGlute-poster.jpg', muscles: ['glute'], note: '엉덩이 아래에서 천천히' },
+      { id: 'mfrCalf', name: '폼롤러 종아리 이완', type: 'mfr', sets: 1, hold: 30, rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrCalf.mp4', poster: 'video/mfrCalf-poster.jpg', muscles: ['calf'], note: '종아리를 천천히' },
+      { id: 'mfrFootBall', name: '마사지볼 발바닥 이완', type: 'mfr', sets: 1, hold: 40, sideSec: 20, sides: ['왼쪽', '오른쪽'], rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrFootBall.mp4', poster: 'video/mfrFootBall-poster.jpg', muscles: ['calf'], note: '발바닥 아치를 천천히' }
     ],
     bonus: []
   },
   sun: {
-    key: 'sun', label: '일', long: '일요일', en: 'SUNDAY', focus: '회복 & 리셋', level: '회복', recovery: true,
+    key: 'sun', label: '일', long: '일요일', en: 'SUNDAY', focus: '상체·등·전신 리셋', level: '회복', recovery: true,
     tipIds: [],
     items: [
-      { id: 'stretch', name: '전신 스트레칭', type: 'time', sets: 1, hold: 300, cut: 0.3, rest: 0, muscles: ['ham', 'erector', 'calf'], note: '5분 천천히' }
+      { id: 'mfrThoracic', name: '폼롤러 흉추 이완', type: 'mfr', sets: 1, hold: 30, rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrThoracic.mp4', poster: 'video/mfrThoracic-poster.jpg', muscles: ['erector', 'trap'], note: '등 윗부분을 천천히' },
+      { id: 'mfrLat', name: '폼롤러 광배 이완', type: 'mfr', sets: 1, hold: 40, sideSec: 20, sides: ['왼쪽', '오른쪽'], rest: 0, cut: 0.3, breath: MFR_BREATH.roll, video: 'video/mfrLat.mp4', poster: 'video/mfrLat-poster.jpg', muscles: ['lat'], note: '겨드랑이 아래를 천천히' },
+      { id: 'mfrScapulaBall', name: '마사지볼 견갑 이완', type: 'mfr', sets: 1, hold: 40, sideSec: 20, sides: ['왼쪽', '오른쪽'], rest: 0, cut: 0.3, breath: MFR_BREATH.press, video: 'video/mfrScapulaBall.mp4', poster: 'video/mfrScapulaBall-poster.jpg', muscles: ['trap', 'delt'], note: '날개뼈 주변을 눌러 이완' },
+      { id: 'mfrNeckBall', name: '마사지볼 목 뒤 이완', type: 'mfr', sets: 1, hold: 30, rest: 0, cut: 0.3, breath: MFR_BREATH.press, video: 'video/mfrNeckBall.mp4', poster: 'video/mfrNeckBall-poster.jpg', muscles: ['trap'], note: '목 뒤를 볼로 천천히' },
+      { id: 'stretch', name: '전신 스트레칭', type: 'time', sets: 1, hold: 300, cut: 0.3, rest: 0, video: 'video/stretch.mp4', poster: 'video/stretch-poster.jpg', muscles: ['ham', 'erector', 'calf'], note: '5분 천천히' }
     ],
     bonus: []
   }
